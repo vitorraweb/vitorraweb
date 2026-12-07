@@ -1269,6 +1269,24 @@
 .q-header { transition: translate 500ms var(--ease-cinematic), background-color 300ms ease; }
 .q-header[data-hidden="true"] { translate: 0 -100%; }
 
+/* Press feedback (December 2026 polish): every pressable answers the finger at
+   once. Scale only, on the compositor, 160ms, released with the same curve.
+   Hover effects elsewhere are left as they were; this adds the missing :active. */
+@media (prefers-reduced-motion: no-preference) {
+  .q-btn, .q-circle, .btn-primary, .btn-secondary, .btn-ghost-dark {
+    transition-property: background-color, color, border-color, scale;
+    transition-duration: 200ms, 200ms, 200ms, 160ms;
+    transition-timing-function: var(--ease-quiet), var(--ease-quiet), var(--ease-quiet), cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .q-btn:active, .btn-primary:active, .btn-secondary:active, .btn-ghost-dark:active { scale: 0.97; }
+  .q-circle:active { scale: 0.96; }
+}
+
+/* A finger-sized hit area on the header and footer logo link and on the
+   language switch, without moving anything. */
+a[aria-label$="home"] { position: relative; }
+a[aria-label$="home"]::after { content: ""; position: absolute; inset: -6px -4px; }
+
 /* A link inside running text: ink, with a gold hairline beneath. */
 .q-inline-link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .q-inline-link:hover { color: var(--color-gold-ink); }

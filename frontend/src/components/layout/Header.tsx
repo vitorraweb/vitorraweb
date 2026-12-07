@@ -55,7 +55,7 @@ function Wordmark({ small = false, light = false, onNavigate }: { small?: boolea
       <Image src="/logo.png" alt="" width={small ? 30 : 34} height={small ? 30 : 34} className={light ? "" : "mix-blend-multiply"} priority />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display text-[1.375rem] tracking-[-0.01em] transition-colors", light ? "text-ink-fg" : "text-ink")}>Vitorra</span>
-        <span className={cn("t-label text-[0.625rem] tracking-[0.22em] mt-1 transition-colors", light ? "text-ink-fg-muted" : "text-ink-muted")}>Holdings Limited</span>
+        <span className={cn("t-label text-xs tracking-[0.22em] mt-1 transition-colors", light ? "text-ink-fg-muted" : "text-ink-muted")}>Holdings Limited</span>
       </span>
     </Link>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Container, Label, TextLink } from "@/components/system";
 import { CircleLink } from "@/components/system/CircleLink";
+import { Link } from "@/i18n/navigation";
 import { Parallax } from "@/components/motion/Parallax";
 
 /* ─── Statement hero ──────────────────────────────────────────────────────────
@@ -67,8 +68,10 @@ export function StatementHero({
           <div className="lg:col-span-4 xl:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-start lg:pt-4 q-rise" style={d(600)}>
             <p className="t-body text-ink-soft">{lead}</p>
             {secondary && <div className="mt-5"><TextLink href={secondary.href}>{secondary.label}</TextLink></div>}
-            <div className="mt-8 lg:hidden">
-              <CircleLink href={cta.href}>{cta.label}</CircleLink>
+            {/* Phones: a full-width button instead of the disc, so the photograph
+                starts inside the first screen. Large screens keep the disc. */}
+            <div className="mt-6 lg:hidden">
+              <Link href={cta.href} className="q-btn w-full bg-ink text-paper hover:bg-black">{cta.label}</Link>
             </div>
           </div>
         </div>
@@ -76,7 +79,7 @@ export function StatementHero({
 
       {/* The photograph: full width, its top fading up into the paper so the
           foot of the second line can sit on it and stay legible. */}
-      <div className="relative mt-10 lg:-mt-[clamp(2rem,4vw,4.5rem)] h-[44svh] min-h-[18rem] lg:h-[62svh] overflow-hidden q-rise" style={d(450)}>
+      <div className="relative mt-8 lg:-mt-[clamp(2rem,4vw,4.5rem)] h-[44svh] min-h-[18rem] lg:h-[62svh] overflow-hidden q-rise" style={d(450)}>
         <Parallax distance={50} className="absolute -inset-y-[12%] inset-x-0">
           <Image src={image} alt={alt} fill priority sizes="100vw" className="object-cover object-[center_72%] q-grade" />
         </Parallax>
@@ -87,7 +90,7 @@ export function StatementHero({
             <span className="relative flex h-16 w-9 justify-center rounded-full border border-white/70 pt-3">
               <span className="q-pill-dot block h-1.5 w-1.5 rounded-full bg-white" />
             </span>
-            <span className="t-label text-[0.625rem] text-white/85">{scrollCue}</span>
+            <span className="t-label text-xs text-white/85">{scrollCue}</span>
           </span>
         )}
         {credit && (

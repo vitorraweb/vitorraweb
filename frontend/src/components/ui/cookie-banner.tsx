@@ -65,9 +65,9 @@ export function CookieBanner() {
       className="q-scope fixed z-50 inset-x-0 bottom-0 border-t border-line bg-paper shadow-[0_-8px_24px_rgba(30,30,30,0.06)]"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="q-container py-4 md:flex md:items-center md:gap-8">
+      <div className="q-container py-3 md:py-4 md:flex md:items-center md:gap-8">
         <div className="flex items-start justify-between gap-4 md:flex-1 md:items-center">
-          <p className="t-small text-ink-soft">
+          <p className="text-[0.8125rem] leading-[1.45] md:text-sm md:leading-[1.6] text-ink-soft">
             {t("message")}{" "}
             <Link href="/legal/cookie-policy" className="text-ink underline underline-offset-2 hover:text-gold-ink">
               {t("policyLink")}
@@ -86,7 +86,7 @@ export function CookieBanner() {
             {t(current === "accepted" ? "currentAccepted" : "currentDeclined")}
           </p>
         )}
-        <div className="mt-3.5 md:mt-0 flex gap-2 md:shrink-0 md:w-[280px]">
+        <div className="mt-2.5 md:mt-0 flex gap-2 md:shrink-0 md:w-[280px]">
           <button onClick={decline} className="q-btn flex-1 min-h-11 border border-line-strong text-ink hover:border-ink">
             {t("decline")}
           </button>

@@ -46,7 +46,7 @@ const EMPTY: Form = { customer_name: "", customer_email: "", customer_phone: "",
    system: rounded, gold focus ring) instead of the generic shadcn defaults. */
 const fieldCls = "w-full h-12 rounded-[2px] px-3.5 text-[14px] bg-white outline-none border transition-all focus:border-[var(--color-ink)]";
 const fieldWithIconCls = `${fieldCls} pl-11`;
-const labelCls = "block text-[11px] font-bold uppercase tracking-[0.14em] mb-1.5";
+const labelCls = "block text-xs font-bold uppercase tracking-[0.14em] mb-1.5";
 const errBorder = "#C0392B";
 const okBorder = "rgba(0,0,0,0.1)";
 
@@ -272,13 +272,13 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
                     {/* Tier + price recap — what you're reserving, at a glance */}
                     <div className="flex items-start justify-between gap-3 mb-4 pr-8">
                       <span
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.08em]"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.08em]"
                         style={{ background: "rgba(197,178,122,0.14)", color: "#7A6020" }}
                       >
                         {tier.model}
                       </span>
                       <div className="text-right shrink-0">
-                        <p className="text-[10px] uppercase tracking-[0.1em]" style={{ color: "#aaaaaa" }}>
+                        <p className="text-xs uppercase tracking-[0.1em]" style={{ color: "#aaaaaa" }}>
                           {tr("from")}
                         </p>
                         <p className="font-numeric" style={{ fontSize: "20px", fontWeight: 800, lineHeight: 1, color: "#1E1E1E" }}>

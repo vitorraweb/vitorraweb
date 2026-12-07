@@ -451,7 +451,7 @@ export function FetCalculatorCard() {
             {/* The working, in full. */}
             {spendReady && (
               <div className="mt-5 rounded-frame p-5 bg-paper-deep border border-line">
-                <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] mb-2 text-gold-ink">
+                <p className="text-xs font-bold uppercase tracking-[0.1em] mb-2 text-gold-ink">
                   {tc("workingTitle")}
                 </p>
                 <p className="text-[12.5px] leading-relaxed text-ink-soft">
@@ -485,7 +485,7 @@ export function FetCalculatorCard() {
 
                 {assumptions.length > 0 && (
                   <>
-                    <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] mt-3.5 mb-1.5 text-gold-ink">
+                    <p className="text-xs font-bold uppercase tracking-[0.1em] mt-3.5 mb-1.5 text-gold-ink">
                       {tc("assumptionsTitle")}
                     </p>
                     <ul className="space-y-1">
@@ -587,7 +587,7 @@ function Field({
           <Label>{label}</Label>
           {hint && (
             <span
-              className="t-label text-[0.6875rem] tracking-[0.08em] px-1.5 py-0.5 rounded-edge text-gold-ink border border-line-strong"
+              className="t-label text-xs tracking-[0.08em] px-1.5 py-0.5 rounded-edge text-gold-ink border border-line-strong"
               
             >
               {hint}
@@ -626,7 +626,7 @@ function Segmented({
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={`${full ? "flex-1" : ""} rounded-[1px] font-medium transition-colors ${small ? "text-[12px] px-2.5 py-1.5" : "text-[13px] px-3 py-2"} ${on ? "bg-ink text-paper" : "text-ink-muted hover:text-ink"}`}
+            className={`${full ? "flex-1" : ""} inline-flex items-center justify-center min-h-11 ${small ? "md:min-h-9" : "md:min-h-10"} rounded-[1px] font-medium transition-colors ${small ? "text-[12px] px-2.5" : "text-[13px] px-3"} ${on ? "bg-ink text-paper" : "text-ink-muted hover:text-ink"}`}
           >
             {o.label}
           </button>
@@ -649,7 +649,7 @@ function ScenarioChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 px-3 min-h-8 rounded-edge text-[11.5px] font-medium border transition-colors ${active ? "bg-ink text-paper border-ink" : verified ? "text-gold-ink border-line-strong hover:border-ink" : "text-ink-soft border-line-strong hover:border-ink"}`}
+      className={`inline-flex items-center gap-1.5 px-3 min-h-11 md:min-h-8 rounded-edge text-xs font-medium border transition-colors ${active ? "bg-ink text-paper border-ink" : verified ? "text-gold-ink border-line-strong hover:border-ink" : "text-ink-soft border-line-strong hover:border-ink"}`}
     >
       {children}
     </button>
@@ -690,7 +690,7 @@ function Result({ label, value, sub }: { label: string; value: string; sub: stri
     <div
       className="rounded-frame p-5 text-center bg-ink"
     >
-      <p className="t-label text-[0.6875rem] text-ink-fg-muted mb-3" >
+      <p className="t-label text-xs text-ink-fg-muted mb-3" >
         {label}
       </p>
       <p

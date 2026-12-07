@@ -87,7 +87,7 @@ export default function Footer() {
             <Image src="/logo.png" alt="" width={48} height={48} className="h-12 w-auto" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.5rem] tracking-[-0.01em] text-ink-fg">Vitorra</span>
-              <span className="t-label text-[0.625rem] tracking-[0.22em] text-ink-fg-muted mt-1.5">Holdings Limited</span>
+              <span className="t-label text-xs tracking-[0.22em] text-ink-fg-muted mt-1.5">Holdings Limited</span>
             </span>
           </Link>
           <p className="t-small text-ink-fg-muted mt-6 max-w-xs">{t("footer.tagline")}</p>
