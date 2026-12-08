@@ -48,7 +48,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             <div className="lg:col-span-6">
               <Image src="/varta/logo.webp" alt="VARTA" width={640} height={129} priority className="h-9 w-auto mb-8 q-rise" />
               <Heading as="h1" size="h1" id="varta-title" className="text-ink max-w-[34rem] q-rise">
-                The right Varta battery, quoted for your workshop or fleet.
+                {priced > 0 ? "The right Varta battery, ready to collect in Kampala." : "The right Varta battery, quoted for your workshop or fleet."}
               </Heading>
               <Text size="lead" className="mt-6 max-w-[32rem] q-rise">
                 {priced > 0

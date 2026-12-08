@@ -6,6 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { CONTACT_PHONE } from "@/lib/constants";
+import { DIGITAL_SALES_ENABLED } from "@/lib/config";
 
 // Routes where a contact dock would be redundant or in the way.
 const HIDDEN_ON = ["/products/fuel-eco-tech/buy", "/enquire", "/contact", "/account", "/shop/cart", "/shop/checkout", "/unsubscribe", "/display", "/websites/demo"];
@@ -55,8 +56,8 @@ export default function StickyQuoteBar() {
       }}
     >
       <div className="flex items-stretch divide-x divide-line">
-        <Link href="/enquire" tabIndex={tab} className="flex flex-1 items-center justify-center gap-2 bg-ink text-paper min-h-14 t-small font-medium">
-          {t("requestQuote")}
+        <Link href={DIGITAL_SALES_ENABLED ? "/products/fuel-eco-tech/buy" : "/enquire"} tabIndex={tab} className="flex flex-1 items-center justify-center gap-2 bg-ink text-paper min-h-14 t-small font-medium">
+          {DIGITAL_SALES_ENABLED ? "Buy online" : t("requestQuote")}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
         <a href={telHref} tabIndex={tab} aria-label={t("callUs")} className="flex w-16 items-center justify-center text-ink">

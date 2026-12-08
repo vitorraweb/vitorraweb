@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Check, ShieldCheck, Star } from "lucide-react";
-import { Section, Container, Heading, Text, Label, ButtonLink } from "@/components/system";
+import { Section, Container, Heading, Text, Label } from "@/components/system";
+import { HeroChooser } from "@/components/sections/HeroChooser";
 import { FetStockBadge } from "@/components/sections/FetStockBadge";
 import { FET_TIERS, TIER_CODE, formatUgx } from "@/lib/fet-pricing";
 import { FET_GUARANTEE_ENABLED, FET_GUARANTEE_TEXT, VARTA_ENABLED } from "@/lib/config";
@@ -34,38 +35,46 @@ export function ShopHome({
 
   return (
     <>
-      {/* ══ 1 · One promise, one action ═══════════════════════════════════ */}
-      <Section tone="paper" className="!pt-24 sm:!pt-28 lg:!pt-36 !pb-14 lg:!pb-20" aria-labelledby="shop-hero">
-        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 q-rise">
-            <Label className="mb-6">Fuel Eco Tech · Fitted in Kampala</Label>
-            <Heading as="h1" size="display" id="shop-hero" className="text-ink max-w-[36rem]">
+      {/* ══ 1 · One promise, one question, one action ═════════════════════
+             Full-bleed and dark like the best direct-to-buyer sites: the road
+             behind, the promise on the left, and the Starlink move on the right:
+             "What do you drive?" answered at once with a price and a button. */}
+      <section aria-labelledby="shop-hero" className="relative isolate overflow-hidden bg-ink text-ink-fg">
+        <Image src="/photos/process-road.jpg" alt="" fill priority sizes="100vw" className="object-cover -z-20 opacity-70" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(20,19,17,0.94)_0%,rgba(20,19,17,0.78)_45%,rgba(20,19,17,0.35)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(20,19,17,0.55)_0%,rgba(20,19,17,0.92)_55%,rgba(20,19,17,1)_100%)]" />
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 lg:gap-y-0 items-center lg:content-center pt-28 pb-14 sm:pt-32 lg:pt-40 lg:pb-24 lg:min-h-[min(54rem,92svh)]">
+          {/* Phones: promise → chooser → proof, so the price is on the first screen.
+              Laptops: promise and proof on the left, chooser on the right. */}
+          <div className="lg:col-span-7 lg:row-start-1 q-rise">
+            <p className="t-label text-gold">Fuel Eco Tech · Fitted in Kampala</p>
+            <h1 id="shop-hero" className="t-display text-ink-fg mt-5 sm:mt-6 max-w-[40rem]">
               Spend less on fuel, from your next fill-up.
-            </Heading>
-            <Text size="lead" className="mt-6 max-w-[33rem]">
-              Choose your vehicle, see one price with fitting included, book a day and pay by mobile money or card. No salesperson needed.
-            </Text>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/products/fuel-eco-tech/buy">Buy online from {formatUgx(fetFrom)}</ButtonLink>
-              <ButtonLink href="/products/fuel-eco-tech#fet-calculator" variant="secondary">Estimate your saving</ButtonLink>
-            </div>
-            <ul className="mt-8 grid gap-2 t-small text-ink-soft sm:grid-cols-2 max-w-[34rem]">
-              {deposit > 0 && <Bullet>Refundable deposit of {formatUgx(deposit)}</Bullet>}
-              {months > 0 && <Bullet>Or pay in {months} months, no fee</Bullet>}
-              <Bullet>MTN, Airtel Money or card</Bullet>
-              {anyInStock && <Bullet>In stock in Kampala</Bullet>}
-            </ul>
-            <p className="t-small text-ink-muted mt-6 max-w-[34rem]">
-              Independent test, VW T5 van (CTI GmbH, Germany, 2025): fuel use fell 13.9%. Results vary with the vehicle and how it is driven.
+            </h1>
+            <p className="t-lead text-ink-fg/85 mt-5 sm:mt-6 max-w-[34rem]">
+              One price with fitting included. Book your day, pay by mobile money or card, and we fit it. No salesperson needed.
             </p>
           </div>
-          <div className="lg:col-span-6 q-rise">
-            <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden rounded-frame bg-paper-deep">
-              <Image src="/photos/hero-02-fet.jpg" alt="Fuel Eco Tech device fitted in a vehicle engine bay" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 q-rise">
+            <HeroChooser availability={availability} />
+          </div>
+          <div className="lg:col-span-7 lg:row-start-2 lg:self-start q-rise">
+            <ul className="lg:mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-ink-fg/85">
+              <Bullet onInk>Tested in Germany: 13.9% less fuel*</Bullet>
+              {anyInStock && <Bullet onInk>In stock in Kampala</Bullet>}
+              <Bullet onInk>Questions? WhatsApp us</Bullet>
+            </ul>
+            <div className="mt-6 lg:mt-8 flex flex-wrap gap-x-6 gap-y-3">
+              <Link href="/products/fuel-eco-tech#fet-calculator" className="q-link text-ink-fg">Estimate your saving</Link>
+              {VARTA_ENABLED && <Link href="/products/varta-batteries#varta-range" className="q-link text-ink-fg">Shop Varta batteries</Link>}
             </div>
           </div>
         </Container>
-      </Section>
+        <Container>
+          <p className="pb-6 text-[0.75rem] leading-snug text-ink-fg-muted max-w-[44rem]">
+            *Independent test on a VW T5 van, CTI GmbH, Germany, 2025: 11.52 to 9.92 litres per 100 km. Results vary with the vehicle and how it is driven.
+          </p>
+        </Container>
+      </section>
 
       {/* ══ 2 · The shelf ════════════════════════════════════════════════ */}
       <Section tone="cream" aria-labelledby="shop-shelf">
@@ -191,10 +200,10 @@ export function ShopHome({
   );
 }
 
-function Bullet({ children }: { children: React.ReactNode }) {
+function Bullet({ children, onInk = false }: { children: React.ReactNode; onInk?: boolean }) {
   return (
     <li className="flex gap-2">
-      <Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />
+      <Check className={`size-4 mt-0.5 shrink-0 ${onInk ? "text-gold" : "text-gold-text"}`} aria-hidden="true" />
       {children}
     </li>
   );

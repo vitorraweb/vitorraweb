@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DIGITAL_SALES_ENABLED } from "@/lib/config";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { QuickAnswers, quickAnswers } from "@/components/sections/QuickAnswers";
 import { localeAlternates, products, faqPage, breadcrumbs, ldJson } from "@/lib/seo";
@@ -105,8 +106,8 @@ export default async function FuelEcoTechPage({ params }: { params: Promise<{ lo
           label={tp("fet.name")}
           lines={[t("title")]}
           lead={t("lead")}
-          primary={{ label: t("primary"), href: ENQUIRE }}
-          secondary={{ label: t("secondary"), href: "#fet-calculator" }}
+          primary={DIGITAL_SALES_ENABLED ? { label: "Buy online", href: "/products/fuel-eco-tech/buy" } : { label: t("primary"), href: ENQUIRE }}
+          secondary={DIGITAL_SALES_ENABLED ? { label: t("primary"), href: ENQUIRE } : { label: t("secondary"), href: "#fet-calculator" }}
         />
         <SpotlightBar spotlight={spotlight} />
         <FactStrip

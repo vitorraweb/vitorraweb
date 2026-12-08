@@ -442,7 +442,7 @@
   .blog-content { color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.75; max-width: 40rem; }
   .blog-content > * + * { margin-top: 1.25em; }
   .blog-content h2, .blog-content h3, .blog-content h4 {
-    font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; color: var(--color-ink);
+    font-family: var(--font-display); font-weight: 620; letter-spacing: -0.025em; color: var(--color-ink);
     margin-top: 2.2em; line-height: 1.15;
   }
   .blog-content h2 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); }
@@ -948,7 +948,7 @@
   --radius-edge:  2px;
   --radius-frame: 4px;
 
-  --font-display: var(--font-playfair), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
 
   --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -956,41 +956,41 @@
 /* ── Type scale — the only sizes the public site uses ───────────────────── */
 @utility t-display {
   font-family: var(--font-display);
-  font-weight: 340;
-  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
-  line-height: 1.0;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 @utility t-h1 {
   font-family: var(--font-display);
-  font-weight: 360;
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.018em;
+  font-weight: 650;
+  font-size: clamp(2.125rem, 1.45rem + 2.8vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 @utility t-h2 {
   font-family: var(--font-display);
-  font-weight: 380;
-  font-size: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 620;
+  font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 @utility t-h3 {
   font-family: var(--font-display);
-  font-weight: 420;
-  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 @utility t-figure {
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(4rem, 2.4rem + 6.5vw, 8.5rem);
+  font-weight: 600;
+  font-size: clamp(3.5rem, 2.2rem + 6vw, 8rem);
   line-height: 0.9;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
   font-variant-numeric: lining-nums tabular-nums;
 }
 @utility t-lead {
@@ -1205,10 +1205,10 @@
 /* Poster-scale statement: two short lines that fill the page width. */
 @utility t-statement {
   font-family: var(--font-display);
-  font-weight: 330;
-  font-size: clamp(2.9rem, 0.4rem + 9.6vw, 10rem);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  font-weight: 650;
+  font-size: clamp(2.6rem, 0.4rem + 9vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
 }
 
 /* Circle call to action: an outline disc whose gold fill rises on hover. */
@@ -1690,3 +1690,11 @@ a[aria-label$="home"]::after { content: ""; position: absolute; inset: -6px -4px
 /* Cookie banner: server-rendered, hidden before first paint once a choice is
    stored (CONSENT_HEAD_SCRIPT), unless the visitor reopened it from the footer. */
 html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
+
+/* One family (Dec 2026): anything still asking for the old display serif by
+   name, or set with the font-display utility at its default weight, gets the
+   grotesk at heading weight. A component that sets its own weight keeps it. */
+@layer base {
+  :root { --font-playfair: var(--font-inter); }
+  .font-display { font-weight: 600; letter-spacing: -0.025em; }
+}

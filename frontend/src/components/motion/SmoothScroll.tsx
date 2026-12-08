@@ -30,8 +30,10 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       autoRaf: true,
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // A short catch-up, not a long glide: the page follows the wheel closely
+      // (lerp ≈ 0.14 settles in ~250ms) so it feels smooth but never laggy.
+      lerp: 0.14,
+      wheelMultiplier: 1,
       anchors: { offset: -80 },
       prevent: (node) => node.closest?.("[data-lenis-prevent], dialog, [role=dialog]") != null,
     });

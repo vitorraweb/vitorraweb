@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { Menu, X, ShoppingBag, User, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
-import { COFFEE_SHOP_ENABLED, VARTA_LIVE, isParked } from "@/lib/config";
+import { COFFEE_SHOP_ENABLED, DIGITAL_SALES_ENABLED, VARTA_LIVE, isParked } from "@/lib/config";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { Magnetic } from "@/components/motion/Magnetic";
 
@@ -191,8 +191,8 @@ export default function Header({ overlay = false, languageSwitcher }: {
 
           <div className="flex items-center gap-4">
             <Magnetic className="hidden lg:inline-flex">
-              <Link href="/enquire" className={cn("q-btn min-h-10 px-5", light ? "bg-ink-fg text-ink hover:bg-white" : "bg-ink text-paper hover:bg-black")}>
-                {t("common.requestQuote")}
+              <Link href={DIGITAL_SALES_ENABLED ? "/products/fuel-eco-tech/buy" : "/enquire"} className={cn("q-btn min-h-10 px-5", light ? "bg-ink-fg text-ink hover:bg-white" : "bg-ink text-paper hover:bg-black")}>
+                {DIGITAL_SALES_ENABLED ? "Buy online" : t("common.requestQuote")}
               </Link>
             </Magnetic>
             <div className="lg:hidden">
@@ -283,8 +283,8 @@ export default function Header({ overlay = false, languageSwitcher }: {
         </nav>
 
         <div className="q-container shrink-0 pt-4">
-          <Link href="/enquire" onClick={close} className="q-btn w-full bg-ink text-paper hover:bg-black">
-            {t("common.requestQuote")}
+          <Link href={DIGITAL_SALES_ENABLED ? "/products/fuel-eco-tech/buy" : "/enquire"} onClick={close} className="q-btn w-full bg-ink text-paper hover:bg-black">
+            {DIGITAL_SALES_ENABLED ? "Buy online" : t("common.requestQuote")}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>

@@ -117,7 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <Header />
+      <Header overlay={DIGITAL_SALES_ENABLED} />
       <main id="main" className="flex-1 bg-paper">
         <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqPage(await quickAnswers("home")))} />
 
