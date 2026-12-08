@@ -18,10 +18,12 @@ import { ProofCarousel } from "@/components/sections/ProofCarousel";
 import { CredentialStrip } from "@/components/sections/CredentialStrip";
 import { EvidenceStory } from "@/components/sections/EvidenceStory";
 import { BusinessDoors } from "@/components/system/doors";
-import { getBlogPosts, getSpotlight } from "@/lib/api";
+import { getBlogPosts, getSpotlight, getVartaPrices, getReviews } from "@/lib/api";
 import { SpotlightBar } from "@/components/sections/SpotlightBar";
 import { COMPANY_REG_NO } from "@/lib/constants";
-import { isParked } from "@/lib/config";
+import { DIGITAL_SALES_ENABLED, VARTA_ENABLED, isParked } from "@/lib/config";
+import { ShopHome } from "@/components/sections/ShopHome";
+import { getFetAvailability } from "@/lib/fet-availability";
 import type { BlogPost } from "@/types";
 
 /* ─── Homepage — Quiet Authority ──────────────────────────────────────────────
@@ -61,6 +63,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const vt = await getTranslations("visuals");
   const locale = await getLocale();
   const spotlight = await getSpotlight("home", locale);
+  // The shop front (digital-sales switch): live stock, Varta prices, real reviews.
+  const [availability, vartaPrices, reviews] = DIGITAL_SALES_ENABLED
+    ? await Promise.all([getFetAvailability(), VARTA_ENABLED ? getVartaPrices() : Promise.resolve({}), getReviews("FET")])
+    : [null, {}, { count: 0, average: null, reviews: [] }];
 
   let posts: BlogPost[] = [];
   try {
@@ -115,30 +121,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <main id="main" className="flex-1 bg-paper">
         <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqPage(await quickAnswers("home")))} />
 
-        {/* ══ 1 · Opening ═══════════════════════════════════════════════════ */}
-        <StatementHero
-          image="/images/stock/kampala-skyline.jpg"
-          alt={alt("kampala")}
-          label={t("openLabel")}
-          lines={[t("openTitle1"), t("openTitle2")]}
-          lead={t("openLead")}
-          cta={{ label: t("openCta"), href: "/enquire" }}
-          secondary={{ label: t("openSecondary"), href: "/about" }}
-          credit={t("heroCredit")}
-          scrollCue={t("scrollCue")}
-        />
-        <SpotlightBar spotlight={spotlight} />
-        <CredentialStrip label={vt("stripLabel")} linkLabel={vt("stripLink")} />
+        {DIGITAL_SALES_ENABLED ? (
+          <>
+            <ShopHome availability={availability} vartaPrices={vartaPrices} reviews={reviews} />
+            <SpotlightBar spotlight={spotlight} />
+          </>
+        ) : (
+          <>
+          {/* ══ 1 · Opening ═══════════════════════════════════════════════════ */}
+          <StatementHero
+            image="/images/stock/kampala-skyline.jpg"
+            alt={alt("kampala")}
+            label={t("openLabel")}
+            lines={[t("openTitle1"), t("openTitle2")]}
+            lead={t("openLead")}
+            cta={{ label: t("openCta"), href: "/enquire" }}
+            secondary={{ label: t("openSecondary"), href: "/about" }}
+            credit={t("heroCredit")}
+            scrollCue={t("scrollCue")}
+          />
+          <SpotlightBar spotlight={spotlight} />
+          <CredentialStrip label={vt("stripLabel")} linkLabel={vt("stripLink")} />
 
-        {/* ══ 2 · Four doors — each shows the photograph its page opens on ═ */}
-        <Section tone="paper" aria-labelledby="doors-heading">
-          <h2 id="doors-heading" className="sr-only">{t("doorsHeading")}</h2>
-          <Container>
-            <BusinessDoors />
-          </Container>
-        </Section>
+          {/* ══ 2 · Four doors — each shows the photograph its page opens on ═ */}
+          <Section tone="paper" aria-labelledby="doors-heading">
+            <h2 id="doors-heading" className="sr-only">{t("doorsHeading")}</h2>
+            <Container>
+              <BusinessDoors />
+            </Container>
+          </Section>
 
-        <ImageBand image="/photos/process-road.jpg" alt={alt("openRoad")} statement={t("bandStatement")} />
+          <ImageBand image="/photos/process-road.jpg" alt={alt("openRoad")} statement={t("bandStatement")} />
+          </>
+        )}
 
         {/* ══ 3 · Evidence — a pinned chapter: the device turns and opens as
                the measured result builds up beside it ══════════════════════ */}

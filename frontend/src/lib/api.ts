@@ -289,13 +289,15 @@ export interface ReserveFetPayload {
   /** Customer will pay online next — tunes the confirmation email/copy. */
   pay_online?: boolean;
   /** Online buy flow: a refundable deposit now, or the full price. */
-  payment_option?: "full" | "deposit";
+  payment_option?: "full" | "deposit" | "parts";
   /** Fitting booked at checkout: YYYY-MM-DD, Monday–Saturday. */
   preferred_installation_date?: string;
   installation_location?: string;
   vehicle?: string;
   /** Agreed to WhatsApp/SMS reminders about this order. */
   contact_opt_in?: boolean;
+  /** Who referred them (name or phone): "Give 100,000, get 100,000". */
+  referred_by?: string;
   attribution?: Record<string, string | undefined>;
 }
 
@@ -382,4 +384,56 @@ export async function getSpotlight(page: "home" | "fet", locale: string): Promis
   } catch {
     return null;
   }
+}
+
+/* ─── Varta batteries ───────────────────────────────────────────────────── */
+
+/** Approved selling prices ("CODE|AH" → UGX, VAT inclusive). Server-side, cached 5 min. Empty when unreachable. */
+export async function getVartaPrices(): Promise<Record<string, number>> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/varta/prices`, { headers: { Accept: "application/json" }, next: { revalidate: 300 } });
+    if (!res.ok) return {};
+    const json = (await res.json()) as { prices?: Record<string, number> };
+    return json.prices ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export interface VartaOrderPayload {
+  customer_name: string;
+  customer_email: string;
+  customer_phone: string;
+  company?: string;
+  lines: { code: string; ah: number; qty: number }[];
+  delivery: "collect" | "quote";
+  delivery_address?: string;
+  contact_opt_in?: boolean;
+  attribution?: Record<string, string | undefined>;
+}
+
+export async function createVartaOrder(payload: VartaOrderPayload): Promise<Order> {
+  const res = await request<ApiResponse<Order>>("/varta/orders", { method: "POST", body: JSON.stringify(payload) });
+  trackConversion("reserve", { category: "VARTA", value: res.data?.total, currency: "UGX", transactionId: res.data?.reference, email: payload.customer_email, phone: payload.customer_phone });
+  return res.data;
+}
+
+/* ─── Reviews ───────────────────────────────────────────────────────────── */
+
+export interface PublicReviews { count: number; average: number | null; reviews: { rating: number; comment: string | null; name: string; town: string | null; date: string }[] }
+
+/** Approved reviews for a product; empty until at least 5 are approved. */
+export async function getReviews(product: "FET" | "VARTA"): Promise<PublicReviews> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/reviews?product=${product}`, { headers: { Accept: "application/json" }, next: { revalidate: 600 } });
+    if (!res.ok) return { count: 0, average: null, reviews: [] };
+    return (await res.json()) as PublicReviews;
+  } catch {
+    return { count: 0, average: null, reviews: [] };
+  }
+}
+
+export async function submitReview(reference: string, body: { email: string; rating: number; comment?: string; display_name: string; town?: string; consent: boolean }): Promise<string> {
+  const res = await request<{ message?: string }>(`/orders/${reference}/review`, { method: "POST", body: JSON.stringify(body) });
+  return res.message ?? "Thank you.";
 }

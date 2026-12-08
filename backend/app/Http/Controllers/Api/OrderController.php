@@ -169,13 +169,15 @@ class OrderController extends Controller
             'notes'          => ['nullable', 'string', 'max:2000'],
             'pay_online'     => ['nullable', 'boolean'],
             // Online "Buy" flow: pay a refundable deposit now, or the full price.
-            'payment_option' => ['nullable', 'in:full,deposit'],
+            'payment_option' => ['nullable', 'in:full,deposit,parts'],
             // The fitting booked at checkout (Mon–Sat, from tomorrow, within 90 days).
             'preferred_installation_date' => ['nullable', 'date', 'after:today', 'before:+91 days'],
             'installation_location'       => ['nullable', 'string', 'max:255'],
             'vehicle'        => ['nullable', 'string', 'max:200'],
             // Opt-in to WhatsApp/SMS reminders about this order (DPPA 2019).
             'contact_opt_in' => ['nullable', 'boolean'],
+            // "Give 100,000, get 100,000": who referred them (name or phone). Sales applies the reward.
+            'referred_by'    => ['nullable', 'string', 'max:120'],
             // Where the buyer came from (ad, search, WhatsApp…), as on enquiries.
             'attribution'    => ['nullable', 'array'],
         ]);
@@ -221,14 +223,21 @@ class OrderController extends Controller
         // A deposit only makes sense when we can take it online, in UGX, and it
         // is smaller than the price; otherwise the order is paid in full.
         $depositPerUnit = (int) config('payments.fet_deposit_ugx', 0);
-        $deposit = ($payOnline && $currency === 'UGX' && ($data['payment_option'] ?? 'full') === 'deposit' && $depositPerUnit > 0)
+        $option  = $data['payment_option'] ?? 'full';
+        $months  = (int) config('payments.fet_pay_in_parts_months', 0);
+        if ($option === 'parts' && ($months < 1 || $qty > 2)) {
+            $option = 'deposit'; // pay in parts is switched off: fall back to deposit + balance
+        }
+        $deposit = ($payOnline && $currency === 'UGX' && in_array($option, ['deposit', 'parts'], true) && $depositPerUnit > 0)
             ? min($depositPerUnit * $qty, $lineTotal)
             : 0;
         if ($deposit >= $lineTotal) {
             $deposit = 0;
         }
 
-        $order = DB::transaction(function () use ($data, $currency, $qty, $lineTotal, $product, $request, $deposit, $payOnline) {
+        $parts = ($deposit > 0 && $option === 'parts') ? $months : 0;
+
+        $order = DB::transaction(function () use ($data, $currency, $qty, $lineTotal, $product, $request, $deposit, $payOnline, $parts) {
             $order = Order::create([
                 'reference'        => self::makeReference(),
                 'user_id'          => $request->user()?->id,
@@ -272,11 +281,25 @@ class OrderController extends Controller
                     'amount'   => $deposit,
                     'due_date' => now()->toDateString(),
                 ]);
-                $plan->payments()->create([
-                    'label'    => 'Balance when fitted',
-                    'amount'   => $lineTotal - $deposit,
-                    'due_date' => $data['preferred_installation_date'] ?? now()->addDays(7)->toDateString(),
-                ]);
+                $fitDay = \Illuminate\Support\Carbon::parse($data['preferred_installation_date'] ?? now()->addDays(7));
+                if ($parts > 0) {
+                    // Balance in equal monthly parts; the last one absorbs the rounding.
+                    $balance = $lineTotal - $deposit;
+                    $each    = intdiv($balance, $parts);
+                    for ($n = 1; $n <= $parts; $n++) {
+                        $plan->payments()->create([
+                            'label'    => "Monthly payment {$n} of {$parts}",
+                            'amount'   => $n === $parts ? $balance - $each * ($parts - 1) : $each,
+                            'due_date' => $fitDay->copy()->addMonthsNoOverflow($n)->toDateString(),
+                        ]);
+                    }
+                } else {
+                    $plan->payments()->create([
+                        'label'    => 'Balance when fitted',
+                        'amount'   => $lineTotal - $deposit,
+                        'due_date' => $fitDay->toDateString(),
+                    ]);
+                }
             }
 
             // The order as a lead, so the console counts it by channel (ad,
@@ -291,11 +314,12 @@ class OrderController extends Controller
                 'message'          => "Website order {$order->reference}: {$product->name} × {$qty}.",
                 'requirements'     => array_values(array_filter([
                     ['key' => 'order', 'label' => 'Website order', 'value' => $order->reference],
-                    ['key' => 'payment', 'label' => 'Payment', 'value' => $deposit > 0 ? 'Deposit online, balance at fitting' : ($payOnline ? 'Full price online' : 'Pay before fitting (offline)')],
+                    ['key' => 'payment', 'label' => 'Payment', 'value' => $parts > 0 ? "Deposit online, then {$parts} monthly payments" : ($deposit > 0 ? 'Deposit online, balance at fitting' : ($payOnline ? 'Full price online' : 'Pay before fitting (offline)'))],
                     ! empty($data['vehicle']) ? ['key' => 'vehicle', 'label' => 'Vehicle', 'value' => $data['vehicle']] : null,
                     ! empty($data['preferred_installation_date']) ? ['key' => 'fitting_date', 'label' => 'Fitting day', 'value' => $data['preferred_installation_date']] : null,
                     ! empty($data['installation_location']) ? ['key' => 'fitting_place', 'label' => 'Fitting place', 'value' => $data['installation_location']] : null,
                     ['key' => 'contact_opt_in', 'label' => 'WhatsApp/SMS reminders', 'value' => ! empty($data['contact_opt_in']) ? 'Yes' : 'No'],
+                    ! empty($data['referred_by']) ? ['key' => 'referred_by', 'label' => 'Referred by (reward: 100,000 each)', 'value' => $data['referred_by']] : null,
                 ])),
                 'assigned_to'      => config('enquiries.routing')['FET']['team'] ?? config('enquiries.default_team'),
             ], LeadSource::resolve($data['attribution'] ?? [])));

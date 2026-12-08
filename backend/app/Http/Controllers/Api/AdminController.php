@@ -560,6 +560,15 @@ class AdminController extends Controller
             }
         }
 
+        if (isset($data['delivered_at']) && $order->enquiry_id) {
+            // Website orders: ask for a review once, now that it is fitted/collected.
+            try {
+                \Illuminate\Support\Facades\Mail::to($order->customer_email)->send(new \App\Mail\ReviewRequest($order));
+            } catch (\Throwable $e) {
+                Log::warning('Review request email failed', ['order_id' => $order->id, 'error' => $e->getMessage()]);
+            }
+        }
+
         if (isset($data['delivered_at'])) {
             try {
                 $docs->generateInstallationCertificate($order);

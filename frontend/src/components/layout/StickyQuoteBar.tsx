@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { CONTACT_PHONE } from "@/lib/constants";
 
 // Routes where a contact dock would be redundant or in the way.
-const HIDDEN_ON = ["/enquire", "/contact", "/account", "/shop/cart", "/shop/checkout", "/unsubscribe", "/display", "/websites/demo"];
+const HIDDEN_ON = ["/products/fuel-eco-tech/buy", "/enquire", "/contact", "/account", "/shop/cart", "/shop/checkout", "/unsubscribe", "/display", "/websites/demo"];
 const telHref = `tel:${CONTACT_PHONE.replace(/\s+/g, "")}`;
 const waHref = `https://wa.me/${CONTACT_PHONE.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
   "Hi Vitorra Holdings, I'd like to know more about your products.",
@@ -24,6 +24,15 @@ export default function StickyQuoteBar() {
   const t = useTranslations("common");
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  // A page with its own bottom bar (the Varta basket) sets data-own-bar on
+  // <body>; the dock steps aside while it is there, so one thing floats.
+  const [ownBar, setOwnBar] = useState(false);
+  useEffect(() => {
+    const read = () => setOwnBar("ownBar" in document.body.dataset);
+    const mo = new MutationObserver(read);
+    mo.observe(document.body, { attributes: true, attributeFilter: ["data-own-bar"] });
+    return () => mo.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 600);
@@ -32,7 +41,7 @@ export default function StickyQuoteBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
+  if (ownBar || HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
 
   const tab = visible ? 0 : -1;
 

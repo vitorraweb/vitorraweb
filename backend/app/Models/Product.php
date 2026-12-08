@@ -43,6 +43,14 @@ class Product extends Model
         return $this->hasMany(Order::class);
     }
 
+    /** A Varta price change shows on the website at once, not after the 5-minute cache. */
+    protected static function booted(): void
+    {
+        $forget = fn (Product $p) => $p->category === 'VARTA' ? \Illuminate\Support\Facades\Cache::forget('varta:prices') : null;
+        static::saved($forget);
+        static::deleted($forget);
+    }
+
     public function scopePublished($query)
     {
         return $query->where('is_published', true);

@@ -13,6 +13,8 @@ export type FetAvailability = {
   checked_at: string;
   /** Refundable online deposit per device in UGX (0 = full payment only). From backend config. */
   deposit_ugx?: number;
+  /** Pay in parts: monthly payments after fitting (0 = off until Finance switches it on). */
+  pay_in_parts_months?: number;
 };
 
 export async function getFetAvailability(): Promise<FetAvailability | null> {

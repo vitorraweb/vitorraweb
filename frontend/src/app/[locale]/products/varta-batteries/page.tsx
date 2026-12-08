@@ -12,12 +12,14 @@ import { SectionHead, ContactBand } from "@/components/system/blocks";
 import { VARTA_ENABLED, VARTA_LIVE } from "@/lib/config";
 import { VARTA_SERIES, VARTA_FACTS, VARTA_FITTING_RULES, VARTA_FAQ } from "@/lib/varta-content";
 import { localeAlternates } from "@/lib/seo";
+import { getVartaPrices } from "@/lib/api";
 
 /* ─── Varta batteries — Quiet Authority ───────────────────────────────────────
-   A quote-led range page for garages, fleets and dealers. It states only what
-   Varta's catalogue says (attributed to it) and leaves price, stock, delivery
-   and warranty to the written quote. No Varta logo or photographs appear until
-   written permission is held. Hidden by NEXT_PUBLIC_VARTA (see lib/config.ts):
+   The Varta range for garages, fleets, dealers and drivers. It states only what
+   Varta's catalogue says (attributed to it). Prices appear only where Finance
+   has entered an approved price on the product record (Admin → Products);
+   everything else stays on quote. Logo and photos from the Varta catalogue
+   under the Vitorra–Varta partnership (public/varta/README.md). Hidden by NEXT_PUBLIC_VARTA (see lib/config.ts):
    off = 404, preview = reachable and noindex, live = linked and indexed.     */
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -33,6 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function VartaPage({ params }: { params: Promise<{ locale: string }> }) {
   if (!VARTA_ENABLED) notFound();
   setRequestLocale((await params).locale);
+  const prices = await getVartaPrices();
+  const priced = Object.keys(prices).length;
 
   return (
     <>
@@ -47,7 +51,9 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
                 The right Varta battery, quoted for your workshop or fleet.
               </Heading>
               <Text size="lead" className="mt-6 max-w-[32rem] q-rise">
-                Choose from the Varta range by type, capacity and size. Build your list, send it, and we reply with a written quote.
+                {priced > 0
+                  ? "Choose from the Varta range by type, capacity and size. Buy online where a price is shown and collect from our Kampala store, or send your list for a written quote."
+                  : "Choose from the Varta range by type, capacity and size. Build your list, send it, and we reply with a written quote."}
               </Text>
               <div className="mt-10 flex flex-wrap gap-3 q-rise">
                 <ButtonLink href="#varta-range">See the range</ButtonLink>
@@ -68,7 +74,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             { k: "In the range", v: `${VARTA_FACTS.models} models` },
             { k: "Capacity", v: `${VARTA_FACTS.minAh} to ${VARTA_FACTS.maxAh} Ah` },
             { k: "Types", v: `${VARTA_FACTS.series} kinds of battery` },
-            { k: "Price", v: "Written quote" },
+            { k: "Price", v: priced > 0 ? "Online or on quote" : "Written quote" },
           ]}
         />
 
@@ -99,8 +105,8 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         {/* ══ Range ═════════════════════════════════════════════════════════ */}
         <Section tone="deep" id="varta-range" aria-labelledby="varta-range-title">
           <Container>
-            <SectionHead id="varta-range-title" label="The range" title="Find a model and add it to your quote." body="Sizes and capacities are from the supplier's list. We confirm price, availability and delivery in your quote." className="mb-10 sm:mb-14" />
-            <VartaRange />
+            <SectionHead id="varta-range-title" label="The range" title={priced > 0 ? "Find your battery." : "Find a model and add it to your quote."} body={priced > 0 ? "Sizes and capacities are from the supplier's list. Prices include VAT and are for collection from our Kampala store." : "Sizes and capacities are from the supplier's list. We confirm price, availability and delivery in your quote."} className="mb-10 sm:mb-14" />
+            <VartaRange prices={prices} />
           </Container>
         </Section>
 
@@ -121,12 +127,12 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         {/* ══ How it works ══════════════════════════════════════════════════ */}
         <Section tone="paper" aria-labelledby="varta-how">
           <Container>
-            <SectionHead id="varta-how" label="How it works" title="Three steps, no checkout." className="mb-10 sm:mb-14" />
+            <SectionHead id="varta-how" label="How it works" title={priced > 0 ? "Three steps." : "Three steps, no checkout."} className="mb-10 sm:mb-14" />
             <ol className="grid gap-px bg-line md:grid-cols-3 border border-line">
               {[
-                ["You choose", "Pick models and quantities above, or tell us the vehicle."],
-                ["We quote", "We reply in writing with price, availability and delivery."],
-                ["You decide", "You approve the quote before anything is ordered."],
+                ...(priced > 0
+                  ? [["You choose", "Pick models and quantities above, or tell us the vehicle."], ["You pay or ask", "Pay online where a price is shown, or send your list for a written quote."], ["You collect", "We call when your order is ready at our Kampala store."]]
+                  : [["You choose", "Pick models and quantities above, or tell us the vehicle."], ["We quote", "We reply in writing with price, availability and delivery."], ["You decide", "You approve the quote before anything is ordered."]]),
               ].map(([t, b], i) => (
                 <li key={t} className="bg-paper p-6 sm:p-8">
                   <p className="t-label text-ink-muted">Step {i + 1}</p>

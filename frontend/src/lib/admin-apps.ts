@@ -3,6 +3,7 @@ import {
   MessageSquare, Workflow, Contact, Target, LayoutTemplate, CreditCard, FlaskConical,
   TrendingUp, LayoutDashboard, CalendarCheck, Hourglass, Briefcase, CalendarDays,
   CheckSquare, Truck, Package, FileText, Images, Send, Mail, UserCog, ShieldCheck, FileSignature, FolderLock, FileCheck, Megaphone, Mails, Layers, Palette, Flame, Sparkles, Video, UserCircle, ClipboardCheck, CalendarRange, CalendarClock, MonitorPlay, Type, ClipboardList,
+  Star,
 } from "lucide-react";
 import { canAccess, type AdminUser } from "@/lib/auth";
 
@@ -71,6 +72,7 @@ export const ADMIN_APPS: AdminApp[] = [
     id: "orders", name: "Orders", blurb: "Orders, part-payments and payment records", icon: ShoppingCart, area: "Sell",
     items: [
       { label: "Orders",   href: "/admin/orders",   icon: ShoppingCart, module: "orders", keywords: "sales installments" },
+      { label: "Reviews",  href: "/admin/reviews",  icon: Star,         module: "orders", keywords: "ratings testimonials customer feedback approve" },
       { label: "Payments", href: "/admin/payments", icon: CreditCard,   adminOnly: true, keywords: "gateway transactions" },
     ],
   },

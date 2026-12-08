@@ -66,3 +66,10 @@ export const DIGITAL_SALES_LIVE = DIGITAL_SALES_MODE === "live";
 /** Coffee and logistics are parked while the site focuses on selling FET and Varta. */
 export const PARKED_BUSINESSES: readonly string[] = DIGITAL_SALES_ENABLED ? ["coffee", "logistics"] : [];
 export const isParked = (key: string) => PARKED_BUSINESSES.includes(key);
+
+/* FET GUARANTEE — the 30-day fuel-saving guarantee (planning/12 §3). A public
+   money-back promise: only switch on (NEXT_PUBLIC_FET_GUARANTEE=on) once the
+   Director has signed off the wording and the refund budget.                  */
+export const FET_GUARANTEE_ENABLED = process.env.NEXT_PUBLIC_FET_GUARANTEE === "on";
+export const FET_GUARANTEE_TEXT =
+  "If your fuel use has not fallen by at least 5% after 30 days, measured with a fuel log we set up with you at fitting, we remove the device and refund the price in full.";

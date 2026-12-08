@@ -6,7 +6,9 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { ArrowRight, Check, Loader2, Minus, Plus, ShieldCheck } from "lucide-react";
 import { payOrder, reserveFet } from "@/lib/api";
 import { getAttribution } from "@/lib/attribution";
-import { ONLINE_PAYMENTS_ENABLED } from "@/lib/config";
+import { FET_GUARANTEE_ENABLED, FET_GUARANTEE_TEXT, ONLINE_PAYMENTS_ENABLED } from "@/lib/config";
+import { CONTACT_PHONE } from "@/lib/constants";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { isValidPhone } from "@/lib/phone";
 import { FET_TIERS, TIER_CODE, engineSpanLabel, formatUgx, type FetTier } from "@/lib/fet-pricing";
 import { FetStockBadge } from "@/components/sections/FetStockBadge";
@@ -22,6 +24,7 @@ import type { FetAvailability } from "@/lib/fet-availability";
    the console like every reservation, plus a lead tagged with its channel.   */
 
 const OFFICE = "Vitorra office, Kampala";
+const WHATSAPP = `https://wa.me/${CONTACT_PHONE.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Vitorra, I have a question before I buy Fuel Eco Tech: ")}`;
 
 /** The next `n` fitting days: Monday to Saturday, from tomorrow. */
 function fittingDays(n: number): Date[] {
@@ -55,15 +58,21 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [optIn, setOptIn] = useState(false);
+  const [referredBy, setReferredBy] = useState("");
   const depositPerUnit = ONLINE_PAYMENTS_ENABLED ? availability?.deposit_ugx ?? 0 : 0;
-  const [payment, setPayment] = useState<"deposit" | "full">(depositPerUnit > 0 ? "deposit" : "full");
+  const offeredMonths = depositPerUnit > 0 ? availability?.pay_in_parts_months ?? 0 : 0;
+  const [payment, setPayment] = useState<"deposit" | "parts" | "full">(depositPerUnit > 0 ? "deposit" : "full");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
 
   const days = useMemo(() => fittingDays(12), []);
   const total = tier ? tier.priceUgx * qty : 0;
   const deposit = depositPerUnit > 0 ? Math.min(depositPerUnit * qty, total) : 0;
-  const useDeposit = payment === "deposit" && deposit > 0 && deposit < total;
+  // Pay in parts is for one or two vehicles (planning/12 §2); fleets go through Sales.
+  const months = qty <= 2 ? offeredMonths : 0;
+  // "Parts" with no parts on offer (3+ vehicles) falls back to deposit + balance, never to full payment.
+  const useDeposit = (payment === "deposit" || payment === "parts") && deposit > 0 && deposit < total;
+  const monthly = months > 0 ? Math.ceil((total - deposit) / months) : 0;
   const dueNow = useDeposit ? deposit : total;
 
   const validate = (): Errors => {
@@ -96,11 +105,12 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
         customer_email: email.trim(),
         customer_phone: phone.trim(),
         pay_online: ONLINE_PAYMENTS_ENABLED,
-        payment_option: useDeposit ? "deposit" : "full",
+        payment_option: !useDeposit ? "full" : payment === "parts" && months > 0 ? "parts" : "deposit",
         preferred_installation_date: date,
         installation_location: place === "office" ? OFFICE : `Customer site: ${address.trim()}`,
         vehicle: vehicle.trim() || undefined,
         contact_opt_in: optIn,
+        referred_by: referredBy.trim() || undefined,
         attribution: { ...getAttribution() },
       });
       if (ONLINE_PAYMENTS_ENABLED) {
@@ -163,7 +173,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
             <input value={vehicle} onChange={(e) => setVehicle(e.target.value)} maxLength={200} placeholder="For example Toyota Hiace 2.7 petrol"
               className="w-full min-h-12 border border-line-strong bg-paper px-4 text-base text-ink placeholder:text-ink-muted" />
           </label>
-          <p className="t-small text-ink-muted mt-2">Not sure which fits? <Link href="/products/fuel-eco-tech/catalogue" className="q-link">See the full fitting list</Link> or ask us on WhatsApp.</p>
+          <p className="t-small text-ink-muted mt-2">Not sure which fits? <Link href="/products/fuel-eco-tech/catalogue" className="q-link">See the full fitting list</Link> or <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">ask us on WhatsApp</a>.</p>
         </section>
 
         {/* 2 · Fitting */}
@@ -234,10 +244,14 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
           {deposit > 0 && deposit < total && (
             <fieldset className="mt-6">
               <legend className="t-label text-ink-muted mb-3">How would you like to pay?</legend>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {([["deposit", `Deposit now: ${formatUgx(deposit)}`, `Balance of ${formatUgx(total - deposit)} when your device is fitted. Refundable until fitting.`], ["full", `Pay in full: ${formatUgx(total)}`, "Nothing more to pay on the day."]] as const).map(([k, t, b]) => (
-                  <label key={k} className={`cursor-pointer rounded-frame border p-4 ${payment === k ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
-                    <input type="radio" name="payment" value={k} checked={payment === k} onChange={() => setPayment(k)} className="sr-only" />
+              <div className={`grid gap-3 ${months > 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                {([
+                  ["deposit", `Deposit now: ${formatUgx(deposit)}`, `Balance of ${formatUgx(total - deposit)} when your device is fitted. Refundable until fitting.`],
+                  ...(months > 0 ? [["parts", `Pay in parts: ${formatUgx(deposit)} now`, `Then ${months} monthly payments of about ${formatUgx(monthly)}, starting a month after fitting. No fee. The device is ours until the last payment.`] as const] : []),
+                  ["full", `Pay in full: ${formatUgx(total)}`, "Nothing more to pay on the day."],
+                ] as const).map(([k, t, b]) => (
+                  <label key={k} className={`cursor-pointer rounded-frame border p-4 ${payment === k || (k === "deposit" && payment === "parts" && months === 0) ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
+                    <input type="radio" name="payment" value={k} checked={payment === k || (k === "deposit" && payment === "parts" && months === 0)} onChange={() => setPayment(k)} className="sr-only" />
                     <span className="block text-ink font-medium font-numeric">{t}</span>
                     <span className="block t-small text-ink-muted mt-1">{b}</span>
                   </label>
@@ -246,17 +260,28 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
             </fieldset>
           )}
 
+          {offeredMonths > 0 && qty > 2 && (
+            <p className="t-small text-ink-muted mt-3">Paying in parts is for one or two vehicles. For a fleet, <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">ask Sales about a fleet plan</a>.</p>
+          )}
+
+          <label className="block mt-6">
+            <span className="t-label text-ink-muted block mb-2">Referred by someone? (optional)</span>
+            <input value={referredBy} onChange={(e) => setReferredBy(e.target.value)} maxLength={120} placeholder="Their name or phone number" className={inputCls} />
+            <span className="block t-small text-ink-muted mt-2">You get UGX 100,000 off at fitting, and they get UGX 100,000 credit once your device is fitted and paid.</span>
+          </label>
+
           <label className="mt-6 flex items-start gap-3 cursor-pointer">
             <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-1 size-5 accent-[#1E1E1E]" />
             <span className="t-small text-ink-soft">Send me WhatsApp or SMS reminders about this order and my fitting. You can stop them at any time.</span>
           </label>
+          <div className="lg:hidden"><Assurances /></div>
         </section>
       </div>
 
       {/* Summary: sticky beside the steps on a laptop */}
       <aside className="hidden lg:block lg:col-span-5">
         <div className="sticky top-32 rounded-frame border border-line-strong bg-paper p-7">
-          <Summary tier={tier} qty={qty} date={date} place={place === "office" ? OFFICE : address || "Your premises"} total={total} useDeposit={useDeposit} dueNow={dueNow} />
+          <Summary tier={tier} qty={qty} date={date} place={place === "office" ? OFFICE : address || "Your premises"} total={total} useDeposit={useDeposit} dueNow={dueNow} balanceLabel={payment === "parts" && months > 0 ? `Then ${months} monthly payments` : "Balance at fitting"} />
           <PayButton status={status} dueNow={dueNow} onClick={submit} className="mt-6 w-full" />
           <Assurances />
         </div>
@@ -294,7 +319,7 @@ function Field({ label, field, error, className, children }: { label: string; fi
   );
 }
 
-function Summary({ tier, qty, date, place, total, useDeposit, dueNow }: { tier: FetTier | null; qty: number; date: string; place: string; total: number; useDeposit: boolean; dueNow: number }) {
+function Summary({ tier, qty, date, place, total, useDeposit, dueNow, balanceLabel }: { tier: FetTier | null; qty: number; date: string; place: string; total: number; useDeposit: boolean; dueNow: number; balanceLabel: string }) {
   return (
     <div>
       <p className="t-label text-ink-muted">Your order</p>
@@ -310,7 +335,7 @@ function Summary({ tier, qty, date, place, total, useDeposit, dueNow }: { tier: 
         <div className="flex justify-between gap-4"><dt className="text-ink-muted">Fitting</dt><dd className="text-ink text-right">{date ? longFmt.format(new Date(`${date}T12:00:00`)) : "Not booked yet"}</dd></div>
         <div className="flex justify-between gap-4"><dt className="text-ink-muted">Where</dt><dd className="text-ink text-right">{place}</dd></div>
         <div className="flex justify-between gap-4 border-t border-line pt-3"><dt className="text-ink-muted">Price, installed</dt><dd className="text-ink font-numeric">{tier ? formatUgx(total) : "—"}</dd></div>
-        {useDeposit && <div className="flex justify-between gap-4"><dt className="text-ink-muted">Balance at fitting</dt><dd className="text-ink font-numeric">{formatUgx(total - dueNow)}</dd></div>}
+        {useDeposit && <div className="flex justify-between gap-4"><dt className="text-ink-muted">{balanceLabel}</dt><dd className="text-ink font-numeric">{formatUgx(total - dueNow)}</dd></div>}
         <div className="flex justify-between gap-4 border-t border-line-strong pt-3 text-base"><dt className="text-ink">{useDeposit ? "Pay today (deposit)" : "Pay today"}</dt><dd className="text-ink font-numeric font-medium">{tier ? formatUgx(dueNow) : "—"}</dd></div>
       </dl>
     </div>
@@ -332,9 +357,11 @@ function PayButton({ status, dueNow, onClick, compact, className }: { status: st
 function Assurances() {
   return (
     <ul className="mt-6 space-y-2 t-small text-ink-soft">
+      {FET_GUARANTEE_ENABLED && <li className="flex gap-2 font-medium text-ink"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />{FET_GUARANTEE_TEXT}</li>}
       <li className="flex gap-2"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay by MTN Mobile Money, Airtel Money or card, on a secure Flutterwave page.</li>
       <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />The deposit is refundable until your device is fitted.</li>
       <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Our team calls to confirm the time of your fitting.</li>
+      <li className="flex gap-2 pt-2"><WhatsAppIcon className="size-4 mt-0.5 shrink-0" /><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">Questions? WhatsApp us before you pay</a></li>
     </ul>
   );
 }

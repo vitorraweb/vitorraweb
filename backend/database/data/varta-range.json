@@ -1,0 +1,1155 @@
+{
+ "source": "EADL 'PRICE LIST VARTA EXPORT' specifications (no prices). Mirrors frontend/src/lib/varta-range.ts.",
+ "models": [
+  {
+   "series": "silver",
+   "code": "C6",
+   "ah": 52,
+   "cca": 520,
+   "casing": "T4/LB1",
+   "size": "207 x 175 x 175 mm",
+   "kg": 11.97,
+   "ean": "4016987119747"
+  },
+  {
+   "series": "silver",
+   "code": "C30",
+   "ah": 54,
+   "cca": 530,
+   "casing": "H4/L1",
+   "size": "207 x 175 x 190 mm",
+   "kg": 12.7,
+   "ean": "4016987119730"
+  },
+  {
+   "series": "silver",
+   "code": "D21",
+   "ah": 61,
+   "cca": 600,
+   "casing": "T5/LB2",
+   "size": "242 x 175 x 175 mm",
+   "kg": 13.99,
+   "ean": "4016987119778"
+  },
+  {
+   "series": "silver",
+   "code": "D15",
+   "ah": 63,
+   "cca": 610,
+   "casing": "H5/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 14.85,
+   "ean": "4016987119754"
+  },
+  {
+   "series": "silver",
+   "code": "E38",
+   "ah": 74,
+   "cca": 750,
+   "casing": "T6/LB3",
+   "size": "278 x 175 x 175 mm",
+   "kg": 16.98,
+   "ean": "4016987119792"
+  },
+  {
+   "series": "silver",
+   "code": "E44",
+   "ah": 77,
+   "cca": 780,
+   "casing": "H6/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 17.54,
+   "ean": "4016987119785"
+  },
+  {
+   "series": "silver",
+   "code": "F18",
+   "ah": 85,
+   "cca": 800,
+   "casing": "T7/LB4",
+   "size": "315 x 175 x 175 mm",
+   "kg": 18.79,
+   "ean": "4016987119563"
+  },
+  {
+   "series": "silver",
+   "code": "F19",
+   "ah": 85,
+   "cca": 800,
+   "casing": "H7/L4",
+   "size": "315 x 175 x 190 mm",
+   "kg": 19.36,
+   "ean": "4016987143636"
+  },
+  {
+   "series": "silver",
+   "code": "H3",
+   "ah": 100,
+   "cca": 830,
+   "casing": "H8/L5",
+   "size": "353 x 175 x 190 mm",
+   "kg": 21.71,
+   "ean": "4016987119808"
+  },
+  {
+   "series": "silver",
+   "code": "I1",
+   "ah": 110,
+   "cca": 920,
+   "casing": "H9",
+   "size": "393 x 175 x 190 mm",
+   "kg": 23.91,
+   "ean": "4016987119587"
+  },
+  {
+   "series": "blue",
+   "code": "A13",
+   "ah": 40,
+   "cca": 330,
+   "casing": "B19LS",
+   "size": "187 x 127 x 227 mm",
+   "kg": 9.74,
+   "ean": "4016987142752"
+  },
+  {
+   "series": "blue",
+   "code": "A14",
+   "ah": 40,
+   "cca": 330,
+   "casing": "B19L",
+   "size": "187 x 127 x 227 mm",
+   "kg": 9.74,
+   "ean": "4016987119617"
+  },
+  {
+   "series": "blue",
+   "code": "A15",
+   "ah": 40,
+   "cca": 330,
+   "casing": "B19R",
+   "size": "187 x 127 x 227 mm",
+   "kg": 9.74,
+   "ean": "4016987119624"
+  },
+  {
+   "series": "blue",
+   "code": "B18",
+   "ah": 44,
+   "cca": 440,
+   "casing": "T4/LB1",
+   "size": "207 x 175 x 175 mm",
+   "kg": 11.04,
+   "ean": "4016987119495"
+  },
+  {
+   "series": "blue",
+   "code": "B36",
+   "ah": 44,
+   "cca": 420,
+   "casing": "H3/L0",
+   "size": "175 x 175 x 190 mm",
+   "kg": 10.64,
+   "ean": "4016987143605"
+  },
+  {
+   "series": "blue",
+   "code": "B31",
+   "ah": 45,
+   "cca": 330,
+   "casing": "B24L",
+   "size": "238 x 129 x 227 mm",
+   "kg": 11.43,
+   "ean": "4016987119631"
+  },
+  {
+   "series": "blue",
+   "code": "B32",
+   "ah": 45,
+   "cca": 330,
+   "casing": "B24R",
+   "size": "238 x 129 x 227 mm",
+   "kg": 11.43,
+   "ean": "4016987119648"
+  },
+  {
+   "series": "blue",
+   "code": "B33",
+   "ah": 45,
+   "cca": 330,
+   "casing": "B24S",
+   "size": "238 x 129 x 227 mm",
+   "kg": 11.43,
+   "ean": "4016987119655"
+  },
+  {
+   "series": "blue",
+   "code": "B34",
+   "ah": 45,
+   "cca": 330,
+   "casing": "B24RS",
+   "size": "238 x 129 x 227 mm",
+   "kg": 11.43,
+   "ean": "4016987119662"
+  },
+  {
+   "series": "blue",
+   "code": "C22",
+   "ah": 52,
+   "cca": 470,
+   "casing": "H4/L1",
+   "size": "207 x 175 x 190 mm",
+   "kg": 12.16,
+   "ean": "4016987119488"
+  },
+  {
+   "series": "blue",
+   "code": "D24",
+   "ah": 60,
+   "cca": 540,
+   "casing": "H5/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 14.69,
+   "ean": "4016987119501"
+  },
+  {
+   "series": "blue",
+   "code": "D43",
+   "ah": 60,
+   "cca": 540,
+   "casing": "H5R/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 14.28,
+   "ean": "4016987119518"
+  },
+  {
+   "series": "blue",
+   "code": "D47",
+   "ah": 60,
+   "cca": 540,
+   "casing": "D23L",
+   "size": "232 x 173 x 225 mm",
+   "kg": 14.11,
+   "ean": "4016987119679"
+  },
+  {
+   "series": "blue",
+   "code": "D48",
+   "ah": 60,
+   "cca": 540,
+   "casing": "D23R",
+   "size": "232 x 173 x 225 mm",
+   "kg": 14.11,
+   "ean": "4016987119686"
+  },
+  {
+   "series": "blue",
+   "code": "D59",
+   "ah": 60,
+   "cca": 540,
+   "casing": "T5/LB2",
+   "size": "242 x 175 x 175 mm",
+   "kg": 13.59,
+   "ean": "4016987119525"
+  },
+  {
+   "series": "blue",
+   "code": "E23",
+   "ah": 70,
+   "cca": 630,
+   "casing": "D26L",
+   "size": "261 x 175 x 220 mm",
+   "kg": 16.24,
+   "ean": "4016987119693"
+  },
+  {
+   "series": "blue",
+   "code": "E24",
+   "ah": 70,
+   "cca": 630,
+   "casing": "D26R",
+   "size": "261 x 175 x 220 mm",
+   "kg": 16.24,
+   "ean": "4016987119709"
+  },
+  {
+   "series": "blue",
+   "code": "E43",
+   "ah": 72,
+   "cca": 680,
+   "casing": "T6/LB3",
+   "size": "278 x 175 x 175 mm",
+   "kg": 16.7,
+   "ean": "4016987119556"
+  },
+  {
+   "series": "blue",
+   "code": "E11",
+   "ah": 74,
+   "cca": 680,
+   "casing": "H6/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 17.54,
+   "ean": "4016987119532"
+  },
+  {
+   "series": "blue",
+   "code": "E12",
+   "ah": 74,
+   "cca": 680,
+   "casing": "H6R/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 17.02,
+   "ean": "4016987119549"
+  },
+  {
+   "series": "blue",
+   "code": "F16",
+   "ah": 80,
+   "cca": 740,
+   "casing": "H7/L4",
+   "size": "315 x 175 x 190 mm",
+   "kg": 18.69,
+   "ean": "4016987143629"
+  },
+  {
+   "series": "blue",
+   "code": "F17",
+   "ah": 80,
+   "cca": 740,
+   "casing": "T7/LB4",
+   "size": "315 x 175 x 175 mm",
+   "kg": 18.79,
+   "ean": "4016987119440"
+  },
+  {
+   "series": "blue",
+   "code": "G3",
+   "ah": 95,
+   "cca": 800,
+   "casing": "H8/L5",
+   "size": "353 x 175 x 190 mm",
+   "kg": 21.12,
+   "ean": "4016987119570"
+  },
+  {
+   "series": "blue",
+   "code": "G7",
+   "ah": 95,
+   "cca": 830,
+   "casing": "D31L",
+   "size": "306 x 173 x 225 mm",
+   "kg": 20.23,
+   "ean": "4016987119716"
+  },
+  {
+   "series": "blue",
+   "code": "G8",
+   "ah": 95,
+   "cca": 830,
+   "casing": "D31R",
+   "size": "306 x 173 x 225 mm",
+   "kg": 20.23,
+   "ean": "4016987119723"
+  },
+  {
+   "series": "black",
+   "code": "B19",
+   "ah": 45,
+   "cca": 400,
+   "casing": "H4/L1",
+   "size": "207 x 175 x 190 mm",
+   "kg": 11.57,
+   "ean": "4016987119365"
+  },
+  {
+   "series": "black",
+   "code": "B20",
+   "ah": 45,
+   "cca": 400,
+   "casing": "H4R/L1",
+   "size": "207 x 175 x 190 mm",
+   "kg": 11.57,
+   "ean": "4016987119372"
+  },
+  {
+   "series": "black",
+   "code": "B23",
+   "ah": 45,
+   "cca": 300,
+   "casing": "E2",
+   "size": "219 x 135 x 225 mm",
+   "kg": 10.78,
+   "ean": "4016987119594"
+  },
+  {
+   "series": "black",
+   "code": "B24",
+   "ah": 45,
+   "cca": 300,
+   "casing": "E2R",
+   "size": "219 x 135 x 225 mm",
+   "kg": 10.78,
+   "ean": "4016987119600"
+  },
+  {
+   "series": "black",
+   "code": "C14",
+   "ah": 56,
+   "cca": 480,
+   "casing": "H5/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 13.47,
+   "ean": "4016987119396"
+  },
+  {
+   "series": "black",
+   "code": "E13",
+   "ah": 70,
+   "cca": 640,
+   "casing": "H6/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 16.45,
+   "ean": "4016987119426"
+  },
+  {
+   "series": "black",
+   "code": "E9",
+   "ah": 70,
+   "cca": 640,
+   "casing": "T6/LB3",
+   "size": "278 x 175 x 175 mm",
+   "kg": 15.73,
+   "ean": "4016987119433"
+  },
+  {
+   "series": "black",
+   "code": "F5",
+   "ah": 88,
+   "cca": 740,
+   "casing": "T8/LB5",
+   "size": "353 x 175 x 175 mm",
+   "kg": 19.78,
+   "ean": "4016987119464"
+  },
+  {
+   "series": "black",
+   "code": "F6",
+   "ah": 90,
+   "cca": 720,
+   "casing": "H8/L5",
+   "size": "353 x 175 x 190 mm",
+   "kg": 20.43,
+   "ean": "4016987119457"
+  },
+  {
+   "series": "efb",
+   "code": "N60",
+   "ah": 60,
+   "cca": 640,
+   "casing": "H5/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 16.93,
+   "ean": "4016987152300"
+  },
+  {
+   "series": "efb",
+   "code": "D54",
+   "ah": 65,
+   "cca": 650,
+   "casing": "T6/LB3",
+   "size": "278 x 175 x 175 mm",
+   "kg": 18.65,
+   "ean": "4016987144558"
+  },
+  {
+   "series": "efb",
+   "code": "N65",
+   "ah": 65,
+   "cca": 650,
+   "casing": "D23",
+   "size": "232 x 173 x 225 mm",
+   "kg": 16.93,
+   "ean": "4016987152546"
+  },
+  {
+   "series": "efb",
+   "code": "N70",
+   "ah": 70,
+   "cca": 760,
+   "casing": "H6/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 19.45,
+   "ean": "4016987152317"
+  },
+  {
+   "series": "efb",
+   "code": "N72",
+   "ah": 72,
+   "cca": 760,
+   "casing": "D26",
+   "size": "261 x 175 x 220 mm",
+   "kg": 19.48,
+   "ean": "4016987152553"
+  },
+  {
+   "series": "efb",
+   "code": "E46",
+   "ah": 75,
+   "cca": 730,
+   "casing": "T7/LB4",
+   "size": "315 x 175 x 175 mm",
+   "kg": 21.19,
+   "ean": "4016987144572"
+  },
+  {
+   "series": "efb",
+   "code": "N80",
+   "ah": 80,
+   "cca": 800,
+   "casing": "H7/L4",
+   "size": "315 x 175 x 190 mm",
+   "kg": 21.59,
+   "ean": "4016987152324"
+  },
+  {
+   "series": "efb",
+   "code": "N85",
+   "ah": 85,
+   "cca": 800,
+   "casing": "D31",
+   "size": "306 x 173 x 225 mm",
+   "kg": 21.83,
+   "ean": "4016987152560"
+  },
+  {
+   "series": "efb",
+   "code": "N95",
+   "ah": 95,
+   "cca": 850,
+   "casing": "H8/L5",
+   "size": "353 x 175 x 190 mm",
+   "kg": 24.39,
+   "ean": "4016987152331"
+  },
+  {
+   "series": "efb",
+   "code": "B90",
+   "ah": 190,
+   "cca": 1050,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 46.99,
+   "ean": "4016987149058"
+  },
+  {
+   "series": "efb",
+   "code": "C40",
+   "ah": 240,
+   "cca": 1200,
+   "casing": "C",
+   "size": "518 x 276 x 242 mm",
+   "kg": 59.47,
+   "ean": "4016987149065"
+  },
+  {
+   "series": "agm",
+   "code": "A9",
+   "ah": 50,
+   "cca": 540,
+   "casing": "H4/L1",
+   "size": "207 x 175 x 190 mm",
+   "kg": 14.9,
+   "ean": "4016987144497"
+  },
+  {
+   "series": "agm",
+   "code": "A8",
+   "ah": 60,
+   "cca": 680,
+   "casing": "H5/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 17.35,
+   "ean": "4016987144503"
+  },
+  {
+   "series": "agm",
+   "code": "LA60",
+   "ah": 60,
+   "cca": 680,
+   "casing": "H5/L2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 17.5,
+   "ean": "4016987142707"
+  },
+  {
+   "series": "agm",
+   "code": "A7",
+   "ah": 70,
+   "cca": 760,
+   "casing": "H6/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 20.09,
+   "ean": "4016987144510"
+  },
+  {
+   "series": "agm",
+   "code": "LA70",
+   "ah": 70,
+   "cca": 760,
+   "casing": "H6/L3",
+   "size": "278 x 175 x 190 mm",
+   "kg": 20.4,
+   "ean": "4016987142714"
+  },
+  {
+   "series": "agm",
+   "code": "A6",
+   "ah": 80,
+   "cca": 800,
+   "casing": "H7/L4",
+   "size": "315 x 175 x 190 mm",
+   "kg": 22.76,
+   "ean": "4016987144527"
+  },
+  {
+   "series": "agm",
+   "code": "LA80",
+   "ah": 80,
+   "cca": 800,
+   "casing": "H7/L4",
+   "size": "315 x 175 x 190 mm",
+   "kg": 22.76,
+   "ean": "4016987142721"
+  },
+  {
+   "series": "agm",
+   "code": "A5",
+   "ah": 95,
+   "cca": 850,
+   "casing": "H8/L5",
+   "size": "353 x 175 x 190 mm",
+   "kg": 25.92,
+   "ean": "4016987144534"
+  },
+  {
+   "series": "agm",
+   "code": "LA95",
+   "ah": 95,
+   "cca": 850,
+   "casing": "H8/L5",
+   "size": "353 x 175 x 190 mm",
+   "kg": 26.4,
+   "ean": "4016987142738"
+  },
+  {
+   "series": "agm",
+   "code": "A4",
+   "ah": 105,
+   "cca": 950,
+   "casing": "H9",
+   "size": "393 x 175 x 190 mm",
+   "kg": 29.4,
+   "ean": "4016987165492"
+  },
+  {
+   "series": "agm",
+   "code": "LA105",
+   "ah": 105,
+   "cca": 950,
+   "casing": "H9",
+   "size": "394 x 175 x 190 mm",
+   "kg": 29.4,
+   "ean": "4016987142745"
+  },
+  {
+   "series": "agm",
+   "code": "A1",
+   "ah": 210,
+   "cca": 1200,
+   "casing": "C",
+   "size": "518 x 276 x 242 mm",
+   "kg": 61.3,
+   "ean": "4016987152980"
+  },
+  {
+   "series": "agm",
+   "code": "LA210",
+   "ah": 210,
+   "cca": 1200,
+   "casing": "C",
+   "size": "518 x 276 x 242 mm",
+   "kg": 61.3,
+   "ean": "4016987152669"
+  },
+  {
+   "series": "heavy",
+   "code": "B39",
+   "ah": 45,
+   "cca": 300,
+   "casing": "T4",
+   "size": "207 x 175 x 175 mm",
+   "kg": 10.76,
+   "ean": "4016987128947"
+  },
+  {
+   "series": "heavy",
+   "code": "C20",
+   "ah": 55,
+   "cca": 420,
+   "casing": "H5",
+   "size": "242 x 175 x 190 mm",
+   "kg": 13.44,
+   "ean": "4016987128954"
+  },
+  {
+   "series": "heavy",
+   "code": "D33",
+   "ah": 66,
+   "cca": 510,
+   "casing": "H6",
+   "size": "278 x 175 x 190 mm",
+   "kg": 15.83,
+   "ean": "4016987128961"
+  },
+  {
+   "series": "heavy",
+   "code": "F10",
+   "ah": 88,
+   "cca": 680,
+   "casing": "H8",
+   "size": "353 x 175 x 190 mm",
+   "kg": 20.34,
+   "ean": "4016987128978"
+  },
+  {
+   "series": "heavy",
+   "code": "H4",
+   "ah": 100,
+   "cca": 600,
+   "casing": "D",
+   "size": "413 x 175 x 220 mm",
+   "kg": 27.43,
+   "ean": "4016987129005"
+  },
+  {
+   "series": "heavy",
+   "code": "H5",
+   "ah": 100,
+   "cca": 600,
+   "casing": "D",
+   "size": "413 x 175 x 220 mm",
+   "kg": 26.7,
+   "ean": "4016987129012"
+  },
+  {
+   "series": "heavy",
+   "code": "H9",
+   "ah": 100,
+   "cca": 720,
+   "casing": "GB28",
+   "size": "313 x 175 x 205 mm",
+   "kg": 22.32,
+   "ean": "4016987129029"
+  },
+  {
+   "series": "heavy",
+   "code": "H16",
+   "ah": 105,
+   "cca": 800,
+   "casing": "GR31",
+   "size": "330 x 172 x 238 mm",
+   "kg": 23.14,
+   "ean": "4016987145586"
+  },
+  {
+   "series": "heavy",
+   "code": "H17",
+   "ah": 105,
+   "cca": 800,
+   "casing": "GR31",
+   "size": "330 x 172 x 238 mm",
+   "kg": 23.14,
+   "ean": "4016987145579"
+  },
+  {
+   "series": "heavy",
+   "code": "I18",
+   "ah": 110,
+   "cca": 680,
+   "casing": "LOT7",
+   "size": "349 x 175 x 236 mm",
+   "kg": 28.71,
+   "ean": "4016987129098"
+  },
+  {
+   "series": "heavy",
+   "code": "I2",
+   "ah": 110,
+   "cca": 760,
+   "casing": "MAC110",
+   "size": "514 x 175 x 210 mm",
+   "kg": 32.31,
+   "ean": "4016987129050"
+  },
+  {
+   "series": "heavy",
+   "code": "I5",
+   "ah": 110,
+   "cca": 680,
+   "casing": "LOT7",
+   "size": "349 x 175 x 236 mm",
+   "kg": 26.8,
+   "ean": "4016987129074"
+  },
+  {
+   "series": "heavy",
+   "code": "I6",
+   "ah": 110,
+   "cca": 850,
+   "casing": "D",
+   "size": "413 x 175 x 220 mm",
+   "kg": 29.6,
+   "ean": "4016987129081"
+  },
+  {
+   "series": "heavy",
+   "code": "I16",
+   "ah": 120,
+   "cca": 760,
+   "casing": "MAC120",
+   "size": "510 x 175 x 235 mm",
+   "kg": 35.12,
+   "ean": "4016987129111"
+  },
+  {
+   "series": "heavy",
+   "code": "I8",
+   "ah": 120,
+   "cca": 680,
+   "casing": "A",
+   "size": "513 x 189 x 223 mm",
+   "kg": 33.64,
+   "ean": "4016987129104"
+  },
+  {
+   "series": "heavy",
+   "code": "I9",
+   "ah": 120,
+   "cca": 780,
+   "casing": "LOT7",
+   "size": "349 x 175 x 236 mm",
+   "kg": 29.01,
+   "ean": "4016987152997"
+  },
+  {
+   "series": "heavy",
+   "code": "J1",
+   "ah": 125,
+   "cca": 720,
+   "casing": "WOR",
+   "size": "349 x 175 x 285 mm",
+   "kg": 30.43,
+   "ean": "4016987129128"
+  },
+  {
+   "series": "heavy",
+   "code": "J2",
+   "ah": 125,
+   "cca": 720,
+   "casing": "WOR",
+   "size": "349 x 175 x 285 mm",
+   "kg": 30.43,
+   "ean": "4016987129135"
+  },
+  {
+   "series": "heavy",
+   "code": "J3",
+   "ah": 125,
+   "cca": 950,
+   "casing": "NATO",
+   "size": "286 x 269 x 230 mm",
+   "kg": 36.8,
+   "ean": "4016987129142"
+  },
+  {
+   "series": "heavy",
+   "code": "J5",
+   "ah": 130,
+   "cca": 680,
+   "casing": "MAC130",
+   "size": "514 x 218 x 208 mm",
+   "kg": 37.83,
+   "ean": "4016987129159"
+  },
+  {
+   "series": "heavy",
+   "code": "J10",
+   "ah": 135,
+   "cca": 1000,
+   "casing": "MAC110",
+   "size": "514 x 175 x 210 mm",
+   "kg": 35.46,
+   "ean": "4016987129173"
+  },
+  {
+   "series": "heavy",
+   "code": "K8",
+   "ah": 140,
+   "cca": 800,
+   "casing": "A",
+   "size": "513 x 189 x 223 mm",
+   "kg": 35.76,
+   "ean": "4016987128855"
+  },
+  {
+   "series": "heavy",
+   "code": "K11",
+   "ah": 143,
+   "cca": 900,
+   "casing": "MAC132",
+   "size": "508 x 174 x 205 mm",
+   "kg": 36.5,
+   "ean": "4016987129180"
+  },
+  {
+   "series": "heavy",
+   "code": "K4",
+   "ah": 143,
+   "cca": 950,
+   "casing": "MAC140",
+   "size": "514 x 218 x 210 mm",
+   "kg": 39.85,
+   "ean": "4016987129197"
+  },
+  {
+   "series": "heavy",
+   "code": "K7",
+   "ah": 145,
+   "cca": 800,
+   "casing": "A",
+   "size": "513 x 189 x 223 mm",
+   "kg": 37.12,
+   "ean": "4016987128817"
+  },
+  {
+   "series": "heavy",
+   "code": "M11",
+   "ah": 154,
+   "cca": 1150,
+   "casing": "A",
+   "size": "513 x 189 x 223 mm",
+   "kg": 39.84,
+   "ean": "4016987144893"
+  },
+  {
+   "series": "heavy",
+   "code": "L2",
+   "ah": 155,
+   "cca": 900,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 40.98,
+   "ean": "4016987129203"
+  },
+  {
+   "series": "heavy",
+   "code": "M9",
+   "ah": 170,
+   "cca": 1000,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 44.2,
+   "ean": "4016987128879"
+  },
+  {
+   "series": "heavy",
+   "code": "M12",
+   "ah": 180,
+   "cca": 1400,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 46.42,
+   "ean": "4016987144909"
+  },
+  {
+   "series": "heavy",
+   "code": "M18",
+   "ah": 180,
+   "cca": 1000,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 44.14,
+   "ean": "4016987128824"
+  },
+  {
+   "series": "heavy",
+   "code": "M7",
+   "ah": 180,
+   "cca": 1100,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 44.99,
+   "ean": "4016987129227"
+  },
+  {
+   "series": "heavy",
+   "code": "N9",
+   "ah": 225,
+   "cca": 1150,
+   "casing": "C",
+   "size": "518 x 276 x 242 mm",
+   "kg": 57.5,
+   "ean": "4016987128831"
+  },
+  {
+   "series": "pro",
+   "code": "LFS52",
+   "ah": 52,
+   "cca": 470,
+   "casing": "H4",
+   "size": "207 x 175 x 190 mm",
+   "kg": 12.16,
+   "ean": "4016987143483"
+  },
+  {
+   "series": "pro",
+   "code": "LED60",
+   "ah": 60,
+   "cca": 640,
+   "casing": "LN2",
+   "size": "242 x 175 x 190 mm",
+   "kg": 16.84,
+   "ean": "4016987164426"
+  },
+  {
+   "series": "pro",
+   "code": "LFS60",
+   "ah": 60,
+   "cca": 540,
+   "casing": "H5",
+   "size": "242 x 175 x 190 mm",
+   "kg": 14.69,
+   "ean": "4016987143490"
+  },
+  {
+   "series": "pro",
+   "code": "LED70",
+   "ah": 70,
+   "cca": 760,
+   "casing": "LN3",
+   "size": "277 x 175 x 190 mm",
+   "kg": 19.45,
+   "ean": "4016987164433"
+  },
+  {
+   "series": "pro",
+   "code": "LFS74",
+   "ah": 74,
+   "cca": 680,
+   "casing": "H6",
+   "size": "278 x 175 x 190 mm",
+   "kg": 17.54,
+   "ean": "4016987143506"
+  },
+  {
+   "series": "pro",
+   "code": "LFS75",
+   "ah": 75,
+   "cca": 600,
+   "casing": "EG4",
+   "size": "272 x 175 x 225 mm",
+   "kg": 18.1,
+   "ean": "4016987141083"
+  },
+  {
+   "series": "pro",
+   "code": "LED80",
+   "ah": 80,
+   "cca": 800,
+   "casing": "LN4",
+   "size": "314 x 175 x 190 mm",
+   "kg": 21.59,
+   "ean": "4016987164464"
+  },
+  {
+   "series": "pro",
+   "code": "LED95",
+   "ah": 95,
+   "cca": 850,
+   "casing": "LN5",
+   "size": "352 x 175 x 190 mm",
+   "kg": 24.39,
+   "ean": "4016987164440"
+  },
+  {
+   "series": "pro",
+   "code": "LFS95",
+   "ah": 95,
+   "cca": 800,
+   "casing": "H8",
+   "size": "353 x 175 x 190 mm",
+   "kg": 20.92,
+   "ean": "4016987143513"
+  },
+  {
+   "series": "pro",
+   "code": "LFS105M",
+   "ah": 105,
+   "cca": 800,
+   "casing": "Grp 31",
+   "size": "330 x 172 x 238 mm",
+   "kg": 23.14,
+   "ean": "4016987146309"
+  },
+  {
+   "series": "pro",
+   "code": "LFS105N",
+   "ah": 105,
+   "cca": 800,
+   "casing": "Grp 31",
+   "size": "330 x 172 x 238 mm",
+   "kg": 23.14,
+   "ean": "4016987146293"
+  },
+  {
+   "series": "pro",
+   "code": "LFS120",
+   "ah": 120,
+   "cca": 780,
+   "casing": "LOT7",
+   "size": "349 x 175 x 236 mm",
+   "kg": 29.01,
+   "ean": "4016987158593"
+  },
+  {
+   "series": "pro",
+   "code": "LFD140",
+   "ah": 140,
+   "cca": 800,
+   "casing": "A",
+   "size": "513 x 189 x 223 mm",
+   "kg": 35.76,
+   "ean": "4016987141137"
+  },
+  {
+   "series": "pro",
+   "code": "LED190",
+   "ah": 190,
+   "cca": 1050,
+   "casing": "B",
+   "size": "513 x 223 x 223 mm",
+   "kg": 46.99,
+   "ean": "4016987164419"
+  },
+  {
+   "series": "pro",
+   "code": "LED240",
+   "ah": 240,
+   "cca": 1200,
+   "casing": "C",
+   "size": "518 x 276 x 242 mm",
+   "kg": 56.75,
+   "ean": "4016987164457"
+  }
+ ]
+}

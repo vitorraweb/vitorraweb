@@ -125,7 +125,13 @@ Route::post('/newsletter/unsubscribe', [NewsletterController::class, 'unsubscrib
 // Orders — guest checkout + confirmation lookup by reference
 Route::post('/orders', [OrderController::class, 'store']);
 Route::post('/orders/reserve', [OrderController::class, 'reserve']);
+// Varta battery shop: approved prices + guest checkout (ex-works Kampala).
+Route::get('/varta/prices', [\App\Http\Controllers\Api\VartaShopController::class, 'prices'])->middleware('throttle:120,1');
+Route::post('/varta/orders', [\App\Http\Controllers\Api\VartaShopController::class, 'order'])->middleware('throttle:10,1');
 Route::get('/orders/{reference}', [OrderController::class, 'show']);
+// Reviews: one per order after fitting/collection, approved by staff, public once 5 exist.
+Route::post('/orders/{reference}/review', [\App\Http\Controllers\Api\ReviewController::class, 'store'])->middleware('throttle:10,1');
+Route::get('/reviews', [\App\Http\Controllers\Api\ReviewController::class, 'index'])->middleware('throttle:120,1');
 
 // Payments — initiate payment for an order + provider webhooks (gateway-agnostic)
 Route::post('/orders/{reference}/pay', [PaymentController::class, 'pay']);
@@ -376,6 +382,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::patch('/messages/{message}/read', [AdminController::class, 'markRead']);
         });
         Route::middleware('perm:orders')->group(function () {
+            Route::get('/reviews', [\App\Http\Controllers\Api\ReviewController::class, 'adminIndex']);
+            Route::patch('/reviews/{review}', [\App\Http\Controllers\Api\ReviewController::class, 'moderate']);
             Route::get('/orders', [AdminController::class, 'orders']);
             Route::patch('/orders/{order}', [AdminController::class, 'updateOrder']);
             // B2B installments — pay-in-parts plans recorded against an order.

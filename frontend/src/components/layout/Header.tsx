@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { Menu, X, ShoppingBag, User, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
-import { COFFEE_SHOP_ENABLED, isParked } from "@/lib/config";
+import { COFFEE_SHOP_ENABLED, VARTA_LIVE, isParked } from "@/lib/config";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { Magnetic } from "@/components/motion/Magnetic";
 
@@ -22,6 +22,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 
 const businesses = ([
   { key: "fet", href: "/products/fuel-eco-tech" },
+  ...(VARTA_LIVE ? [{ key: "varta", href: "/products/varta-batteries" } as const] : []),
   { key: "seal", href: "/products/seal-wound-spray" },
   { key: "coffee", href: "/products/coffee" },
   { key: "logistics", href: "/products/logistics" },

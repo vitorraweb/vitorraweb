@@ -97,6 +97,7 @@ class FetStockController extends Controller
         // The online deposit per device, so the website shows the same figure
         // the order will charge (config/payments.php is the only source).
         $data['deposit_ugx'] = config('payments.driver') !== 'manual' ? (int) config('payments.fet_deposit_ugx', 0) : 0;
+        $data['pay_in_parts_months'] = $data['deposit_ugx'] > 0 ? (int) config('payments.fet_pay_in_parts_months', 0) : 0;
 
         return response()->json($data)->header('Cache-Control', 'public, max-age=300');
     }

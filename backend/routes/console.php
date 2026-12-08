@@ -93,3 +93,6 @@ Schedule::command('teams:deliver')->everyMinute()->withoutOverlapping()
 
 // Street screen: log downtime during on-air hours and alert Operations if it stays down.
 Schedule::command('screen:watch')->everyMinute()->withoutOverlapping();
+
+// Website orders left unpaid: one reminder email per order, 1–24 hours later.
+Schedule::command('orders:remind-unpaid')->everyFifteenMinutes()->withoutOverlapping();

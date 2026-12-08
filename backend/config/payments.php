@@ -46,4 +46,13 @@ return [
 
     'fet_deposit_ugx' => (int) env('FET_DEPOSIT_UGX', 200000),
 
+    /*
+    | Pay in parts (FET): the deposit now, then the balance in this many equal
+    | monthly payments starting a month after fitting, no fee, for orders of
+    | up to 2 vehicles (planning/12 §2). 0 switches it off. Uses the same
+    | instalment plans staff already manage in Admin → Orders.
+    */
+
+    'fet_pay_in_parts_months' => (int) env('FET_PAY_IN_PARTS_MONTHS', 3),
+
 ];

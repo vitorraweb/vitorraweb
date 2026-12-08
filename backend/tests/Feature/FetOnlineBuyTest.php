@@ -141,4 +141,61 @@ class FetOnlineBuyTest extends TestCase
     {
         $this->buy(['preferred_installation_date' => Carbon::today()->toDateString()])->assertJsonValidationErrors('preferred_installation_date');
     }
+
+    public function test_pay_in_parts_splits_the_balance_monthly_after_fitting(): void
+    {
+        config(['payments.fet_pay_in_parts_months' => 3]);
+        $this->buy(['payment_option' => 'parts'])->assertCreated();
+
+        $parts = Order::firstOrFail()->installmentPlan->payments;
+        $this->assertCount(4, $parts);
+        $this->assertSame(200000, $parts[0]->amount);
+        $this->assertSame(1691000, $parts->slice(1)->sum('amount'));
+        $this->assertSame(Carbon::parse($this->nextWeekday())->addMonthNoOverflow()->toDateString(), $parts[1]->due_date->toDateString());
+    }
+
+    public function test_pay_in_parts_falls_back_to_deposit_when_switched_off(): void
+    {
+        config(['payments.fet_pay_in_parts_months' => 0]);
+        $this->buy(['payment_option' => 'parts'])->assertCreated();
+
+        $this->assertCount(2, Order::firstOrFail()->installmentPlan->payments);
+    }
+
+    public function test_unpaid_website_orders_get_one_reminder(): void
+    {
+        $this->buy()->assertCreated();
+        Order::query()->update(['created_at' => now()->subHours(2)]);
+
+        $this->artisan('orders:remind-unpaid')->assertSuccessful();
+        $this->artisan('orders:remind-unpaid')->assertSuccessful();
+
+        Mail::assertSent(\App\Mail\UnpaidOrderReminder::class, 1);
+    }
+
+    public function test_pay_in_parts_is_for_two_vehicles_at_most(): void
+    {
+        config(['payments.fet_pay_in_parts_months' => 3]);
+        $this->buy(['payment_option' => 'parts', 'quantity' => 3])->assertCreated();
+
+        $this->assertCount(2, Order::firstOrFail()->installmentPlan->payments);
+    }
+
+    public function test_the_referrer_is_kept_on_the_lead(): void
+    {
+        $this->buy(['referred_by' => 'Okello, 0772 000123'])->assertCreated();
+
+        $lead = Enquiry::findOrFail(Order::firstOrFail()->enquiry_id);
+        $this->assertContains('Okello, 0772 000123', collect($lead->requirements)->pluck('value')->all());
+    }
+
+    public function test_launch_prices_cover_the_eight_firm_models_and_never_overwrite(): void
+    {
+        $this->seed(\Database\Seeders\VartaRangeSeeder::class);
+        \App\Models\Product::where('slug', 'varta-e24-70')->update(['price_ugx' => 799000]);
+        $this->seed(\Database\Seeders\VartaLaunchPricesSeeder::class);
+
+        $this->assertSame(8, \App\Models\Product::where('category', 'VARTA')->where('price_ugx', '>', 0)->count());
+        $this->assertSame(799000, \App\Models\Product::where('slug', 'varta-e24-70')->value('price_ugx'));
+    }
 }

@@ -1,20 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { VartaCheckout } from "@/components/sections/VartaCheckout";
 import { VARTA_MODELS } from "@/lib/varta-range";
 import { VARTA_SERIES } from "@/lib/varta-content";
 
-/* ─── Varta range finder ──────────────────────────────────────────────────────
+/* ─── Varta range finder and shop ─────────────────────────────────────────────
    Filter by type, search by capacity or code, add models to a list with a
-   quantity, and send the list as an enquiry. No prices: they are agreed in a
-   quote. The list travels in the enquiry message, so nothing is stored here
-   and the enquiry form is the existing one.                                  */
+   quantity. Models with an approved price (entered by Finance in Admin →
+   Products, VAT inclusive) show it and can be bought online, collected
+   ex-works from the Kampala store. Models without one say "Price on quote";
+   any list can still be sent as a quote request through the enquiry form.   */
 
 const PAGE = 12;
 const MAX_LINES = 25;
 
-export function VartaRange() {
+const ugx = (n: number) => `UGX ${n.toLocaleString("en-UG")}`;
+
+export function VartaRange({ prices = {} }: { prices?: Record<string, number> }) {
+  const [checkout, setCheckout] = useState(false);
   const [series, setSeries] = useState<string>("all");
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(PAGE);
@@ -32,6 +37,17 @@ export function VartaRange() {
   const key = (m: { code: string; ah: number }) => `${m.code}|${m.ah}`;
   const lines = Object.entries(list);
   const total = lines.reduce((n, [, v]) => n + v, 0);
+  const unpriced = lines.filter(([k]) => !prices[k]).length;
+  const value = lines.reduce((sum, [k, n]) => sum + (prices[k] ?? 0) * n, 0);
+  const buyable = lines.length > 0 && unpriced === 0 && lines.length <= MAX_LINES;
+
+  // While the basket bar shows, the phone contact dock steps aside (globals.css).
+  const hasLines = lines.length > 0;
+  useEffect(() => {
+    if (hasLines) document.body.dataset.ownBar = "";
+    else delete document.body.dataset.ownBar;
+    return () => { delete document.body.dataset.ownBar; };
+  }, [hasLines]);
 
   const setQty = (k: string, n: number) =>
     setList((cur) => {
@@ -99,6 +115,7 @@ export function VartaRange() {
               <div className="md:col-span-3">
                 <p className="font-display text-[1.375rem] leading-tight text-ink">{m.code} <span className="text-ink-muted">· {m.ah} Ah</span></p>
                 <p className="t-small text-ink-muted mt-1">{sName}</p>
+                <p className="mt-2 font-numeric text-ink">{prices[k] ? <>{ugx(prices[k])} <span className="t-small text-ink-muted">incl. VAT</span></> : <span className="t-small text-ink-muted">Price on quote</span>}</p>
               </div>
               <dl className="md:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 t-small">
                 <div><dt className="text-ink-muted">Cold start</dt><dd className="text-ink font-numeric">{m.cca} A</dd></div>
@@ -148,12 +165,24 @@ export function VartaRange() {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper q-scope" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
           <div className="q-container py-3 flex items-center justify-between gap-4">
             <p className="t-small text-ink">
-              <span className="font-medium">{lines.length}</span> {lines.length === 1 ? "model" : "models"}, <span className="font-medium">{total}</span> batteries
+              <span className="font-medium">{total}</span> {total === 1 ? "battery" : "batteries"}
+              {buyable ? <>, <span className="font-medium font-numeric">{ugx(value)}</span></> : unpriced > 0 ? <span className="text-ink-muted"> · {unpriced} on quote</span> : null}
               {lines.length > MAX_LINES && <span className="text-ink-muted"> (first {MAX_LINES} sent)</span>}
             </p>
-            <Link href={href} className="q-btn min-h-12 bg-ink text-paper hover:bg-black shrink-0">Request a quote</Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link href={href} className={`q-btn min-h-12 shrink-0 ${buyable ? "border border-line-strong text-ink hover:border-ink hidden sm:inline-flex" : "bg-ink text-paper hover:bg-black"}`}>Request a quote</Link>
+              {buyable && <button type="button" onClick={() => setCheckout(true)} className="q-btn min-h-12 bg-ink text-paper hover:bg-black shrink-0">Buy now</button>}
+            </div>
           </div>
         </div>
+      )}
+      {checkout && buyable && (
+        <VartaCheckout
+          lines={lines.map(([k, n]) => { const [code, a] = k.split("|"); return { code, ah: Number(a), qty: n, unit: prices[k] }; })}
+          total={value}
+          quoteHref={href}
+          onClose={() => setCheckout(false)}
+        />
       )}
     </div>
   );

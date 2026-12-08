@@ -71,7 +71,7 @@ class ProductAdminController extends Controller
         $v = $request->validate([
             'name'              => ['required', 'string', 'max:255'],
             'slug'              => ['nullable', 'string', 'max:255'],
-            'category'          => ['required', Rule::in(['FET', 'SEAL', 'COFFEE', 'LOGISTICS'])],
+            'category'          => ['required', Rule::in(['FET', 'SEAL', 'COFFEE', 'LOGISTICS', 'VARTA'])],
             'description'       => ['nullable', 'string'],
             'price_ugx'         => ['nullable', 'integer', 'min:0'],
             'price_usd'         => ['nullable', 'numeric', 'min:0'],   // dollars → stored as cents
