@@ -48,6 +48,16 @@ class ProductAdminController extends Controller
             unset($data['slug']);
         }
 
+        // Varta rows carry their model code, capacity and size in meta, and their
+        // slug is what checkout looks them up by. The editor only knows the
+        // coffee fields, so keep those details and the slug when staff edit a
+        // price; otherwise the battery would drop off the website.
+        if ($product->category === 'VARTA') {
+            $data['meta'] = array_merge($product->meta ?? [], $data['meta'] ?? []);
+            unset($data['slug']);
+            $data['category'] = 'VARTA';
+        }
+
         $product->update($data);
 
         return response()->json(['data' => $product->fresh()]);

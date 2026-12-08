@@ -86,4 +86,21 @@ class VartaShopTest extends TestCase
         $this->price('E24', 70, 790000);
         $this->getJson('/api/varta/prices')->assertJsonPath('prices.E24|70', 790000);
     }
+
+    public function test_editing_a_price_in_the_console_keeps_the_battery_on_the_site(): void
+    {
+        $admin = \App\Models\User::factory()->create(['role' => 'admin']);
+        $p = Product::where('slug', VartaRangeSeeder::slugFor('E24', 70))->firstOrFail();
+
+        $this->actingAs($admin)->patchJson("/api/admin/products/{$p->id}", [
+            'name' => $p->name, 'slug' => 'something-else', 'category' => 'COFFEE', 'price_ugx' => 780000, 'is_published' => true,
+            'meta' => ['tagline' => '', 'weight' => ''],
+        ])->assertOk();
+
+        $p->refresh();
+        $this->assertSame(VartaRangeSeeder::slugFor('E24', 70), $p->slug);
+        $this->assertSame('VARTA', $p->category);
+        $this->assertSame('E24', $p->meta['code']);
+        $this->getJson('/api/varta/prices')->assertJsonPath('prices.E24|70', 780000);
+    }
 }

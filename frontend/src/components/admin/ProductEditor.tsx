@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Loader2, Save, Trash2, ArrowLeft } from "lucide-react";
 import { apiAdmin } from "@/lib/auth";
 
-type Cat = "FET" | "SEAL" | "COFFEE" | "LOGISTICS";
+type Cat = "FET" | "SEAL" | "COFFEE" | "LOGISTICS" | "VARTA";
 
 type Form = {
   name: string; slug: string; category: Cat; description: string;
@@ -27,7 +27,7 @@ const EMPTY: Form = {
   tagline: "", weight: "", roast: "", origin: "", tasting_notes: "", badge: "",
 };
 
-const CATS: Cat[] = ["FET", "SEAL", "COFFEE", "LOGISTICS"];
+const CATS: Cat[] = ["FET", "SEAL", "COFFEE", "LOGISTICS", "VARTA"];
 const inputCls = "w-full text-sm rounded-xl px-3.5 py-2.5 border outline-none";
 const inputStyle = { borderColor: "rgba(0,0,0,0.12)", background: "var(--o-surface)", color: "var(--o-text)" } as const;
 
