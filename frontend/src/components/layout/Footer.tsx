@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_ALT, COMPANY_REG_NO, SITE_NAME } from "@/lib/constants";
-import { COFFEE_SHOP_ENABLED } from "@/lib/config";
+import { COFFEE_SHOP_ENABLED, VARTA_LIVE, isParked } from "@/lib/config";
 import NewsletterSignup from "./NewsletterSignup";
 
 const telHref = `tel:${CONTACT_PHONE.replace(/\s+/g, "")}`;
@@ -20,8 +20,9 @@ export default function Footer() {
       links: [
         { label: t("products.fet.name"), href: "/products/fuel-eco-tech" },
         { label: t("products.seal.name"), href: "/products/seal-wound-spray" },
-        { label: t("products.coffee.name"), href: "/products/coffee" },
-        { label: t("products.logistics.name"), href: "/products/logistics" },
+        ...(isParked("coffee") ? [] : [{ label: t("products.coffee.name"), href: "/products/coffee" }]),
+        ...(isParked("logistics") ? [] : [{ label: t("products.logistics.name"), href: "/products/logistics" }]),
+        ...(VARTA_LIVE ? [{ label: "Varta Batteries", href: "/products/varta-batteries" }] : []),
       ],
     },
     {

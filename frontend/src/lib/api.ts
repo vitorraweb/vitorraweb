@@ -288,6 +288,15 @@ export interface ReserveFetPayload {
   notes?: string;
   /** Customer will pay online next — tunes the confirmation email/copy. */
   pay_online?: boolean;
+  /** Online buy flow: a refundable deposit now, or the full price. */
+  payment_option?: "full" | "deposit";
+  /** Fitting booked at checkout: YYYY-MM-DD, Monday–Saturday. */
+  preferred_installation_date?: string;
+  installation_location?: string;
+  vehicle?: string;
+  /** Agreed to WhatsApp/SMS reminders about this order. */
+  contact_opt_in?: boolean;
+  attribution?: Record<string, string | undefined>;
 }
 
 export async function reserveFet(payload: ReserveFetPayload): Promise<{ order: Order; message: string }> {

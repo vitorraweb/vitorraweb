@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { Menu, X, ShoppingBag, User, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
-import { COFFEE_SHOP_ENABLED } from "@/lib/config";
+import { COFFEE_SHOP_ENABLED, isParked } from "@/lib/config";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { Magnetic } from "@/components/motion/Magnetic";
 
@@ -20,12 +20,12 @@ import { Magnetic } from "@/components/motion/Magnetic";
    A solid paper bar with a hairline, not a floating shadowed pill. The utility
    row folds away once the page scrolls, leaving a 64px bar.                  */
 
-const businesses = [
+const businesses = ([
   { key: "fet", href: "/products/fuel-eco-tech" },
   { key: "seal", href: "/products/seal-wound-spray" },
   { key: "coffee", href: "/products/coffee" },
   { key: "logistics", href: "/products/logistics" },
-] as const;
+] as const).filter((b) => !isParked(b.key));
 
 const utilityLinks = [
   { key: "careers", href: "/careers" },

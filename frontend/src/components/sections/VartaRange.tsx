@@ -1,0 +1,160 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { VARTA_MODELS } from "@/lib/varta-range";
+import { VARTA_SERIES } from "@/lib/varta-content";
+
+/* ─── Varta range finder ──────────────────────────────────────────────────────
+   Filter by type, search by capacity or code, add models to a list with a
+   quantity, and send the list as an enquiry. No prices: they are agreed in a
+   quote. The list travels in the enquiry message, so nothing is stored here
+   and the enquiry form is the existing one.                                  */
+
+const PAGE = 12;
+const MAX_LINES = 25;
+
+export function VartaRange() {
+  const [series, setSeries] = useState<string>("all");
+  const [q, setQ] = useState("");
+  const [shown, setShown] = useState(PAGE);
+  const [list, setList] = useState<Record<string, number>>({});
+
+  const rows = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return VARTA_MODELS.filter((m) => {
+      if (series !== "all" && m.series !== series) return false;
+      if (!needle) return true;
+      return m.code.toLowerCase().includes(needle) || String(m.ah) === needle.replace(/ah$/, "") || m.casing.toLowerCase().includes(needle);
+    });
+  }, [series, q]);
+
+  const key = (m: { code: string; ah: number }) => `${m.code}|${m.ah}`;
+  const lines = Object.entries(list);
+  const total = lines.reduce((n, [, v]) => n + v, 0);
+
+  const setQty = (k: string, n: number) =>
+    setList((cur) => {
+      const next = { ...cur };
+      if (n <= 0) delete next[k];
+      else if (n <= 9999) next[k] = n;
+      return next;
+    });
+
+  const message = useMemo(() => {
+    const out = Object.entries(list).slice(0, MAX_LINES).map(([k, n]) => {
+      const [code, a] = k.split("|");
+      const m = VARTA_MODELS.find((x) => x.code === code && String(x.ah) === a);
+      const name = VARTA_SERIES.find((s) => s.id === m?.series)?.name ?? "Varta";
+      return `- ${name} ${code} (${a} Ah), quantity ${n}`;
+    });
+    return `Varta battery quote request:\n${out.join("\n")}\n\nDelivery to: `;
+  }, [list]);
+  const href = `/enquire?sector=GENERAL&message=${encodeURIComponent(message)}`;
+
+  const visible = rows.slice(0, shown);
+
+  return (
+    <div>
+      {/* Filters */}
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div role="group" aria-label="Battery type" className="flex flex-wrap gap-2">
+          {[{ id: "all", name: "All" }, ...VARTA_SERIES].map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={series === s.id}
+              onClick={() => { setSeries(s.id); setShown(PAGE); }}
+              className={`q-btn min-h-11 px-4 border text-sm ${series === s.id ? "bg-ink text-paper border-ink" : "border-line-strong text-ink hover:border-ink"}`}
+            >
+              {s.name}
+            </button>
+          ))}
+        </div>
+        <label className="block lg:w-72">
+          <span className="t-label text-ink-muted block mb-2">Find by capacity or code</span>
+          <input
+            type="search"
+            inputMode="search"
+            value={q}
+            onChange={(e) => { setQ(e.target.value); setShown(PAGE); }}
+            placeholder="For example 70 or E24"
+            className="w-full min-h-11 border border-line-strong bg-paper px-4 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-gold"
+          />
+        </label>
+      </div>
+
+      <p className="t-small text-ink-muted mt-6" aria-live="polite">
+        {rows.length} {rows.length === 1 ? "model" : "models"}
+      </p>
+
+      {/* List */}
+      <ul className="mt-4 border-t border-line-strong">
+        {visible.map((m) => {
+          const k = key(m);
+          const n = list[k] ?? 0;
+          const sName = VARTA_SERIES.find((s) => s.id === m.series)?.name;
+          return (
+            <li key={k} className="border-b border-line py-5 grid gap-4 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-3">
+                <p className="font-display text-[1.375rem] leading-tight text-ink">{m.code} <span className="text-ink-muted">· {m.ah} Ah</span></p>
+                <p className="t-small text-ink-muted mt-1">{sName}</p>
+              </div>
+              <dl className="md:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 t-small">
+                <div><dt className="text-ink-muted">Cold start</dt><dd className="text-ink font-numeric">{m.cca} A</dd></div>
+                <div><dt className="text-ink-muted">Size (mm)</dt><dd className="text-ink font-numeric">{m.lengthMm} × {m.widthMm} × {m.heightMm}</dd></div>
+                <div><dt className="text-ink-muted">Weight</dt><dd className="text-ink font-numeric">{m.kg} kg</dd></div>
+                <div><dt className="text-ink-muted">Case code</dt><dd className="text-ink font-numeric">{m.casing}</dd></div>
+              </dl>
+              <div className="md:col-span-3 md:justify-self-end">
+                {n === 0 ? (
+                  <button type="button" onClick={() => setQty(k, 1)} className="q-btn min-h-11 w-full md:w-auto border border-line-strong text-ink hover:border-ink">
+                    Add to quote
+                  </button>
+                ) : (
+                  <div className="inline-flex items-center border border-ink" role="group" aria-label={`Quantity for ${m.code}`}>
+                    <button type="button" aria-label="One fewer" onClick={() => setQty(k, n - 1)} className="size-11 text-lg text-ink hover:bg-paper-deep">−</button>
+                    <input
+                      aria-label={`Quantity of ${m.code}`}
+                      inputMode="numeric"
+                      value={n}
+                      onChange={(e) => setQty(k, parseInt(e.target.value.replace(/\D/g, "") || "0", 10))}
+                      className="w-14 h-11 text-center bg-transparent text-base text-ink font-numeric"
+                    />
+                    <button type="button" aria-label="One more" onClick={() => setQty(k, n + 1)} className="size-11 text-lg text-ink hover:bg-paper-deep">+</button>
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {rows.length === 0 && (
+        <p className="t-body text-ink-soft mt-8">No model matches that. Tell us the vehicle instead and we will find the right battery.</p>
+      )}
+
+      {rows.length > shown && (
+        <div className="mt-8">
+          <button type="button" onClick={() => setShown((s) => s + PAGE * 2)} className="q-btn min-h-12 px-6 border border-line-strong text-ink hover:border-ink">
+            Show more ({rows.length - shown} left)
+          </button>
+        </div>
+      )}
+
+      {/* The quote bar: appears once something is chosen, never covers the list */}
+      <div className="h-24" aria-hidden={lines.length === 0} style={{ display: lines.length ? undefined : "none" }} />
+      {lines.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper q-scope" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+          <div className="q-container py-3 flex items-center justify-between gap-4">
+            <p className="t-small text-ink">
+              <span className="font-medium">{lines.length}</span> {lines.length === 1 ? "model" : "models"}, <span className="font-medium">{total}</span> batteries
+              {lines.length > MAX_LINES && <span className="text-ink-muted"> (first {MAX_LINES} sent)</span>}
+            </p>
+            <Link href={href} className="q-btn min-h-12 bg-ink text-paper hover:bg-black shrink-0">Request a quote</Link>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -492,13 +492,28 @@ class AdminController extends Controller
     /** Paginated orders */
     public function orders(Request $request): JsonResponse
     {
-        $query = Order::with(['items', 'user:id,name,email', 'documents'])->latest();
+        $query = Order::with(['items', 'user:id,name,email', 'documents', 'enquiry:id,lead_source,utm_campaign,message'])->latest();
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        return response()->json($query->paginate(25));
+        $page = $query->paginate(25);
+
+        // Where each order came from, so Operations sees which ads and channels
+        // actually produce paying customers. Website orders carry their lead.
+        $page->getCollection()->transform(function (Order $o) {
+            $lead = $o->enquiry;
+            $channel = $lead ? \App\Support\LeadSource::channel($lead->lead_source) : null;
+            $o->setAttribute('channel', $channel ? (\App\Support\LeadSource::CHANNELS[$channel] ?? $channel) : null);
+            $o->setAttribute('campaign', $lead?->utm_campaign);
+            $o->setAttribute('website_order', $lead !== null && str_starts_with((string) $lead->message, 'Website order'));
+            $o->unsetRelation('enquiry');
+
+            return $o;
+        });
+
+        return response()->json($page);
     }
 
     /**

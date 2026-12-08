@@ -21,6 +21,7 @@ import { BusinessDoors } from "@/components/system/doors";
 import { getBlogPosts, getSpotlight } from "@/lib/api";
 import { SpotlightBar } from "@/components/sections/SpotlightBar";
 import { COMPANY_REG_NO } from "@/lib/constants";
+import { isParked } from "@/lib/config";
 import type { BlogPost } from "@/types";
 
 /* ─── Homepage — Quiet Authority ──────────────────────────────────────────────
@@ -188,7 +189,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             { src: "/banners/proof-seal.webp", alt: bn("proofSealAlt"), href: "/products/seal-wound-spray", name: tp("seal.name") },
             { src: "/banners/proof-coffee.webp", alt: bn("proofCoffeeAlt"), href: "/products/coffee", name: tp("coffee.name") },
             { src: "/banners/proof-logistics.webp", alt: bn("proofLogisticsAlt"), href: "/products/logistics", name: tp("logistics.name") },
-          ]}
+          ].filter((s) => !isParked(s.href.split("/").pop() ?? ""))}
         />
 
         {/* ══ 5 · The company ═══════════════════════════════════════════════ */}

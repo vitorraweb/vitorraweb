@@ -8,7 +8,12 @@ import { API_BASE_URL } from "./constants";
    show no stock line rather than guessing.                                    */
 
 export type FetStock = { status: "in_stock" } | { status: "low"; left: number } | { status: "order" };
-export type FetAvailability = { models: Partial<Record<"FI" | "FII" | "FIII" | "FIV", FetStock>>; checked_at: string };
+export type FetAvailability = {
+  models: Partial<Record<"FI" | "FII" | "FIII" | "FIV", FetStock>>;
+  checked_at: string;
+  /** Refundable online deposit per device in UGX (0 = full payment only). From backend config. */
+  deposit_ugx?: number;
+};
 
 export async function getFetAvailability(): Promise<FetAvailability | null> {
   try {

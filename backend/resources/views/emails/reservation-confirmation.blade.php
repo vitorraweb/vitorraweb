@@ -25,7 +25,20 @@ Your reservation
     {{ $order->money($order->unitPrice($item)) }} each — {{ $order->money($item->line_total) }}
 @endforeach
 ──────────────────────────────────────
-@if (!empty($online))
+@if ($order->preferred_installation_date)
+Fitting booked:   {{ $order->preferred_installation_date->format('l d M Y') }}{{ $order->installation_location ? ' — '.$order->installation_location : '' }}
+                  (our team will call to confirm the time)
+
+@endif
+@if (!empty($online) && $order->installmentPlan)
+Total price:      {{ $order->money($order->total) }}
+@foreach ($order->installmentPlan->payments as $part)
+{{ $part->label }}:  {{ $order->money($part->amount) }}
+@endforeach
+
+▶ Pay your deposit securely online (card or Mobile Money):
+{{ $payUrl }}
+@elseif (!empty($online))
 Total to pay:  {{ $order->money($order->total) }}
 
 ▶ Pay securely online (card or Mobile Money):

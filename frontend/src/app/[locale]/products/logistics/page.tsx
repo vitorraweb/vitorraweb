@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isParked } from "@/lib/config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { QuickAnswers, quickAnswers } from "@/components/sections/QuickAnswers";
 import { localeAlternates, products, faqPage, breadcrumbs, ldJson } from "@/lib/seo";
@@ -34,7 +35,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta.logistics" });
-  return { title: t("title"), description: t("description"), alternates: localeAlternates(locale, "/products/logistics") };
+  return { title: t("title"), description: t("description"), alternates: localeAlternates(locale, "/products/logistics"),
+    // Parked while the site focuses on FET and Varta: reachable by link, kept out of search.
+    ...(isParked("logistics") ? { robots: { index: false, follow: true } } : {}) };
 }
 
 const ENQUIRE = "/enquire?sector=LOGISTICS";

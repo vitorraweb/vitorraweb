@@ -76,6 +76,10 @@ export interface Order {
   items: OrderItem[];
   documents?: OrderDocument[];
   created_at: string;
+  /** What can be paid online right now (deposit, then balance), order currency unit. Public order lookup only. */
+  due_now?: number;
+  /** Website deposit orders (and staff pay-in-parts plans). */
+  installment_plan?: { total: number; payments: { id: number; label: string | null; amount: number; due_date: string | null; paid_at: string | null }[] } | null;
 }
 
 /* ─── Enquiry ──────────────────────────────────────────────────────────── */

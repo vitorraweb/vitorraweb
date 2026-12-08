@@ -3,7 +3,8 @@ import { Download } from "lucide-react";
 import ApproxPrice from "@/components/ui/ApproxPrice";
 import CurrencyConverter from "@/components/ui/CurrencyConverter";
 import ReserveButton from "@/components/sections/ReserveButton";
-import { Section, Container, TextLink, Text } from "@/components/system";
+import { Section, Container, TextLink, Text, ButtonLink } from "@/components/system";
+import { DIGITAL_SALES_ENABLED } from "@/lib/config";
 import { VehicleIcon } from "@/components/ui/VehicleIcon";
 import { SectionHead } from "@/components/system/blocks";
 import { FET_TIERS, TIER_CODE, formatUgx, engineSpanLabel } from "@/lib/fet-pricing";
@@ -67,7 +68,11 @@ export default function FetPricing({ stock }: { stock?: FetAvailability | null }
                 <p className="t-small text-ink-muted mt-2">{tr("perDevice")}</p>
                 <ApproxPrice ugx={t.priceUgx} className="block t-small text-ink-muted mt-1" />
 
-                <ReserveButton tier={t} />
+                {DIGITAL_SALES_ENABLED ? (
+                  <ButtonLink href={`/products/fuel-eco-tech/buy?tier=${t.id}`} className="mt-6 w-full justify-center">Buy online</ButtonLink>
+                ) : (
+                  <ReserveButton tier={t} />
+                )}
                 <div className="mt-3 text-center">
                   <TextLink href={`/enquire?sector=FET&vehicle=${t.id}`}>{tr("requestQuote")}</TextLink>
                 </div>

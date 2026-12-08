@@ -1,0 +1,38 @@
+import { VARTA_MODELS, type VartaSeriesId } from "@/lib/varta-range";
+
+/* Wording for the Varta page. Every product statement below comes from Varta's
+   own Automotive catalogue (supplied by the distributor, December 2026) and is
+   attributed to it. Nothing about price, stock, delivery time or warranty is
+   stated: those are agreed in a quote. English only for the first review. */
+
+export interface VartaSeries { id: VartaSeriesId; name: string; tag: string; body: string }
+
+export const VARTA_SERIES: VartaSeries[] = [
+  { id: "silver", name: "Silver Dynamic", tag: "Petrol and diesel cars with high power needs", body: "For cars with high power needs that do not have Start-Stop. Varta describes it as supreme starting power for the toughest demands." },
+  { id: "blue", name: "Blue Dynamic", tag: "Everyday family cars", body: "For more moderate energy demands. Varta describes it as a safe, long-lasting battery for a family vehicle." },
+  { id: "black", name: "Black Dynamic", tag: "Older cars, good value", body: "Proven technology at good value. Varta suggests it for cars built before the year 2000." },
+  { id: "efb", name: "Blue Dynamic EFB", tag: "Entry-level Start-Stop cars", body: "An enhanced flooded battery for entry-level Start-Stop systems. Varta quotes twice the cycle life of a conventional battery." },
+  { id: "agm", name: "Silver Dynamic AGM", tag: "Start-Stop, hybrid and electric cars", body: "For well-equipped Start-Stop cars and for the 12-volt system of hybrid and electric vehicles. Varta quotes three times the cycle life of a conventional battery." },
+  { id: "heavy", name: "Heavy duty", tag: "Larger, higher-capacity batteries", body: "Higher-capacity batteries up to " + Math.max(...VARTA_MODELS.filter((m) => m.series === "heavy").map((m) => m.ah)) + " Ah. Tell us the vehicle and we will confirm the right model." },
+  { id: "pro", name: "Professional", tag: "Specialty starter and dual-purpose", body: "Specialty starter and dual-purpose batteries. Tell us the use and we will confirm the right model." },
+];
+
+const ah = VARTA_MODELS.map((m) => m.ah);
+export const VARTA_FACTS = {
+  models: VARTA_MODELS.length,
+  minAh: Math.min(...ah),
+  maxAh: Math.max(...ah),
+  series: VARTA_SERIES.length,
+};
+
+export const VARTA_FITTING_RULES = [
+  "An AGM battery must be replaced with another AGM. Fitting a conventional or EFB battery in its place shortens the life, affects Start-Stop and comfort functions and can put the warranty at risk (Varta catalogue).",
+  "An EFB battery can be replaced with another EFB, or upgraded to an AGM (Varta catalogue).",
+];
+
+export const VARTA_FAQ = [
+  { q: "What does a Varta battery cost?", a: "Prices depend on the model, the quantity and the delivery. We do not publish a price list. Tell us what you need and we send a written quote." },
+  { q: "How do I know which battery fits my vehicle?", a: "Tell us the make, model, year and whether it has Start-Stop. We confirm the right type before you order." },
+  { q: "How long does delivery take?", a: "That depends on the models and the quantity. We confirm availability and delivery in your quote." },
+  { q: "Is this a retail shop?", a: "No. We supply garages, fleets, dealers and businesses against a quote. There is no online checkout." },
+];

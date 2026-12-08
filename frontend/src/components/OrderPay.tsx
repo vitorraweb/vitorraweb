@@ -20,7 +20,7 @@ function money(currency: string, amount: number): string {
     : `${currency === "USD" ? "$" : "€"}${(amount / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-type Phase = "loading" | "view" | "redirecting" | "confirming" | "pending" | "paid" | "payfailed" | "notfound";
+type Phase = "loading" | "view" | "redirecting" | "confirming" | "pending" | "paid" | "deposit" | "payfailed" | "notfound";
 
 const MAX_ATTEMPTS = 8;
 const INTERVAL_MS = 2500;
@@ -31,7 +31,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
   const [phase, setPhase] = useState<Phase>("loading");
   const cancelled = useRef(false);
 
-  const poll = useCallback(async () => {
+  const poll = useCallback(async (from: string = "pending") => {
     cancelled.current = false;
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
       if (cancelled.current) return;
@@ -41,6 +41,13 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
         if (s.payment_status === "paid") {
           setPhase("paid");
           setOrder((prev) => (prev ? { ...prev, payment_status: "paid" } : prev));
+          return;
+        }
+        // A website deposit settles the first part only: the order goes partial.
+        if (s.payment_status === "partial" && from === "pending") {
+          const fresh = await getOrder(reference).catch(() => null);
+          if (fresh) setOrder(fresh);
+          setPhase("deposit");
           return;
         }
       } catch {
@@ -58,7 +65,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
         if (cancelled.current) return;
         setOrder(o);
         if (o.payment_status === "paid") setPhase("paid");
-        else if (justPaid) { setPhase("confirming"); poll(); }
+        else if (justPaid) { setPhase("confirming"); poll(o.payment_status); }
         else setPhase("view");
       })
       .catch(() => !cancelled.current && setPhase("notfound"));
@@ -114,13 +121,37 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
       </Centered>
     );
   }
+  if (phase === "deposit" && order) {
+    const balance = order.due_now ?? 0;
+    const fitting = order.preferred_installation_date
+      ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(order.preferred_installation_date))
+      : null;
+    return (
+      <Centered>
+        <Badge tone="ok"><Check className="w-7 h-7" style={{ color: "#7A6020" }} strokeWidth={2.5} /></Badge>
+        <Title>Deposit received</Title>
+        <Body>
+          {`Thank you. Order ${order.reference} is confirmed${fitting ? ` and your fitting is booked for ${fitting}` : ""}. Our team will call to confirm the time.`}
+        </Body>
+        {balance > 0 && (
+          <div className="rounded-[18px] p-5 mt-6 mb-7 text-left" style={{ background: "#FAF8F4", border: "1px solid rgba(197,178,122,0.2)" }}>
+            <p className="text-xs font-bold uppercase tracking-[0.1em] mb-2" style={{ color: "#7A6020" }}>Balance</p>
+            <p className="text-sm leading-relaxed" style={{ color: "#555555" }}>
+              {`${money(order.currency, balance)} is paid when your device is fitted. Your deposit is refundable until then. You can also pay the balance now from this page.`}
+            </p>
+          </div>
+        )}
+        <button type="button" onClick={() => setPhase("view")} className="btn-secondary w-full justify-center">View order</button>
+      </Centered>
+    );
+  }
   if (phase === "pending" && order) {
     return (
       <Centered>
         <Badge tone="wait"><Clock className="w-7 h-7" style={{ color: "#7A6020" }} strokeWidth={2} /></Badge>
         <Title>{t("pendingTitle")}</Title><Body>{t("pendingBody", { reference: order.reference })}</Body>
         <div className="flex flex-col gap-3 mt-7">
-          <button type="button" onClick={() => { setPhase("confirming"); poll(); }} className="btn-secondary w-full justify-center">{t("refresh")}</button>
+          <button type="button" onClick={() => { setPhase("confirming"); poll(order.payment_status); }} className="btn-secondary w-full justify-center">{t("refresh")}</button>
           <button type="button" onClick={pay} className="btn-primary w-full justify-center">{t("tryAgain")}<ArrowRight className="w-4 h-4" /></button>
         </div>
       </Centered>
@@ -160,11 +191,26 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
             </div>
           ))}
         </div>
+        {order.installment_plan && (
+          <div className="mt-4 rounded-2xl border divide-y" style={{ borderColor: "rgba(0,0,0,0.07)" }}>
+            {order.installment_plan.payments.map((p) => (
+              <div key={p.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                <span className="text-sm" style={{ color: "#1E1E1E" }}>{p.label ?? "Instalment"}{p.paid_at ? <span style={{ color: "#2F8F5B" }}> · paid</span> : null}</span>
+                <span className="text-sm font-numeric shrink-0" style={{ color: "#1E1E1E" }}>{money(order.currency, p.amount)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {order.preferred_installation_date && (
+          <p className="text-sm mt-4" style={{ color: "#555" }}>
+            {`Fitting: ${new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(order.preferred_installation_date))}${order.installation_location ? `, ${order.installation_location}` : ""}`}
+          </p>
+        )}
       </div>
 
       <div className="px-7 md:px-9 py-6 border-t" style={{ borderColor: "rgba(0,0,0,0.06)", background: "#FAFAF8" }}>
         <button type="button" onClick={pay} className="btn-primary w-full justify-center">
-          {t("payNow", { amount: money(order.currency, order.total) })}
+          {t("payNow", { amount: money(order.currency, order.due_now ?? order.total) })}
           <ArrowRight className="w-4 h-4" />
         </button>
         <p className="inline-flex items-center gap-1.5 mt-3 text-xs" style={{ color: "#888" }}>

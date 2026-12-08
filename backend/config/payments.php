@@ -32,4 +32,18 @@ return [
 
     'currencies' => ['UGX', 'USD'],
 
+    /*
+    |--------------------------------------------------------------------------
+    | FET online deposit
+    |--------------------------------------------------------------------------
+    |
+    | A customer buying FET online may pay a refundable deposit now and the
+    | balance when the device is fitted. Amount per device, in UGX. Finance sets
+    | the real figure; 200,000 is a placeholder (Dec 2026). 0 switches the
+    | deposit option off (full payment only).
+    |
+    */
+
+    'fet_deposit_ugx' => (int) env('FET_DEPOSIT_UGX', 200000),
+
 ];

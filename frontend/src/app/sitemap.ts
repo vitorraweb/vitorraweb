@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
-import { COFFEE_SHOP_ENABLED } from "@/lib/config";
+import { COFFEE_SHOP_ENABLED, DIGITAL_SALES_LIVE, VARTA_LIVE, isParked } from "@/lib/config";
 import { getBlogPosts } from "@/lib/api";
 import { API_BASE_URL } from "@/lib/constants";
 
@@ -13,8 +13,9 @@ const PAGES: { path: string; priority: number; cf: MetadataRoute.Sitemap[number]
   { path: "/products/fuel-eco-tech", priority: 0.9, cf: "monthly" },
   { path: "/products/fuel-eco-tech/catalogue", priority: 0.9, cf: "daily" },
   { path: "/products/seal-wound-spray", priority: 0.9, cf: "monthly" },
-  { path: "/products/coffee", priority: 0.8, cf: "monthly" },
-  { path: "/products/logistics", priority: 0.8, cf: "monthly" },
+  ...(isParked("coffee") ? [] : [{ path: "/products/coffee", priority: 0.8 as const, cf: "monthly" as const }]),
+  ...(isParked("logistics") ? [] : [{ path: "/products/logistics", priority: 0.8 as const, cf: "monthly" as const }]),
+  ...(DIGITAL_SALES_LIVE ? [{ path: "/products/fuel-eco-tech/buy", priority: 0.9 as const, cf: "weekly" as const }] : []),
   { path: "/websites", priority: 0.8, cf: "monthly" },
   { path: "/enquire", priority: 0.7, cf: "monthly" },
   { path: "/contact", priority: 0.6, cf: "monthly" },
@@ -24,6 +25,8 @@ const PAGES: { path: string; priority: number; cf: MetadataRoute.Sitemap[number]
   { path: "/legal/terms-and-conditions", priority: 0.3, cf: "yearly" },
   { path: "/legal/returns-and-warranty", priority: 0.3, cf: "yearly" },
   { path: "/legal/cookie-policy", priority: 0.3, cf: "yearly" },
+  // Varta batteries only listed once live (preview is noindex and unlinked).
+  ...(VARTA_LIVE ? [{ path: "/products/varta-batteries", priority: 0.8 as const, cf: "monthly" as const }] : []),
   // Coffee shop only listed when the store is live (it's noindex while gated).
   ...(COFFEE_SHOP_ENABLED ? [{ path: "/shop", priority: 0.7 as const, cf: "weekly" as const }] : []),
 ];

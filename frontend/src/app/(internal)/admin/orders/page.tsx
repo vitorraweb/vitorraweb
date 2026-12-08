@@ -17,6 +17,7 @@ type Order = {
   payment_status: string; payment_method: string | null; tracking_number: string | null; created_at: string;
   customer_name: string; customer_email: string; customer_phone: string | null;
   preferred_installation_date: string | null; installation_location: string | null;
+  channel?: string | null; campaign?: string | null; website_order?: boolean;
   items: OrderItem[];
   documents?: OrderDocument[];
   user: { name: string; email: string } | null;
@@ -147,6 +148,8 @@ export default function OrdersPage() {
                     <Detail label="Tracking" value={o.tracking_number ?? "—"} />
                     <Detail label="Installation date" value={o.preferred_installation_date ? formatDate(o.preferred_installation_date) : "Not yet set"} />
                     <Detail label="Installation location" value={o.installation_location ?? "Not yet set"} />
+                    <Detail label="Came from" value={o.website_order ? `Website · ${o.channel ?? "Unknown"}` : o.channel ?? "—"} />
+                    <Detail label="Campaign" value={o.campaign ?? "—"} />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 mb-3">

@@ -88,6 +88,12 @@ class InstallmentPayment extends Model implements Payable
 
     public function payableReturnPath(): string
     {
-        return '/account/orders/'.$this->plan->order->reference.'?paid=1';
+        $order = $this->plan->order;
+
+        // A guest who paid a deposit from the website has no account to go back
+        // to: return them to the public order page, like a full payment.
+        return $order->user_id
+            ? '/account/orders/'.$order->reference.'?paid=1'
+            : '/order/'.$order->reference.'?paid=1';
     }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isParked } from "@/lib/config";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { QuickAnswers, quickAnswers } from "@/components/sections/QuickAnswers";
 import { localeAlternates, products, faqPage, breadcrumbs, ldJson } from "@/lib/seo";
@@ -35,7 +36,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta.coffee" });
-  return { title: t("title"), description: t("description"), alternates: localeAlternates(locale, "/products/coffee") };
+  return { title: t("title"), description: t("description"), alternates: localeAlternates(locale, "/products/coffee"),
+    // Parked while the site focuses on FET and Varta: reachable by link, kept out of search.
+    ...(isParked("coffee") ? { robots: { index: false, follow: true } } : {}) };
 }
 
 const ENQUIRE_EXPORT = "/enquire?sector=COFFEE&channel=export";

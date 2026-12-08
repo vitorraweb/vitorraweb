@@ -159,6 +159,29 @@ class Order extends Model implements Payable
     }
 
     /**
+     * The next instalment still owing (the deposit, then the balance), or null
+     * when the order has no plan or the plan is fully paid.
+     */
+    public function nextUnpaidInstallment(): ?InstallmentPayment
+    {
+        return $this->installmentPlan?->payments()->whereNull('paid_at')->first();
+    }
+
+    /** What the customer can pay online right now, in the order currency unit. */
+    public function amountDueNow(): int
+    {
+        if ($this->payment_status === 'paid') {
+            return 0;
+        }
+
+        if ($this->installmentPlan) {
+            return (int) ($this->nextUnpaidInstallment()?->amount ?? 0);
+        }
+
+        return (int) $this->total;
+    }
+
+    /**
      * Drive this order's payment_status from how much of its installment plan is
      * paid (pending → partial → paid). Generates the receipt the first time it
      * reaches fully paid. Shared by staff recording + online installment payments.

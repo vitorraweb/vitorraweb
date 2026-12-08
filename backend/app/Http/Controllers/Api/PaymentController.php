@@ -28,7 +28,18 @@ class PaymentController extends Controller
             ]);
         }
 
-        $result = $this->gateway->initiate($order);
+        // An order on a plan (website deposit, or a staff plan) is paid one
+        // instalment at a time: charge the next one owing, never the full total.
+        $payable = $order->installmentPlan ? $order->nextUnpaidInstallment() : $order;
+
+        if (! $payable) {
+            return response()->json([
+                'data'    => ['status' => 'paid', 'redirect_url' => null],
+                'message' => 'Nothing is owing on this order right now.',
+            ]);
+        }
+
+        $result = $this->gateway->initiate($payable);
 
         return response()->json([
             'data'    => $result,
@@ -48,7 +59,15 @@ class PaymentController extends Controller
 
         // Only call the provider while still unsettled; once paid we trust state.
         if ($order->payment_status !== 'paid') {
-            $this->gateway->verify($reference);
+            if ($order->installmentPlan) {
+                foreach ($order->installmentPlan->payments as $part) {
+                    if (! $part->payableIsPaid() && $part->payment_reference) {
+                        $this->gateway->verify($part->payableReference());
+                    }
+                }
+            } else {
+                $this->gateway->verify($reference);
+            }
             $order->refresh();
         }
 
@@ -57,6 +76,7 @@ class PaymentController extends Controller
                 'reference'      => $order->reference,
                 'payment_status' => $order->payment_status,
                 'status'         => $order->status,
+                'due_now'        => $order->amountDueNow(),
             ],
         ]);
     }

@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Mail\NewOrder;
 use App\Mail\OrderConfirmation;
 use App\Mail\ReservationConfirmation;
+use App\Models\Enquiry;
 use App\Models\Order;
 use App\Models\Product;
 use App\Rules\PhoneNumber;
 use App\Services\DocumentService;
+use App\Support\LeadSource;
 use App\Support\Phone;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -166,7 +168,24 @@ class OrderController extends Controller
             'currency'       => ['nullable', 'in:UGX,USD'],
             'notes'          => ['nullable', 'string', 'max:2000'],
             'pay_online'     => ['nullable', 'boolean'],
+            // Online "Buy" flow: pay a refundable deposit now, or the full price.
+            'payment_option' => ['nullable', 'in:full,deposit'],
+            // The fitting booked at checkout (Mon–Sat, from tomorrow, within 90 days).
+            'preferred_installation_date' => ['nullable', 'date', 'after:today', 'before:+91 days'],
+            'installation_location'       => ['nullable', 'string', 'max:255'],
+            'vehicle'        => ['nullable', 'string', 'max:200'],
+            // Opt-in to WhatsApp/SMS reminders about this order (DPPA 2019).
+            'contact_opt_in' => ['nullable', 'boolean'],
+            // Where the buyer came from (ad, search, WhatsApp…), as on enquiries.
+            'attribution'    => ['nullable', 'array'],
         ]);
+
+        if (! empty($data['preferred_installation_date'])
+            && \Illuminate\Support\Carbon::parse($data['preferred_installation_date'])->isSunday()) {
+            throw ValidationException::withMessages([
+                'preferred_installation_date' => 'We fit devices Monday to Saturday. Please pick another day.',
+            ]);
+        }
 
         $data['customer_phone'] = Phone::e164($data['customer_phone'] ?? null);
 
@@ -199,7 +218,17 @@ class OrderController extends Controller
         $unitInCurrency = $currency === 'USD' ? $priceCents : $priceUgx;
         $lineTotal      = $unitInCurrency * $qty;
 
-        $order = DB::transaction(function () use ($data, $currency, $qty, $lineTotal, $product, $request) {
+        // A deposit only makes sense when we can take it online, in UGX, and it
+        // is smaller than the price; otherwise the order is paid in full.
+        $depositPerUnit = (int) config('payments.fet_deposit_ugx', 0);
+        $deposit = ($payOnline && $currency === 'UGX' && ($data['payment_option'] ?? 'full') === 'deposit' && $depositPerUnit > 0)
+            ? min($depositPerUnit * $qty, $lineTotal)
+            : 0;
+        if ($deposit >= $lineTotal) {
+            $deposit = 0;
+        }
+
+        $order = DB::transaction(function () use ($data, $currency, $qty, $lineTotal, $product, $request, $deposit, $payOnline) {
             $order = Order::create([
                 'reference'        => self::makeReference(),
                 'user_id'          => $request->user()?->id,
@@ -213,6 +242,8 @@ class OrderController extends Controller
                 'payment_method'   => 'cash',
                 'payment_status'   => 'pending',
                 'shipping_address' => [],
+                'preferred_installation_date' => $data['preferred_installation_date'] ?? null,
+                'installation_location'       => $data['installation_location'] ?? null,
                 'notes'            => $data['notes'] ?? null,
             ]);
 
@@ -220,17 +251,60 @@ class OrderController extends Controller
                 'product_id'           => $product->id,
                 'product_name'         => $product->name,
                 'product_slug'         => $product->slug,
-                'options'              => [],
+                'options'              => array_filter(['vehicle' => $data['vehicle'] ?? null]),
                 'quantity'             => $qty,
                 'unit_price_ugx'       => $product->price_ugx,
                 'unit_price_usd_cents' => $product->price_usd_cents,
                 'line_total'           => $lineTotal,
             ]);
 
+            // Deposit now, balance at fitting: an instalment plan, so the deposit
+            // is paid online like any instalment and the order moves
+            // pending → partial → paid exactly as staff-recorded plans do.
+            if ($deposit > 0) {
+                $plan = $order->installmentPlan()->create([
+                    'currency' => $currency,
+                    'total'    => $lineTotal,
+                    'note'     => 'Online order: refundable deposit now, balance when fitted.',
+                ]);
+                $plan->payments()->create([
+                    'label'    => 'Deposit (refundable until fitting)',
+                    'amount'   => $deposit,
+                    'due_date' => now()->toDateString(),
+                ]);
+                $plan->payments()->create([
+                    'label'    => 'Balance when fitted',
+                    'amount'   => $lineTotal - $deposit,
+                    'due_date' => $data['preferred_installation_date'] ?? now()->addDays(7)->toDateString(),
+                ]);
+            }
+
+            // The order as a lead, so the console counts it by channel (ad,
+            // search, WhatsApp…) next to enquiries. No team email: NewOrder
+            // below already tells them.
+            $enquiry = Enquiry::create(array_merge([
+                'product_category' => 'FET',
+                'name'             => $data['customer_name'],
+                'email'            => $data['customer_email'],
+                'phone'            => $data['customer_phone'] ?? null,
+                'country'          => 'Uganda',
+                'message'          => "Website order {$order->reference}: {$product->name} × {$qty}.",
+                'requirements'     => array_values(array_filter([
+                    ['key' => 'order', 'label' => 'Website order', 'value' => $order->reference],
+                    ['key' => 'payment', 'label' => 'Payment', 'value' => $deposit > 0 ? 'Deposit online, balance at fitting' : ($payOnline ? 'Full price online' : 'Pay before fitting (offline)')],
+                    ! empty($data['vehicle']) ? ['key' => 'vehicle', 'label' => 'Vehicle', 'value' => $data['vehicle']] : null,
+                    ! empty($data['preferred_installation_date']) ? ['key' => 'fitting_date', 'label' => 'Fitting day', 'value' => $data['preferred_installation_date']] : null,
+                    ! empty($data['installation_location']) ? ['key' => 'fitting_place', 'label' => 'Fitting place', 'value' => $data['installation_location']] : null,
+                    ['key' => 'contact_opt_in', 'label' => 'WhatsApp/SMS reminders', 'value' => ! empty($data['contact_opt_in']) ? 'Yes' : 'No'],
+                ])),
+                'assigned_to'      => config('enquiries.routing')['FET']['team'] ?? config('enquiries.default_team'),
+            ], LeadSource::resolve($data['attribution'] ?? [])));
+            $order->update(['enquiry_id' => $enquiry->id]);
+
             return $order;
         });
 
-        $order->load('items');
+        $order->load('items', 'installmentPlan.payments');
 
         try {
             app(DocumentService::class)->generateReservationConfirmation($order);
@@ -256,9 +330,9 @@ class OrderController extends Controller
     /** Public order lookup by reference — used by the confirmation page. */
     public function show(string $reference): JsonResponse
     {
-        $order = Order::with('items')->where('reference', $reference)->firstOrFail();
+        $order = Order::with('items', 'installmentPlan.payments')->where('reference', $reference)->firstOrFail();
 
-        return response()->json(['data' => $order]);
+        return response()->json(['data' => array_merge($order->toArray(), ['due_now' => $order->amountDueNow()])]);
     }
 
     /** Generate a unique, human-friendly order reference (e.g. VIT-7Q3K8M2A). */

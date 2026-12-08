@@ -36,3 +36,33 @@ export const TURNSTILE_ENABLED = TURNSTILE_SITE_KEY.length > 0;
    the site never breaks; this flag simply controls whether visitors are
    offered the switch. Independent of COFFEE_SHOP_ENABLED.                      */
 export const SWAHILI_ENABLED = true;
+
+/* VARTA — the Varta battery range (introduced December 2026, supply from 5 Jan 2027).
+   NEXT_PUBLIC_VARTA is read at build time on Vercel:
+     off      (default) /products/varta-batteries returns 404 and nothing links to it
+     preview  the page works for review, is marked noindex and is NOT linked or in the sitemap
+     live     the page is linked from the menu and footer, listed in the sitemap and indexable
+   Go live only after the Director approves and written permission to use the Varta name
+   and photographs is held.                                                          */
+export type VartaMode = "off" | "preview" | "live";
+const _varta = process.env.NEXT_PUBLIC_VARTA;
+export const VARTA_MODE: VartaMode = _varta === "live" || _varta === "preview" ? _varta : "off";
+export const VARTA_ENABLED = VARTA_MODE !== "off";
+export const VARTA_LIVE = VARTA_MODE === "live";
+
+/* DIGITAL SALES — the "website that sells by itself" plan (planning/11, Dec 2026).
+   NEXT_PUBLIC_DIGITAL_SALES is read at build time on Vercel:
+     off      (default) the site is exactly as before
+     preview  /products/fuel-eco-tech/buy works (noindex) and the site is focused:
+              coffee and logistics leave the menu, home page, footer and sitemap
+              (their pages stay reachable by direct link, marked noindex)
+     live     as preview, and the buy page is indexable
+   Going live needs the Director's approval.                                   */
+export type DigitalSalesMode = "off" | "preview" | "live";
+const _ds = process.env.NEXT_PUBLIC_DIGITAL_SALES;
+export const DIGITAL_SALES_MODE: DigitalSalesMode = _ds === "live" || _ds === "preview" ? _ds : "off";
+export const DIGITAL_SALES_ENABLED = DIGITAL_SALES_MODE !== "off";
+export const DIGITAL_SALES_LIVE = DIGITAL_SALES_MODE === "live";
+/** Coffee and logistics are parked while the site focuses on selling FET and Varta. */
+export const PARKED_BUSINESSES: readonly string[] = DIGITAL_SALES_ENABLED ? ["coffee", "logistics"] : [];
+export const isParked = (key: string) => PARKED_BUSINESSES.includes(key);
