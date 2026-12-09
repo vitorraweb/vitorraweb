@@ -13,7 +13,7 @@ import { isValidPhone } from "@/lib/phone";
    Guest checkout for priced Varta batteries. The server re-prices every line
    from the product records (never this figure), creates the order, and the
    customer pays on the Flutterwave page. Collection is ex-works from the
-   Kampala store; delivery, if asked for, is quoted and charged separately.  */
+   Kampala office; delivery, if asked for, is quoted and charged separately.  */
 
 type Line = { code: string; ah: number; qty: number; unit: number };
 const ugx = (n: number) => `UGX ${n.toLocaleString("en-UG")}`;
@@ -121,7 +121,7 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
           <fieldset>
             <legend className="t-label text-ink-muted mb-2">Collection</legend>
             <div className="grid gap-2">
-              {([["collect", "Collect from our Kampala store", "We call you when your order is ready."], ["quote", "Deliver to me", "We call with a delivery price first. Delivery is charged separately."]] as const).map(([k, t, b]) => (
+              {([["collect", "Collect from our office", "Padre Pio House, Plot 32, Lumumba Avenue, Kampala. We call you when your order is ready."], ["quote", "Deliver to me", "We call with a delivery price first. Delivery is charged separately."]] as const).map(([k, t, b]) => (
                 <label key={k} className={`cursor-pointer rounded-frame border p-4 ${delivery === k ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
                   <input type="radio" name="delivery" value={k} checked={delivery === k} onChange={() => setDelivery(k)} className="sr-only" />
                   <span className="block text-ink font-medium">{t}</span>

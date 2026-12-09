@@ -19,9 +19,24 @@ import type { FetAvailability } from "@/lib/fet-availability";
    Tapping swaps the answer at once: people tap through every option.        */
 
 const keyOf = (m: { code: string; ah: number }) => `${m.code}|${m.ah}`;
+/* The models with EADL's firm prices: preferred when several share one size. */
+const POPULAR = ["A14", "B31", "C30", "E24", "E44", "LFS60", "LFS75", "J3"];
+
+/* Everyday-car sizes for the hero: one Blue Dynamic per Ah (a popular model
+   first, else the cheapest). Other types and case sizes live in the finder. */
+function heroBatteries(prices: Record<string, number>) {
+  const byAh = new Map<number, (typeof VARTA_MODELS)[number]>();
+  for (const m of VARTA_MODELS) {
+    if (m.series !== "blue" || !prices[keyOf(m)]) continue;
+    const cur = byAh.get(m.ah);
+    const better = !cur || (POPULAR.includes(m.code) && !POPULAR.includes(cur.code)) || (POPULAR.includes(m.code) === POPULAR.includes(cur.code) && prices[keyOf(m)] < prices[keyOf(cur)]);
+    if (better) byAh.set(m.ah, m);
+  }
+  return [...byAh.values()].sort((a, b) => a.ah - b.ah);
+}
 
 export function HeroChooser({ availability, vartaPrices = {} }: { availability: FetAvailability | null; vartaPrices?: Record<string, number> }) {
-  const batteries = VARTA_MODELS.filter((m) => vartaPrices[keyOf(m)]).sort((a, b) => a.ah - b.ah);
+  const batteries = heroBatteries(vartaPrices);
   const [tab, setTab] = useState<"fet" | "battery">("fet");
 
   return (
@@ -106,7 +121,7 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
 }
 
 function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; prices: Record<string, number> }) {
-  const [k, setK] = useState(keyOf(batteries.find((m) => m.series === "blue" && m.ah >= 60) ?? batteries[0]));
+  const [k, setK] = useState(keyOf(batteries.find((m) => m.ah >= 70) ?? batteries[0]));
   const [checkout, setCheckout] = useState(false);
   const m = batteries.find((b) => keyOf(b) === k) ?? batteries[0];
   const price = prices[keyOf(m)];
@@ -115,7 +130,7 @@ function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; p
   return (
     <div role="tabpanel" aria-label="Varta car battery">
       <p className="t-label text-ink-fg-muted">The Ah on your old battery</p>
-      <div role="radiogroup" aria-label="Battery size" className="mt-4 grid grid-cols-4 gap-2">
+      <div role="radiogroup" aria-label="Battery size" className="mt-4 grid grid-cols-4 sm:grid-cols-5 gap-2">
         {batteries.map((b) => {
           const on = keyOf(b) === k;
           return (
@@ -149,7 +164,7 @@ function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; p
         <ArrowRight className="size-4" aria-hidden="true" />
       </button>
       <p className="t-small text-ink-fg-muted mt-3 text-center">
-        Collect in Kampala · <Link href="/products/varta-batteries#varta-finder" className="underline underline-offset-4 hover:text-ink-fg">Not sure of the size?</Link>
+        Collect at our Lumumba Avenue office · <Link href="/products/varta-batteries#varta-finder" className="underline underline-offset-4 hover:text-ink-fg">Not sure of the size?</Link>
       </p>
 
       {checkout && (

@@ -61,6 +61,7 @@ export function ShopHome({
           <div className="lg:col-span-7 lg:row-start-2 lg:self-start q-rise">
             <ul className="lg:mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-ink-fg/85">
               <Bullet onInk>Tested in Germany: 13.9% less fuel*</Bullet>
+              {FET_GUARANTEE_ENABLED && <Bullet onInk>30-day fuel-saving guarantee</Bullet>}
               {anyInStock && <Bullet onInk>In stock in Kampala</Bullet>}
               <Bullet onInk>Call or WhatsApp to order</Bullet>
             </ul>
@@ -107,7 +108,7 @@ export function ShopHome({
                 label="Varta Batteries"
                 title="Start first time, every morning."
                 price={vartaFrom ? `From ${formatUgx(vartaFrom)}, VAT included` : "115 models · price on quote"}
-                note={<span className="t-small text-ink-muted">Collect in Kampala · trade quotes for fleets</span>}
+                note={<span className="t-small text-ink-muted">Collect at our Lumumba Avenue office · trade quotes for fleets</span>}
                 cta="Buy a battery"
               />
             )}

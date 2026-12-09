@@ -45,6 +45,21 @@ class VartaShopTest extends TestCase
         $this->assertSame(115, Product::where('category', 'VARTA')->count());
     }
 
+    public function test_estimated_prices_fill_only_empty_prices_and_are_marked(): void
+    {
+        $this->price('E24', 70, 780000);
+        $this->price('G3', 95, 999000); // Finance already set this one
+        $this->seed(\Database\Seeders\VartaEstimatedPricesSeeder::class);
+
+        $g3 = Product::where('slug', VartaRangeSeeder::slugFor('G3', 95))->first();
+        $this->assertSame(999000, $g3->price_ugx);
+        $e23 = Product::where('slug', VartaRangeSeeder::slugFor('E23', 70))->first();
+        $this->assertSame(780000, $e23->price_ugx, 'a mirror twin takes the firm price');
+        $this->assertSame('estimate', $e23->meta['price_basis']);
+        $this->assertSame(70, $e23->meta['ah'], 'existing model details are kept');
+        $this->assertSame(75, Product::where('category', 'VARTA')->whereNotNull('price_ugx')->count());
+    }
+
     public function test_only_priced_models_are_listed_publicly(): void
     {
         $this->price('E24', 70, 780000);

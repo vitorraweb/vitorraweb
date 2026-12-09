@@ -49,7 +49,9 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
     return [...list].sort((a, b) => Number(!prices[keyOf(a)]) - Number(!prices[keyOf(b)]) || a.ah - b.ah);
   }, [inSeries, ah, prices]);
   const shown = matches.slice(0, ah == null ? 4 : 6);
-  const priced = VARTA_MODELS.filter((m) => prices[keyOf(m)]).sort((a, b) => prices[keyOf(a)] - prices[keyOf(b)]);
+  // The shelf shows the popular sizes (EADL's firm-priced models), not all 80-plus priced ones.
+  const POPULAR = ["A14", "B31", "C30", "E24", "E44", "LFS60", "LFS75", "J3"];
+  const priced = VARTA_MODELS.filter((m) => prices[keyOf(m)] && POPULAR.includes(m.code)).sort((a, b) => prices[keyOf(a)] - prices[keyOf(b)]);
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -109,7 +111,7 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
                     {price ? (
                       <>
                         <p className="font-numeric text-[1.5rem] font-semibold leading-none tracking-[-0.02em] text-ink">{ugx(price)}</p>
-                        <p className="t-small text-ink-muted mt-1.5">VAT included · collect in Kampala</p>
+                        <p className="t-small text-ink-muted mt-1.5">VAT included · collect at our office</p>
                       </>
                     ) : (
                       <p className="t-small text-ink-muted">Price on request</p>
@@ -142,7 +144,7 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
       {/* Ready to buy today: every priced model, one tap from paying */}
       {priced.length > 0 && (
         <div className="lg:col-span-12">
-          <p className="t-label text-ink-muted">Buy online today</p>
+          <p className="t-label text-ink-muted">Popular sizes</p>
           <ul className="mt-4 grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-4">
             {priced.map((m) => (
               <li key={keyOf(m)} className="bg-paper p-5 flex flex-col">

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { LegalPage, Section, P, Ul } from "@/components/ui/legal-page";
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { FET_GUARANTEE_ENABLED, FET_GUARANTEE_TEXT } from "@/lib/config";
 
 export async function generateMetadata({
   params,
@@ -33,6 +34,17 @@ export default async function ReturnsPage({ params }: { params: Promise<{ locale
       <Section title={t("b2bTitle")}>
         <P>{t.rich("b2b1", { mail: mailLink })}</P>
         <P>{t("b2b2")}</P>
+      </Section>
+
+      {/* Online FET terms (planning/12 §2–3). English for now, like the buy page. */}
+      <Section title="Fuel Eco Tech bought online">
+        <P>Your deposit is refundable in full until your device is fitted. Ask by phone, WhatsApp or {mailLink()} and we return it to the MTN MoMo, Airtel Money or card you paid with.</P>
+        {FET_GUARANTEE_ENABLED && (
+          <>
+            <P><strong>30-day fuel-saving guarantee.</strong> {FET_GUARANTEE_TEXT}</P>
+            <P>To claim, contact us after the 30 days with the fuel log we set up with you at fitting. We check the log with you, then remove the device and refund the price to the method you paid with.</P>
+          </>
+        )}
       </Section>
 
       <Section title={t("refundTitle")}>

@@ -10,7 +10,7 @@ import { VARTA_SERIES } from "@/lib/varta-content";
    Filter by type, search by capacity or code, add models to a list with a
    quantity. Models with an approved price (entered by Finance in Admin →
    Products, VAT inclusive) show it and can be bought online, collected
-   ex-works from the Kampala store. Models without one say "Price on quote";
+   ex-works from the Kampala office. Models without one say "Price on quote";
    any list can still be sent as a quote request through the enquiry form.   */
 
 const PAGE = 12;
