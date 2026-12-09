@@ -27,12 +27,14 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return VARTA_MODELS.filter((m) => {
-      if (series !== "all" && m.series !== series) return false;
+    const list = VARTA_MODELS.filter((m) => {
+      if (series === "priced" ? !prices[`${m.code}|${m.ah}`] : series !== "all" && m.series !== series) return false;
       if (!needle) return true;
       return m.code.toLowerCase().includes(needle) || String(m.ah) === needle.replace(/ah$/, "") || m.casing.toLowerCase().includes(needle);
     });
-  }, [series, q]);
+    // Models that can be paid for online come first; the rest keep the supplier's order.
+    return list.sort((a, b) => Number(!prices[`${a.code}|${a.ah}`]) - Number(!prices[`${b.code}|${b.ah}`]));
+  }, [series, q, prices]);
 
   const key = (m: { code: string; ah: number }) => `${m.code}|${m.ah}`;
   const lines = Object.entries(list);
@@ -53,7 +55,7 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
     setList((cur) => {
       const next = { ...cur };
       if (n <= 0) delete next[k];
-      else if (n <= 9999) next[k] = n;
+      else if (n <= 500) next[k] = n; // the server accepts up to 500 per line
       return next;
     });
 
@@ -75,7 +77,7 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
       {/* Filters */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div role="group" aria-label="Battery type" className="flex flex-wrap gap-2">
-          {[{ id: "all", name: "All" }, ...VARTA_SERIES].map((s) => (
+          {[{ id: "all", name: "All" }, ...(Object.keys(prices).length ? [{ id: "priced", name: "Buy online" }] : []), ...VARTA_SERIES].map((s) => (
             <button
               key={s.id}
               type="button"
@@ -125,8 +127,8 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
               </dl>
               <div className="md:col-span-3 md:justify-self-end">
                 {n === 0 ? (
-                  <button type="button" onClick={() => setQty(k, 1)} className="q-btn min-h-11 w-full md:w-auto border border-line-strong text-ink hover:border-ink">
-                    Add to quote
+                  <button type="button" onClick={() => setQty(k, 1)} className={`q-btn min-h-11 w-full md:w-auto ${prices[k] ? "bg-ink text-paper hover:bg-black" : "border border-line-strong text-ink hover:border-ink"}`}>
+                    {prices[k] ? "Add to basket" : "Add to quote"}
                   </button>
                 ) : (
                   <div className="inline-flex items-center border border-ink" role="group" aria-label={`Quantity for ${m.code}`}>
@@ -179,7 +181,6 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
       {checkout && buyable && (
         <VartaCheckout
           lines={lines.map(([k, n]) => { const [code, a] = k.split("|"); return { code, ah: Number(a), qty: n, unit: prices[k] }; })}
-          total={value}
           quoteHref={href}
           onClose={() => setCheckout(false)}
         />

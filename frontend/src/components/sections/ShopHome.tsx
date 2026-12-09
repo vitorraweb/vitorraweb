@@ -66,7 +66,7 @@ export function ShopHome({
             </ul>
             <div className="mt-6 lg:mt-8 flex flex-wrap gap-x-6 gap-y-3">
               <Link href="/products/fuel-eco-tech#fet-calculator" className="q-link text-ink-fg">Estimate your saving</Link>
-              {VARTA_ENABLED && <Link href="/products/varta-batteries#varta-range" className="q-link text-ink-fg">Shop Varta batteries</Link>}
+              {VARTA_ENABLED && <Link href="/products/varta-batteries#varta-finder" className="q-link text-ink-fg">Shop Varta batteries</Link>}
             </div>
           </div>
         </Container>
@@ -100,7 +100,7 @@ export function ShopHome({
             />
             {VARTA_ENABLED && (
               <ShelfCard
-                href="/products/varta-batteries#varta-range"
+                href="/products/varta-batteries#varta-finder"
                 image="/varta/range.webp"
                 imageAlt="Varta batteries: Black, Silver, Silver AGM and Blue Dynamic"
                 dark

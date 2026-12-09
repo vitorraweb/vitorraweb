@@ -6,12 +6,14 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Faq } from "@/components/ui/faq";
 import { VartaRange } from "@/components/sections/VartaRange";
+import { VartaFinder } from "@/components/sections/VartaFinder";
 import { FactStrip } from "@/components/system/imagery";
 import { Section, Container, Heading, Text, ButtonLink } from "@/components/system";
 import { SectionHead, ContactBand } from "@/components/system/blocks";
 import { VARTA_ENABLED, VARTA_LIVE } from "@/lib/config";
 import { VARTA_SERIES, VARTA_FACTS, VARTA_FITTING_RULES, VARTA_FAQ } from "@/lib/varta-content";
 import { localeAlternates } from "@/lib/seo";
+import { CONTACT_PHONE } from "@/lib/constants";
 import { getVartaPrices } from "@/lib/api";
 
 /* ─── Varta batteries — Quiet Authority ───────────────────────────────────────
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: "Varta car batteries for garages, fleets and dealers",
-    description: "Browse the Varta battery range by type, capacity and size, build a list and request a written quote from Vitorra.",
+    description: "Find the right Varta battery for your vehicle in two taps, pay with MTN, Airtel Money or card, and collect in Kampala. Trade quotes for garages and fleets.",
     alternates: localeAlternates(locale, "/products/varta-batteries"),
     robots: VARTA_LIVE ? undefined : { index: false, follow: false },
   };
@@ -37,6 +39,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
   setRequestLocale((await params).locale);
   const prices = await getVartaPrices();
   const priced = Object.keys(prices).length;
+  const whatsapp = `https://wa.me/${CONTACT_PHONE.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Vitorra, which Varta battery fits my vehicle? Make, model and year: ")}`;
 
   return (
     <>
@@ -48,16 +51,25 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             <div className="lg:col-span-6">
               <Image src="/varta/logo.webp" alt="VARTA" width={640} height={129} priority className="h-9 w-auto mb-8 q-rise" />
               <Heading as="h1" size="h1" id="varta-title" className="text-ink max-w-[34rem] q-rise">
-                {priced > 0 ? "The right Varta battery, ready to collect in Kampala." : "The right Varta battery, quoted for your workshop or fleet."}
+                {priced > 0 ? "The right Varta battery. Pay online, collect in Kampala." : "The right Varta battery, quoted for your workshop or fleet."}
               </Heading>
               <Text size="lead" className="mt-6 max-w-[32rem] q-rise">
                 {priced > 0
-                  ? "Choose from the Varta range by type, capacity and size. Buy online where a price is shown and collect from our Kampala store, or send your list for a written quote."
+                  ? "Tell us what you drive and the Ah on your old battery. We show the matching Varta, its price, and a Buy button. MTN, Airtel Money or card."
                   : "Choose from the Varta range by type, capacity and size. Build your list, send it, and we reply with a written quote."}
               </Text>
               <div className="mt-10 flex flex-wrap gap-3 q-rise">
-                <ButtonLink href="#varta-range">See the range</ButtonLink>
-                <ButtonLink href="/enquire?sector=GENERAL&message=Varta%20battery%20enquiry%3A%20" variant="secondary">Tell us your vehicle</ButtonLink>
+                {priced > 0 ? (
+                  <>
+                    <ButtonLink href="#varta-finder">Find my battery</ButtonLink>
+                    <ButtonLink href={whatsapp} variant="secondary" external>Ask on WhatsApp</ButtonLink>
+                  </>
+                ) : (
+                  <>
+                    <ButtonLink href="#varta-range">See the range</ButtonLink>
+                    <ButtonLink href="/enquire?sector=GENERAL&message=Varta%20battery%20enquiry%3A%20" variant="secondary">Tell us your vehicle</ButtonLink>
+                  </>
+                )}
               </div>
             </div>
             <div className="lg:col-span-6 q-rise">
@@ -70,13 +82,32 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         </Section>
 
         <FactStrip
-          facts={[
-            { k: "In the range", v: `${VARTA_FACTS.models} models` },
-            { k: "Capacity", v: `${VARTA_FACTS.minAh} to ${VARTA_FACTS.maxAh} Ah` },
-            { k: "Types", v: `${VARTA_FACTS.series} kinds of battery` },
-            { k: "Price", v: priced > 0 ? "Online or on quote" : "Written quote" },
-          ]}
+          facts={
+            priced > 0
+              ? [
+                  { k: "Genuine", v: "Varta, from the distributor" },
+                  { k: "Pay", v: "MTN, Airtel Money or card" },
+                  { k: "Collect", v: "Kampala store, we call first" },
+                  { k: "Fit", v: "Type checked before you collect" },
+                ]
+              : [
+                  { k: "In the range", v: `${VARTA_FACTS.models} models` },
+                  { k: "Capacity", v: `${VARTA_FACTS.minAh} to ${VARTA_FACTS.maxAh} Ah` },
+                  { k: "Types", v: `${VARTA_FACTS.series} kinds of battery` },
+                  { k: "Price", v: "Written quote" },
+                ]
+          }
         />
+
+        {/* ══ Finder: the page's one question ═══════════════════════════════ */}
+        {priced > 0 && (
+          <Section tone="deep" id="varta-finder" aria-labelledby="varta-finder-title">
+            <Container>
+              <SectionHead id="varta-finder-title" label="Find my battery" title="Two taps to the right battery." body="Prices include VAT and are for collection from our Kampala store." className="mb-10 sm:mb-14" />
+              <VartaFinder prices={prices} />
+            </Container>
+          </Section>
+        )}
 
         {/* ══ Which type ════════════════════════════════════════════════════ */}
         <Section tone="paper" aria-labelledby="varta-types">
@@ -103,9 +134,9 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         </Section>
 
         {/* ══ Range ═════════════════════════════════════════════════════════ */}
-        <Section tone="deep" id="varta-range" aria-labelledby="varta-range-title">
+        <Section tone={priced > 0 ? "paper" : "deep"} rule={priced > 0} id="varta-range" aria-labelledby="varta-range-title">
           <Container>
-            <SectionHead id="varta-range-title" label="The range" title={priced > 0 ? "Find your battery." : "Find a model and add it to your quote."} body={priced > 0 ? "Sizes and capacities are from the supplier's list. Prices include VAT and are for collection from our Kampala store." : "Sizes and capacities are from the supplier's list. We confirm price, availability and delivery in your quote."} className="mb-10 sm:mb-14" />
+            <SectionHead id="varta-range-title" label="The range" title={priced > 0 ? "The full range." : "Find a model and add it to your quote."} body={priced > 0 ? "Sizes and capacities are from the supplier's list. Prices include VAT and are for collection from our Kampala store." : "Sizes and capacities are from the supplier's list. We confirm price, availability and delivery in your quote."} className="mb-10 sm:mb-14" />
             <VartaRange prices={prices} />
           </Container>
         </Section>
@@ -157,10 +188,10 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         </Section>
 
         <ContactBand
-          title="Need batteries for a workshop or fleet?"
-          body="Send us the models or the vehicles. We reply with a written quote."
-          briefLabel="Request a quote"
-          briefHref="/enquire?sector=GENERAL&message=Varta%20battery%20enquiry%3A%20"
+          title={priced > 0 ? "Not sure which battery?" : "Need batteries for a workshop or fleet?"}
+          body={priced > 0 ? "Send a photo of your old battery on WhatsApp, or call. A person answers. Garages and fleets get a trade quote." : "Send us the models or the vehicles. We reply with a written quote."}
+          briefLabel={priced > 0 ? "Find my battery" : "Request a quote"}
+          briefHref={priced > 0 ? "/products/varta-batteries#varta-finder" : "/enquire?sector=GENERAL&message=Varta%20battery%20enquiry%3A%20"}
           labels={{ call: "Call", email: "Email", visit: "Visit", whatsapp: "WhatsApp" }}
         />
       </main>

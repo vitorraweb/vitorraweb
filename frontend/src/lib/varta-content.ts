@@ -33,6 +33,7 @@ export const VARTA_FITTING_RULES = [
 export const VARTA_FAQ = [
   { q: "What does a Varta battery cost?", a: "Where a price is shown, that is the price for one battery, VAT included, collected from our Kampala store. You can pay online. For other models, larger quantities or trade terms, send your list and we reply with a written quote." },
   { q: "How do I know which battery fits my vehicle?", a: "Match the case code and size on your old battery, or tell us the make, model, year and whether it has Start-Stop. We confirm the right type before you collect." },
+  { q: "How do I pay?", a: "Online, with MTN Mobile Money, Airtel Money or a card, on Flutterwave's secure payment page. You get an emailed receipt and an order number." },
   { q: "How do I get my batteries?", a: "Collect them from our Kampala store. We call you when your order is ready. If you need delivery, we tell you the delivery price first; it is charged separately." },
   { q: "Do you supply garages, fleets and dealers?", a: "Yes. Businesses buying in volume should request a quote for trade prices." },
 ];

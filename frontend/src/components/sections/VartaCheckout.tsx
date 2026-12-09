@@ -18,7 +18,11 @@ type Line = { code: string; ah: number; qty: number; unit: number };
 const ugx = (n: number) => `UGX ${n.toLocaleString("en-UG")}`;
 const inputCls = "w-full min-h-12 border border-line-strong bg-paper px-4 text-base text-ink";
 
-export function VartaCheckout({ lines, total, quoteHref, onClose }: { lines: Line[]; total: number; quoteHref: string; onClose: () => void }) {
+export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: Line[]; quoteHref: string; onClose: () => void }) {
+  // Quantities can be changed here, so a one-tap "Buy now" still lets a fleet buy four.
+  const [lines, setLines] = useState(initial);
+  const total = lines.reduce((sum, l) => sum + l.unit * l.qty, 0);
+  const setQty = (i: number, qty: number) => setLines((cur) => cur.map((l, j) => (j === i ? { ...l, qty: Math.min(500, Math.max(1, qty)) } : l)));
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -85,10 +89,17 @@ export function VartaCheckout({ lines, total, quoteHref, onClose }: { lines: Lin
         </div>
 
         <ul className="mt-5 border-t border-line">
-          {lines.map((l) => (
-            <li key={`${l.code}|${l.ah}`} className="flex justify-between gap-4 border-b border-line py-3 t-small">
-              <span className="text-ink">{l.qty} × Varta {l.code} · {l.ah} Ah</span>
-              <span className="text-ink font-numeric shrink-0">{ugx(l.unit * l.qty)}</span>
+          {lines.map((l, i) => (
+            <li key={`${l.code}|${l.ah}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line py-3 t-small">
+              <span className="text-ink min-w-0 flex-1 basis-44">Varta {l.code} · {l.ah} Ah<span className="block text-ink-muted font-numeric">{ugx(l.unit)} each</span></span>
+              <span className="flex items-center gap-3 shrink-0">
+                <span className="inline-flex items-center border border-line-strong" role="group" aria-label={`Quantity of ${l.code}`}>
+                  <button type="button" aria-label="One fewer" disabled={l.qty <= 1} onClick={() => setQty(i, l.qty - 1)} className="size-11 text-lg text-ink hover:bg-paper-deep disabled:text-ink-muted">−</button>
+                  <span className="w-8 text-center text-ink font-numeric" aria-live="polite">{l.qty}</span>
+                  <button type="button" aria-label="One more" onClick={() => setQty(i, l.qty + 1)} className="size-11 text-lg text-ink hover:bg-paper-deep">+</button>
+                </span>
+                <span className="text-ink font-numeric min-w-24 text-right">{ugx(l.unit * l.qty)}</span>
+              </span>
             </li>
           ))}
           <li className="flex justify-between gap-4 py-3">
