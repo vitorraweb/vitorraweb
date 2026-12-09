@@ -70,7 +70,7 @@ export default function Footer() {
           <p className="t-label text-ink-fg-muted mb-6">{t("footer.letsTalkLead")}</p>
           <Link href="/contact" className="group inline-flex max-w-full items-center gap-[0.18em]" aria-label={talk}
             style={{ fontSize: `clamp(2.25rem, calc(145cqi / ${Math.max(Array.from(talk).length, 7)}), 8.5rem)` }}>
-            <span aria-hidden="true" className="min-w-0 font-display font-light leading-[0.95] tracking-[-0.02em] [text-wrap:balance] [overflow-wrap:anywhere] transition-colors duration-500 group-hover:text-gold">{talk}</span>
+            <span aria-hidden="true" className="min-w-0 font-display font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance] [overflow-wrap:anywhere] transition-colors duration-500 group-hover:text-gold">{talk}</span>
             <span aria-hidden="true" className="shrink-0 text-gold text-[0.45em] leading-none transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-2">↗</span>
           </Link>
         </div>

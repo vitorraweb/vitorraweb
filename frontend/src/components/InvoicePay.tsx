@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusCard as Centered, StatusTitle as Title, StatusBody as Body, StatusBadge as Badge, Secured, BTN_PRIMARY, BTN_SECONDARY } from "@/components/system/status";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -98,24 +99,24 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
 
   /* ── Centered status states ─────────────────────────────────────────────── */
   if (phase === "loading") {
-    return <Centered><Loader2 className="w-8 h-8 mx-auto mb-5 animate-spin" style={{ color: "#7A6020" }} /><Body>{t("loading")}</Body></Centered>;
+    return <Centered><Loader2 className="w-8 h-8 mx-auto mb-5 animate-spin text-gold-ink" /><Body>{t("loading")}</Body></Centered>;
   }
   if (phase === "notfound") {
     return (
       <Centered>
-        <Badge tone="err"><XCircle className="w-7 h-7" style={{ color: "#C0392B" }} strokeWidth={2} /></Badge>
+        <Badge tone="err"><XCircle className="w-7 h-7 text-alert-ink" strokeWidth={2} /></Badge>
         <Title>{t("notFoundTitle")}</Title><Body>{t("notFoundBody")}</Body>
-        <Link href="/contact" className="btn-primary w-full justify-center mt-7">{t("contactUs")}</Link>
+        <Link href="/contact" className={`${BTN_PRIMARY} mt-7`}>{t("contactUs")}</Link>
       </Centered>
     );
   }
   if (phase === "redirecting") {
-    return <Centered><Loader2 className="w-8 h-8 mx-auto mb-5 animate-spin" style={{ color: "#7A6020" }} /><Body>{t("redirecting")}</Body></Centered>;
+    return <Centered><Loader2 className="w-8 h-8 mx-auto mb-5 animate-spin text-gold-ink" /><Body>{t("redirecting")}</Body></Centered>;
   }
   if (phase === "confirming") {
     return (
       <Centered>
-        <Loader2 className="w-8 h-8 mx-auto mb-6 animate-spin" style={{ color: "#7A6020" }} />
+        <Loader2 className="w-8 h-8 mx-auto mb-6 animate-spin text-gold-ink" />
         <Title>{t("confirmingTitle")}</Title><Body>{t("confirmingBody")}</Body>
         <Secured label={t("secured")} />
       </Centered>
@@ -124,7 +125,7 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
   if (phase === "paid" && invoice) {
     return (
       <Centered>
-        <Badge tone="ok"><Check className="w-7 h-7" style={{ color: "#7A6020" }} strokeWidth={2.5} /></Badge>
+        <Badge tone="ok"><Check className="w-7 h-7 text-gold-ink" strokeWidth={2.5} /></Badge>
         <Title>{t("paidTitle")}</Title><Body>{t("paidBody", { number: invoice.number })}</Body>
       </Centered>
     );
@@ -132,20 +133,20 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
   if (phase === "void" && invoice) {
     return (
       <Centered>
-        <Badge tone="err"><XCircle className="w-7 h-7" style={{ color: "#C0392B" }} strokeWidth={2} /></Badge>
+        <Badge tone="err"><XCircle className="w-7 h-7 text-alert-ink" strokeWidth={2} /></Badge>
         <Title>{t("voidTitle")}</Title><Body>{t("voidBody", { number: invoice.number })}</Body>
-        <Link href="/contact" className="btn-secondary w-full justify-center mt-7">{t("contactUs")}</Link>
+        <Link href="/contact" className={`${BTN_SECONDARY} mt-7`}>{t("contactUs")}</Link>
       </Centered>
     );
   }
   if (phase === "pending" && invoice) {
     return (
       <Centered>
-        <Badge tone="wait"><Clock className="w-7 h-7" style={{ color: "#7A6020" }} strokeWidth={2} /></Badge>
+        <Badge tone="wait"><Clock className="w-7 h-7 text-gold-ink" strokeWidth={2} /></Badge>
         <Title>{t("pendingTitle")}</Title><Body>{t("pendingBody")}</Body>
         <div className="flex flex-col gap-3 mt-7">
-          <button type="button" onClick={() => { setPhase("confirming"); poll(); }} className="btn-secondary w-full justify-center">{t("refresh")}</button>
-          <button type="button" onClick={pay} className="btn-primary w-full justify-center">{t("tryAgain")}<ArrowRight className="w-4 h-4" /></button>
+          <button type="button" onClick={() => { setPhase("confirming"); poll(); }} className={BTN_SECONDARY}>{t("refresh")}</button>
+          <button type="button" onClick={pay} className={BTN_PRIMARY}>{t("tryAgain")}<ArrowRight className="w-4 h-4" /></button>
         </div>
       </Centered>
     );
@@ -157,17 +158,17 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
   const fmt = (a: number) => formatMoney(a, invoice.currency);
 
   return (
-    <div className="bg-white rounded-[28px] border border-black/[0.06] shadow-card max-w-2xl w-full mx-auto overflow-hidden">
+    <div className="q-scope bg-paper rounded-frame border border-line-strong max-w-2xl w-full mx-auto overflow-hidden">
       <div className="p-7 md:p-10">
         <div className="flex items-start justify-between gap-4 mb-7">
           <div>
-            <span className="eyebrow block mb-1.5">Vitorra Holdings</span>
-            <h1 style={{ fontFamily: "var(--font-playfair, 'Cormorant Garamond', Georgia, serif)", fontSize: "clamp(24px,3vw,34px)", fontWeight: 700, color: "#1E1E1E" }}>
+            <span className="t-label text-gold-ink block mb-2">Vitorra Holdings</span>
+            <h1 className="t-h2 text-ink">
               {t("title", { number: invoice.number })}
             </h1>
           </div>
           {invoice.is_overdue && (
-            <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.08em]" style={{ background: "rgba(192,57,43,0.1)", color: "#C0392B" }}>
+            <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-edge t-label bg-alert-ink/10 text-alert-ink">
               {t("overdue")}
             </span>
           )}
@@ -180,21 +181,21 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
         </div>
 
         {/* Line items */}
-        <div className="rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(0,0,0,0.07)" }}>
+        <div className="rounded-frame overflow-hidden border border-line">
           <table className="w-full text-sm">
             <thead>
-              <tr style={{ background: "#FAF8F4" }}>
-                <th className="text-left font-semibold px-4 py-2.5" style={{ color: "#7A6020" }}>{t("colDescription")}</th>
-                <th className="text-center font-semibold px-2 py-2.5" style={{ color: "#7A6020" }}>{t("colQty")}</th>
-                <th className="text-right font-semibold px-4 py-2.5" style={{ color: "#7A6020" }}>{t("colAmount")}</th>
+              <tr className="bg-paper-deep">
+                <th className="text-left font-semibold px-4 py-2.5 text-gold-ink">{t("colDescription")}</th>
+                <th className="text-center font-semibold px-2 py-2.5 text-gold-ink">{t("colQty")}</th>
+                <th className="text-right font-semibold px-4 py-2.5 text-gold-ink">{t("colAmount")}</th>
               </tr>
             </thead>
             <tbody>
               {invoice.items.map((it, i) => (
-                <tr key={i} style={{ borderTop: "1px solid rgba(0,0,0,0.05)" }}>
-                  <td className="px-4 py-2.5" style={{ color: "#1E1E1E" }}>{it.description}</td>
-                  <td className="px-2 py-2.5 text-center" style={{ color: "#666" }}>{it.quantity}</td>
-                  <td className="px-4 py-2.5 text-right font-numeric" style={{ color: "#1E1E1E" }}>{fmt(it.line_total)}</td>
+                <tr key={i} className="border-t border-line">
+                  <td className="px-4 py-2.5 text-ink">{it.description}</td>
+                  <td className="px-2 py-2.5 text-center text-ink-soft">{it.quantity}</td>
+                  <td className="px-4 py-2.5 text-right font-numeric text-ink">{fmt(it.line_total)}</td>
                 </tr>
               ))}
             </tbody>
@@ -207,27 +208,27 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
           {invoice.vat_total > 0 && <Row label={t("vat")} value={fmt(invoice.vat_total)} />}
           <Row label={t("total")} value={fmt(invoice.total)} strong />
           {invoice.amount_paid > 0 && <Row label={t("paid")} value={`− ${fmt(invoice.amount_paid)}`} />}
-          <div className="pt-2 mt-2 border-t" style={{ borderColor: "rgba(0,0,0,0.1)" }}>
+          <div className="pt-2 mt-2 border-t border-line-strong">
             <Row label={t("balanceDue")} value={fmt(invoice.balance)} strong gold />
           </div>
         </div>
       </div>
 
       {/* Pay action */}
-      <div className="px-7 md:px-10 py-6 border-t" style={{ borderColor: "rgba(0,0,0,0.06)", background: "#FAFAF8" }}>
+      <div className="px-7 md:px-10 py-6 border-t border-line bg-paper-deep">
         {invoice.online_payable ? (
           <>
-            <button type="button" onClick={pay} className="btn-primary w-full justify-center">
+            <button type="button" onClick={pay} className={BTN_PRIMARY}>
               {t("payNow", { amount: fmt(invoice.balance) })}
               <ArrowRight className="w-4 h-4" />
             </button>
-            <p className="inline-flex items-center gap-1.5 mt-3 text-xs" style={{ color: "#888" }}>
-              <ShieldCheck className="w-3.5 h-3.5" style={{ color: "#7A6020" }} />
+            <p className="inline-flex items-center gap-1.5 mt-3 text-xs text-ink-muted">
+              <ShieldCheck className="w-3.5 h-3.5 text-gold-ink" />
               {t("payNotice")}
             </p>
           </>
         ) : (
-          <p className="text-sm text-center" style={{ color: "#777" }}>{t("notPayableNotice")}</p>
+          <p className="t-small text-center text-ink-muted">{t("notPayableNotice")}</p>
         )}
       </div>
     </div>
@@ -236,31 +237,14 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
 
 /* ── Presentational helpers ────────────────────────────────────────────────── */
 
-function Centered({ children }: { children: React.ReactNode }) {
-  return <div className="bg-white rounded-[32px] border border-black/[0.06] p-8 md:p-12 text-center shadow-card max-w-lg w-full mx-auto">{children}</div>;
-}
-function Title({ children }: { children: React.ReactNode }) {
-  return <h1 className="mb-3" style={{ fontFamily: "var(--font-playfair, 'Cormorant Garamond', Georgia, serif)", fontSize: "clamp(26px,3.4vw,40px)", fontWeight: 700, letterSpacing: "-0.02em", color: "#1E1E1E" }}>{children}</h1>;
-}
-function Body({ children }: { children: React.ReactNode }) {
-  return <p className="max-w-md mx-auto" style={{ fontSize: "15px", lineHeight: 1.7, color: "#555" }}>{children}</p>;
-}
-function Badge({ tone, children }: { tone: "ok" | "err" | "wait"; children: React.ReactNode }) {
-  const bg = tone === "err" ? "rgba(192,57,43,0.1)" : "rgba(197,178,122,0.15)";
-  const border = tone === "err" ? "rgba(192,57,43,0.4)" : "rgba(197,178,122,0.5)";
-  return <div className="mx-auto mb-6 flex items-center justify-center w-16 h-16 rounded-full" style={{ background: bg, border: `1px solid ${border}` }}>{children}</div>;
-}
-function Secured({ label }: { label: string }) {
-  return <p className="inline-flex items-center gap-1.5 mt-6 text-xs" style={{ color: "#999" }}><ShieldCheck className="w-3.5 h-3.5" style={{ color: "#7A6020" }} />{label}</p>;
-}
 function Meta({ label, value }: { label: string; value: string }) {
-  return <div><p className="text-[11px] font-bold uppercase tracking-[0.12em] mb-0.5" style={{ color: "#aaa" }}>{label}</p><p style={{ color: "#1E1E1E", fontWeight: 600 }}>{value}</p></div>;
+  return <div><p className="t-label text-ink-muted mb-1">{label}</p><p className="text-ink font-semibold">{value}</p></div>;
 }
 function Row({ label, value, strong, gold }: { label: string; value: string; strong?: boolean; gold?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <span style={{ color: gold ? "#7A6020" : "#777", fontWeight: strong ? 700 : 400 }}>{label}</span>
-      <span className="font-numeric" style={{ color: gold ? "#7A6020" : "#1E1E1E", fontWeight: strong ? 800 : 500 }}>{value}</span>
+      <span className={`${gold ? "text-gold-ink" : "text-ink-muted"} ${strong ? "font-bold" : ""}`}>{label}</span>
+      <span className={`font-numeric ${gold ? "text-gold-ink" : "text-ink"} ${strong ? "font-bold" : "font-medium"}`}>{value}</span>
     </div>
   );
 }

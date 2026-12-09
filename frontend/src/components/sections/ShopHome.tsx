@@ -8,6 +8,7 @@ import { FET_TIERS, TIER_CODE, formatUgx } from "@/lib/fet-pricing";
 import { FET_GUARANTEE_ENABLED, FET_GUARANTEE_TEXT, VARTA_ENABLED } from "@/lib/config";
 import type { FetAvailability } from "@/lib/fet-availability";
 import type { PublicReviews } from "@/lib/api";
+import { Faq } from "@/components/ui/faq";
 
 /* ─── The home page as a shop front ───────────────────────────────────────────
    Shown when NEXT_PUBLIC_DIGITAL_SALES is on (planning/11–12). One promise and
@@ -196,6 +197,29 @@ export function ShopHome({
           </Container>
         </Section>
       )}
+
+      {/* ══ 6 · Questions buyers ask before paying ═══════════════════════ */}
+      <Section tone="paper" rule aria-labelledby="shop-faq">
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <Label className="mb-5">Before you buy</Label>
+            <Heading as="h2" size="h2" id="shop-faq" className="text-ink">Questions, answered.</Heading>
+            <Text className="mt-5">Anything else? <Link href="/contact" className="q-link">Call or WhatsApp us</Link> and a person answers.</Text>
+          </div>
+          <div className="lg:col-span-8">
+            <Faq
+              items={[
+                { q: "Which Fuel Eco Tech fits my vehicle?", a: "Pick your vehicle type above: car or mini-bus, SUV, light truck or heavy truck. The full fitting list by engine size is on the Fuel Eco Tech page. Not sure? Send us the make and model on WhatsApp." },
+                { q: "Where and when is it fitted?", a: "At our Kampala office, or at your premises in Kampala for fleets. You choose the day when you buy, and our team calls to confirm the time." },
+                ...(deposit > 0 ? [{ q: "Can I get my deposit back?", a: `Yes. The ${formatUgx(deposit)} deposit is refundable until your device is fitted.` }] : []),
+                ...(months > 0 ? [{ q: "Can I pay in parts?", a: `Yes, for one or two vehicles: the deposit now, then ${months} equal monthly payments, starting a month after fitting, with no fee. The device remains ours until the last payment.` }] : []),
+                { q: "How do I pay?", a: "MTN Mobile Money, Airtel Money or card, on a secure Flutterwave page. You get a receipt by email." },
+                ...(VARTA_ENABLED ? [{ q: "Do you supply batteries to fleets and garages?", a: "Yes. Single batteries can be bought online and collected in Kampala. For larger quantities, send your list from the Varta page for a trade quote." }] : []),
+              ]}
+            />
+          </div>
+        </Container>
+      </Section>
     </>
   );
 }

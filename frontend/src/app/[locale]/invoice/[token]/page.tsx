@@ -28,7 +28,7 @@ export default async function InvoicePayPage({
   return (
     <>
       <Header />
-      <main className="flex-1 flex items-center justify-center px-6 py-28 md:py-32" style={{ backgroundColor: "#F2F2F2" }}>
+      <main id="main" className="flex-1 bg-paper-deep flex items-center justify-center px-6 py-28 md:py-32">
         <InvoicePay token={token} justPaid={paid === "1"} />
       </main>
       <Footer />

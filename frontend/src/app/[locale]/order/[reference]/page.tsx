@@ -28,7 +28,7 @@ export default async function OrderPayPage({
   return (
     <>
       <Header />
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-28 md:py-32" style={{ backgroundColor: "#F2F2F2" }}>
+      <main id="main" className="flex-1 bg-paper-deep flex flex-col items-center justify-center px-6 py-28 md:py-32">
         <OrderPay reference={reference} justPaid={paid === "1"} />
         {review === "1" && <ReviewForm reference={reference} />}
       </main>

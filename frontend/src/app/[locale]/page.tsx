@@ -174,6 +174,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ]}
         />
 
+        {/* Shop mode: credentials, the four-business carousel and the company
+            story give way to buyer content (trust strip and FAQ in ShopHome). */}
+        {!DIGITAL_SALES_ENABLED && (
+          <>
         {/* ══ 4 · Credentials, separated ════════════════════════════════════ */}
         <Section tone="cream" aria-labelledby="cred-heading">
           <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16">
@@ -223,6 +227,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </Container>
         </Section>
+
+          </>
+        )}
 
         {/* ══ 6 · News ══════════════════════════════════════════════════════ */}
         <Section tone="paper" aria-labelledby="news-heading">
@@ -285,13 +292,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Container>
         </Section>
 
-        <QuickAnswers page="home" />
+        {!DIGITAL_SALES_ENABLED && <QuickAnswers page="home" />}
 
         {/* ══ 7 · Contact ═══════════════════════════════════════════════════ */}
         <ContactBand
-          title={t("closeTitle")}
-          body={t("closeBody")}
-          briefLabel={t("closeBrief")}
+          title={DIGITAL_SALES_ENABLED ? "Ready to spend less on fuel?" : t("closeTitle")}
+          body={DIGITAL_SALES_ENABLED ? "Buy online in about two minutes, or call or WhatsApp us and a person answers." : t("closeBody")}
+          briefLabel={DIGITAL_SALES_ENABLED ? "Buy online" : t("closeBrief")}
+          {...(DIGITAL_SALES_ENABLED ? { briefHref: "/products/fuel-eco-tech/buy" } : {})}
           labels={{ call: t("closeCall"), email: t("closeEmail"), visit: t("closeVisit"), whatsapp: t("closeWhatsApp") }}
         />
       </main>

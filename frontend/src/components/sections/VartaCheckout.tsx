@@ -124,12 +124,12 @@ export function VartaCheckout({ lines, total, quoteHref, onClose }: { lines: Lin
           </fieldset>
 
           <label className="flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-1 size-5 accent-[#1E1E1E]" />
+            <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-1 size-5 accent-[var(--color-ink)]" />
             <span className="t-small text-ink-soft">Send me WhatsApp or SMS updates about this order. You can stop them at any time.</span>
           </label>
 
           {status === "error" && (
-            <p role="alert" className="t-small text-[#B3261E]">
+            <p role="alert" className="t-small text-alert-ink">
               {serverError || "Something went wrong and nothing was charged. Please try again."}{" "}
               <Link href={quoteHref} className="q-link">Request a quote instead</Link>.
             </p>
@@ -152,7 +152,7 @@ function F({ label, error, children }: { label: string; error?: string; children
     <label className="block">
       <span className="t-label text-ink-muted block mb-2">{label}</span>
       {children}
-      {error && <span role="alert" className="block t-small text-[#B3261E] mt-2">{error}</span>}
+      {error && <span role="alert" className="block t-small text-alert-ink mt-2">{error}</span>}
     </label>
   );
 }

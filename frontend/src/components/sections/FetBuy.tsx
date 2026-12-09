@@ -167,7 +167,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
               );
             })}
           </div>
-          {errors.tier && <p role="alert" className="t-small text-[#B3261E] mt-3">{errors.tier}</p>}
+          {errors.tier && <p role="alert" className="t-small text-alert-ink mt-3">{errors.tier}</p>}
           <label className="block mt-6">
             <span className="t-label text-ink-muted block mb-2">Make and model (optional)</span>
             <input value={vehicle} onChange={(e) => setVehicle(e.target.value)} maxLength={200} placeholder="For example Toyota Hiace 2.7 petrol"
@@ -193,12 +193,12 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
                 );
               })}
             </div>
-            {errors.date && <p role="alert" className="t-small text-[#B3261E] mt-3">{errors.date}</p>}
+            {errors.date && <p role="alert" className="t-small text-alert-ink mt-3">{errors.date}</p>}
           </div>
           <fieldset className="mt-8">
             <legend className="t-label text-ink-muted mb-3">Where</legend>
             <div className="grid gap-3 sm:grid-cols-2">
-              {([["office", "At our Kampala office", "Fitting takes about an hour. Wait with us or leave the vehicle."], ["site", "At your premises in Kampala", "For fleets and busy owners. We confirm the time by phone."]] as const).map(([k, t, b]) => (
+              {([["office", "At our Kampala office", "Bring the vehicle on your booked day. We call first to confirm the time."], ["site", "At your premises in Kampala", "For fleets and busy owners. We confirm the time by phone."]] as const).map(([k, t, b]) => (
                 <label key={k} className={`cursor-pointer rounded-frame border p-4 ${place === k ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
                   <input type="radio" name="place" value={k} checked={place === k} onChange={() => setPlace(k)} className="sr-only" />
                   <span className="block text-ink font-medium">{t}</span>
@@ -211,7 +211,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
                 <span className="t-label text-ink-muted block mb-2">Address or landmark</span>
                 <input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} placeholder="For example Plot 12, Ntinda Road"
                   className="w-full min-h-12 border border-line-strong bg-paper px-4 text-base text-ink placeholder:text-ink-muted" />
-                {errors.address && <span role="alert" className="block t-small text-[#B3261E] mt-2">{errors.address}</span>}
+                {errors.address && <span role="alert" className="block t-small text-alert-ink mt-2">{errors.address}</span>}
               </label>
             )}
           </fieldset>
@@ -271,7 +271,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
           </label>
 
           <label className="mt-6 flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-1 size-5 accent-[#1E1E1E]" />
+            <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-1 size-5 accent-[var(--color-ink)]" />
             <span className="t-small text-ink-soft">Send me WhatsApp or SMS reminders about this order and my fitting. You can stop them at any time.</span>
           </label>
           <div className="lg:hidden"><Assurances /></div>
@@ -299,7 +299,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
       </div>
 
       {status === "error" && (
-        <p role="alert" className="lg:col-span-12 t-body text-[#B3261E]">
+        <p role="alert" className="lg:col-span-12 t-body text-alert-ink">
           Something went wrong and nothing was charged. Please try again, or call or WhatsApp us and we will book it for you.
         </p>
       )}
@@ -314,7 +314,7 @@ function Field({ label, field, error, className, children }: { label: string; fi
     <label className={`block ${className ?? ""}`} data-field={field}>
       <span className="t-label text-ink-muted block mb-2">{label}</span>
       {children}
-      {error && <span role="alert" className="block t-small text-[#B3261E] mt-2">{error}</span>}
+      {error && <span role="alert" className="block t-small text-alert-ink mt-2">{error}</span>}
     </label>
   );
 }

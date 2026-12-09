@@ -44,11 +44,11 @@ const EMPTY: Form = { customer_name: "", customer_email: "", customer_phone: "",
 
 /* Field styling mirrors the customer-portal profile form (Vitorra design
    system: rounded, gold focus ring) instead of the generic shadcn defaults. */
-const fieldCls = "w-full h-12 rounded-[2px] px-3.5 text-[14px] bg-white outline-none border transition-all focus:border-[var(--color-ink)]";
+const fieldCls = "w-full h-12 rounded-edge px-3.5 text-base bg-paper text-ink outline-none border transition-colors focus:border-[var(--color-ink)]";
 const fieldWithIconCls = `${fieldCls} pl-11`;
-const labelCls = "block text-xs font-bold uppercase tracking-[0.14em] mb-1.5";
-const errBorder = "#C0392B";
-const okBorder = "rgba(0,0,0,0.1)";
+const labelCls = "block t-label mb-1.5";
+const errBorder = "var(--color-alert-ink)";
+const okBorder = "var(--color-line-strong)";
 
 function Field({
   label,
@@ -65,19 +65,18 @@ function Field({
 }) {
   return (
     <div>
-      <label className={labelCls} style={{ color: "#8a8a8a" }}>
-        {label} {required && <span style={{ color: "#7A6020" }}>*</span>}
+      <label className={`${labelCls} text-ink-muted`}>
+        {label} {required && <span className="text-gold-ink">*</span>}
       </label>
       <div className="relative">
         {Icon && (
           <Icon
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-            style={{ color: "#B8AA88" }}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none text-gold"
           />
         )}
         {children}
       </div>
-      {error && <p className="mt-1 text-xs" style={{ color: errBorder }}>{error}</p>}
+      {error && <p className="mt-1 t-small text-alert-ink">{error}</p>}
     </div>
   );
 }
@@ -212,12 +211,11 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
           {/* Bottom sheet on phones, centered dialog from sm: up */}
           <div className="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-4">
             <div
-              className="relative w-full sm:max-w-md bg-paper rounded-t-frame sm:rounded-frame max-h-[92vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl animate-[reserve-in_0.3s_cubic-bezier(0.22,1,0.36,1)_both]"
-              style={{ border: "1px solid var(--color-line)" }}
+              className="q-scope relative w-full sm:max-w-md bg-paper border border-line rounded-t-frame sm:rounded-frame max-h-[92vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl animate-[reserve-in_0.3s_cubic-bezier(0.22,1,0.36,1)_both]"
             >
               {/* Drag-handle affordance — mobile sheet only */}
               <div className="sm:hidden flex justify-center pt-3 pb-1" aria-hidden="true">
-                <div className="w-9 h-1 rounded-full" style={{ background: "rgba(0,0,0,0.12)" }} />
+                <div className="w-9 h-1 rounded-full bg-line-strong" />
               </div>
 
               <button
@@ -226,42 +224,37 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
                 className="absolute top-4 right-4 w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors hover:bg-black/5"
                 aria-label={tr("reserveClose")}
               >
-                <X className="w-4 h-4" style={{ color: "#777777" }} />
+                <X className="w-4 h-4 text-ink-muted" />
               </button>
 
               <div className="p-6 pt-2 sm:pt-6 md:p-8 md:pt-6">
                 {status === "redirecting" ? (
                   <div className="text-center py-8">
-                    <Loader2 className="w-8 h-8 mx-auto mb-5 animate-spin" style={{ color: "#7A6020" }} />
-                    <p className="text-sm font-semibold" style={{ color: "#1E1E1E" }}>
+                    <Loader2 className="w-8 h-8 mx-auto mb-5 animate-spin text-gold-ink" />
+                    <p className="text-sm font-semibold text-ink">
                       {tr("reserveRedirecting")}
                     </p>
                   </div>
                 ) : status === "success" && order ? (
                   <div className="text-center py-2">
                     <div
-                      className="mx-auto mb-5 flex items-center justify-center w-14 h-14 rounded-full"
-                      style={{ background: "rgba(197,178,122,0.15)", border: "1px solid rgba(197,178,122,0.5)" }}
+                      className="mx-auto mb-5 flex items-center justify-center w-14 h-14 rounded-full border border-gold/60 bg-gold/15"
                     >
-                      <Check className="w-6 h-6" style={{ color: "#7A6020" }} strokeWidth={2.5} />
+                      <Check className="w-6 h-6 text-gold-ink" strokeWidth={2.5} />
                     </div>
-                    <h3
-                      style={{ fontFamily: "var(--font-playfair, 'Cormorant Garamond', Georgia, serif)", fontSize: "22px", fontWeight: 700, color: "#1E1E1E" }}
-                      className="mb-2"
-                    >
+                    <h3 className="t-h3 text-ink mb-2">
                       {tr("reserveSuccessTitle")}
                     </h3>
-                    <p className="text-sm leading-relaxed mb-1" style={{ color: "#454545" }}>
+                    <p className="text-sm leading-relaxed mb-1 text-ink-soft">
                       {tr("reserveSuccess", { reference: order.reference })}
                     </p>
-                    <p className="text-sm leading-relaxed mt-3" style={{ color: "#777777" }}>
+                    <p className="text-sm leading-relaxed mt-3 text-ink-muted">
                       {tr("reserveCashNotice")}
                     </p>
                     <Link
                       href="/account/orders"
                       onClick={close}
-                      className="inline-flex items-center gap-1.5 mt-6 text-sm font-semibold"
-                      style={{ color: "#7A6020" }}
+                      className="inline-flex items-center gap-1.5 mt-6 text-sm font-semibold text-gold-ink"
                     >
                       {tr("reserveTrackOrder")}
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -272,28 +265,24 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
                     {/* Tier + price recap — what you're reserving, at a glance */}
                     <div className="flex items-start justify-between gap-3 mb-4 pr-8">
                       <span
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-[0.08em]"
-                        style={{ background: "rgba(197,178,122,0.14)", color: "#7A6020" }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-edge t-label bg-gold/15 text-gold-ink"
                       >
                         {tier.model}
                       </span>
                       <div className="text-right shrink-0">
-                        <p className="text-xs uppercase tracking-[0.1em]" style={{ color: "#aaaaaa" }}>
+                        <p className="text-xs uppercase tracking-[0.1em] text-ink-muted">
                           {tr("from")}
                         </p>
-                        <p className="font-numeric" style={{ fontSize: "20px", fontWeight: 800, lineHeight: 1, color: "#1E1E1E" }}>
+                        <p className="font-numeric text-xl font-bold leading-none text-ink">
                           {formatUgx(tier.priceUgx)}
                         </p>
                       </div>
                     </div>
 
-                    <h3
-                      style={{ fontFamily: "var(--font-playfair, 'Cormorant Garamond', Georgia, serif)", fontSize: "22px", fontWeight: 700, color: "#1E1E1E" }}
-                      className="mb-1"
-                    >
+                    <h3 className="t-h3 text-ink mb-1">
                       {online ? tr("reserveTitlePay", { model: tier.model }) : tr("reserveTitle", { model: tier.model })}
                     </h3>
-                    <p className="text-sm mb-6" style={{ color: "#777777" }}>
+                    <p className="text-sm mb-6 text-ink-muted">
                       {online ? tr("reserveSubPay") : tr("reserveSub")}
                     </p>
 
@@ -330,14 +319,13 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
 
                         <Field label={tr("reserveFieldQuantity")} error={errors.quantity}>
                           <div
-                            className="flex items-center h-12 rounded-[2px] border overflow-hidden"
+                            className="flex items-center h-12 rounded-edge border overflow-hidden"
                             style={{ borderColor: errors.quantity ? errBorder : okBorder }}
                           >
                             <button
                               type="button"
                               onClick={() => adjustQuantity(-1)}
-                              className="w-9 h-full flex items-center justify-center transition-colors hover:bg-black/5"
-                              style={{ color: "#7A6020" }}
+                              className="w-9 h-full flex items-center justify-center transition-colors hover:bg-black/5 text-gold-ink"
                               aria-label="−"
                             >
                               <Minus className="w-3.5 h-3.5" />
@@ -350,13 +338,12 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
                               value={form.quantity}
                               onChange={(e) => set("quantity", e.target.value)}
                               className="font-numeric flex-1 h-full w-0 min-w-0 text-center text-[15px] font-bold outline-none border-x bg-transparent"
-                              style={{ borderColor: "rgba(0,0,0,0.06)", color: "#1E1E1E" }}
+                              
                             />
                             <button
                               type="button"
                               onClick={() => adjustQuantity(1)}
-                              className="w-9 h-full flex items-center justify-center transition-colors hover:bg-black/5"
-                              style={{ color: "#7A6020" }}
+                              className="w-9 h-full flex items-center justify-center transition-colors hover:bg-black/5 text-gold-ink"
                               aria-label="+"
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -382,25 +369,23 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
               {/* Sticky footer — notice + submit stay reachable below the keyboard */}
               {status !== "redirecting" && !(status === "success" && order) && (
                 <div
-                  className="sticky bottom-0 px-6 md:px-8 pt-3 bg-white border-t"
-                  style={{ borderColor: "rgba(0,0,0,0.06)", paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
+                  className="sticky bottom-0 px-6 md:px-8 pt-3 bg-paper border-t border-line"
+                  style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
                 >
                   {status === "error" && (
-                    <p className="text-sm mb-2" style={{ color: errBorder }}>{tr("reserveError")}</p>
+                    <p className="t-small mb-2 text-alert-ink">{tr("reserveError")}</p>
                   )}
                   <p
-                    className="inline-flex items-center gap-1.5 text-xs leading-relaxed mb-3"
-                    style={{ color: "#777777" }}
+                    className="inline-flex items-center gap-1.5 text-xs leading-relaxed mb-3 text-ink-muted"
                   >
-                    {online && <ShieldCheck className="w-3.5 h-3.5 shrink-0" style={{ color: "#7A6020" }} />}
+                    {online && <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-gold-ink" />}
                     {online ? tr("reserveOnlineNotice") : tr("reserveCashNotice")}
                   </p>
                   <button
                     type="button"
                     onClick={() => submit(online)}
                     disabled={status === "submitting"}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-[2px] px-4 py-3 text-sm font-semibold transition-opacity"
-                    style={{ background: "#1E1E1E", color: "#FFFFFF", opacity: status === "submitting" ? 0.7 : 1 }}
+                    className="q-btn w-full min-h-12 bg-ink text-paper hover:bg-black inline-flex items-center justify-center gap-1.5 disabled:opacity-70"
                   >
                     {status === "submitting" ? (
                       <>
@@ -419,8 +404,7 @@ export default function ReserveButton({ tier }: { tier: FetTier }) {
                       type="button"
                       onClick={() => submit(false)}
                       disabled={status === "submitting"}
-                      className="w-full mt-2.5 text-center text-xs font-semibold transition-opacity hover:opacity-80 disabled:opacity-50"
-                      style={{ color: "#7A6020" }}
+                      className="w-full mt-2.5 text-center text-xs font-semibold transition-opacity hover:opacity-80 disabled:opacity-50 text-gold-ink"
                     >
                       {tr("reservePayOffline")}
                     </button>
