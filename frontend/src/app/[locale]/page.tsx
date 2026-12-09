@@ -117,7 +117,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <Header overlay={DIGITAL_SALES_ENABLED} />
+      <Header />
       <main id="main" className="flex-1 bg-paper">
         <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqPage(await quickAnswers("home")))} />
 
@@ -299,7 +299,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         {!DIGITAL_SALES_ENABLED && <QuickAnswers page="home" />}
 
-        {/* ══ 7 · Contact ═══════════════════════════════════════════════════ */}
+        {/* ══ 7 · Contact (shop mode closes inside ShopHome) ═════════════════ */}
+        {!DIGITAL_SALES_ENABLED && (
         <ContactBand
           title={DIGITAL_SALES_ENABLED ? "Ready to spend less on fuel?" : t("closeTitle")}
           body={DIGITAL_SALES_ENABLED ? "Buy online in a few minutes, or call or WhatsApp to order. A real person answers." : t("closeBody")}
@@ -307,6 +308,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {...(DIGITAL_SALES_ENABLED ? { briefHref: "/products/fuel-eco-tech/buy" } : {})}
           labels={{ call: t("closeCall"), email: t("closeEmail"), visit: t("closeVisit"), whatsapp: t("closeWhatsApp") }}
         />
+        )}
       </main>
       <Footer />
     </>

@@ -131,7 +131,7 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
                     {prices[k] ? "Add to basket" : "Add to quote"}
                   </button>
                 ) : (
-                  <div className="inline-flex items-center border border-ink" role="group" aria-label={`Quantity for ${m.code}`}>
+                  <div className="inline-flex items-center overflow-hidden rounded-full border border-ink" role="group" aria-label={`Quantity for ${m.code}`}>
                     <button type="button" aria-label="One fewer" onClick={() => setQty(k, n - 1)} className="size-11 text-lg text-ink hover:bg-paper-deep">−</button>
                     <input
                       aria-label={`Quantity of ${m.code}`}

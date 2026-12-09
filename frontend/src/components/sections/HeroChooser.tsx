@@ -40,9 +40,9 @@ export function HeroChooser({ availability, vartaPrices = {} }: { availability: 
   const [tab, setTab] = useState<"fet" | "battery">("fet");
 
   return (
-    <div className="rounded-frame border border-ink-line bg-[rgba(20,19,17,0.72)] backdrop-blur-md p-5 sm:p-6">
+    <div className="rounded-[28px] bg-paper p-5 sm:p-7 shadow-[0_1px_2px_rgba(18,18,18,0.04),0_12px_40px_rgba(18,18,18,0.08)]">
       {batteries.length > 0 && (
-        <div role="tablist" aria-label="What are you buying?" className="mb-5 grid grid-cols-2 border border-ink-line rounded-frame p-1">
+        <div role="tablist" aria-label="What are you buying?" className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-paper-deep p-1">
           {([["fet", "Save fuel"], ["battery", "Car battery"]] as const).map(([id, label]) => (
             <button
               key={id}
@@ -50,7 +50,7 @@ export function HeroChooser({ availability, vartaPrices = {} }: { availability: 
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`min-h-11 rounded-edge text-sm font-medium transition-colors duration-150 ${tab === id ? "bg-ink-fg text-ink" : "text-ink-fg hover:text-ink-fg/80"}`}
+              className={`min-h-11 rounded-full text-[0.9375rem] font-semibold transition-[background-color,color,box-shadow] duration-150 ${tab === id ? "bg-paper text-ink shadow-[0_1px_3px_rgba(18,18,18,0.12)]" : "text-ink-soft hover:text-ink"}`}
             >
               {label}
             </button>
@@ -71,7 +71,7 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
 
   return (
     <div role="tabpanel" aria-label="Fuel Eco Tech">
-      <p className="t-label text-ink-fg-muted">What do you drive?</p>
+      <p className="t-label text-ink-muted">What do you drive?</p>
       <div role="radiogroup" aria-label="Vehicle type" className="mt-4 grid grid-cols-4 gap-2">
         {FET_TIERS.map((t) => {
           const on = t.id === id;
@@ -82,8 +82,8 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
               role="radio"
               aria-checked={on}
               onClick={() => setId(t.id)}
-              className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-frame border px-1 text-center transition-colors duration-150 ${
-                on ? "border-gold bg-ink-fg text-ink" : "border-ink-line text-ink-fg hover:border-ink-fg-muted"
+              className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 text-center transition-colors duration-150 ${
+                on ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink hover:border-ink"
               }`}
             >
               <VehicleIcon kind={t.id} className="h-6 w-auto" />
@@ -95,12 +95,12 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
 
       <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2" aria-live="polite">
         <div>
-          <p className="text-ink-fg font-numeric text-[1.75rem] sm:text-[2rem] font-semibold leading-none tracking-[-0.03em]">{formatUgx(tier.priceUgx)}</p>
-          <p className="t-small text-ink-fg-muted mt-2">{tier.model} · fitted · {tier.examples}</p>
+          <p className="text-ink font-numeric text-[2rem] sm:text-[2.5rem] font-bold leading-none tracking-[-0.035em]">{formatUgx(tier.priceUgx)}</p>
+          <p className="t-small text-ink-muted mt-2">{tier.model} · fitted · {tier.examples}</p>
         </div>
         {stock && (
-          <p className="t-small text-ink-fg">
-            <span aria-hidden="true" className={`mr-2 inline-block size-2 rounded-full ${stock.status === "order" ? "bg-ink-fg-muted" : "bg-[#3DBE7A]"}`} />
+          <p className="t-small font-semibold text-ok-ink">
+            <span aria-hidden="true" className={`mr-2 inline-block size-2 rounded-full ${stock.status === "order" ? "bg-ink-muted" : "bg-ok-ink"}`} />
             {stock.status === "in_stock" ? "In stock in Kampala" : stock.status === "low" ? `Only ${stock.left} left` : "Available to order"}
           </p>
         )}
@@ -108,12 +108,12 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
 
       <Link
         href={`/products/fuel-eco-tech/buy?tier=${tier.id}`}
-        className="q-btn mt-5 w-full min-h-[3.25rem] bg-gold text-ink hover:bg-gold-light inline-flex items-center justify-center gap-2 font-semibold"
+        className="q-btn mt-6 w-full min-h-14 bg-ink text-paper hover:bg-black text-base"
       >
         {deposit > 0 ? `Buy now · ${formatUgx(deposit)} deposit` : `Buy now · ${formatUgx(tier.priceUgx)}`}
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
-      <p className="t-small text-ink-fg-muted mt-3 text-center">
+      <p className="t-small text-ink-muted mt-3 text-center">
         {deposit > 0 ? `Refundable deposit${months > 0 ? `, or ${months} monthly instalments, no extra charge` : ""}. MTN MoMo, Airtel Money or card.` : "MTN MoMo, Airtel Money or card"}
       </p>
     </div>
@@ -129,7 +129,7 @@ function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; p
 
   return (
     <div role="tabpanel" aria-label="Varta car battery">
-      <p className="t-label text-ink-fg-muted">The Ah on your old battery</p>
+      <p className="t-label text-ink-muted">The Ah on your old battery</p>
       <div role="radiogroup" aria-label="Battery size" className="mt-4 grid grid-cols-4 sm:grid-cols-5 gap-2">
         {batteries.map((b) => {
           const on = keyOf(b) === k;
@@ -140,8 +140,8 @@ function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; p
               role="radio"
               aria-checked={on}
               onClick={() => setK(keyOf(b))}
-              className={`min-h-12 rounded-frame border px-1 text-center font-numeric text-sm font-medium transition-colors duration-150 ${
-                on ? "border-gold bg-ink-fg text-ink" : "border-ink-line text-ink-fg hover:border-ink-fg-muted"
+              className={`min-h-12 rounded-full border px-1 text-center font-numeric text-sm font-medium transition-colors duration-150 ${
+                on ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink hover:border-ink"
               }`}
             >
               {b.ah} Ah
@@ -151,20 +151,20 @@ function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; p
       </div>
 
       <div className="mt-5" aria-live="polite">
-        <p className="text-ink-fg font-numeric text-[1.75rem] sm:text-[2rem] font-semibold leading-none tracking-[-0.03em]">{formatUgx(price)}</p>
-        <p className="t-small text-ink-fg-muted mt-2">Varta {m.code} · {series?.name} · {series?.tag} · VAT included</p>
+        <p className="text-ink font-numeric text-[2rem] sm:text-[2.5rem] font-bold leading-none tracking-[-0.035em]">{formatUgx(price)}</p>
+        <p className="t-small text-ink-muted mt-2">Varta {m.code} · {series?.name} · {series?.tag} · VAT included</p>
       </div>
 
       <button
         type="button"
         onClick={() => setCheckout(true)}
-        className="q-btn mt-5 w-full min-h-[3.25rem] bg-gold text-ink hover:bg-gold-light inline-flex items-center justify-center gap-2 font-semibold"
+        className="q-btn mt-6 w-full min-h-14 bg-ink text-paper hover:bg-black text-base"
       >
         Buy now · {formatUgx(price)}
         <ArrowRight className="size-4" aria-hidden="true" />
       </button>
-      <p className="t-small text-ink-fg-muted mt-3 text-center">
-        Collect at our Lumumba Avenue office · <Link href="/products/varta-batteries#varta-finder" className="underline underline-offset-4 hover:text-ink-fg">Not sure of the size?</Link>
+      <p className="t-small text-ink-muted mt-3 text-center">
+        Collect at our Lumumba Avenue office · <Link href="/products/varta-batteries#varta-finder" className="q-link">Not sure of the size?</Link>
       </p>
 
       {checkout && (

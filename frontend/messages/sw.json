@@ -2144,5 +2144,10 @@
       "body": "Tutumie jina la biashara yako kwa WhatsApp. Hicho ndicho unachohitaji kuanza.",
       "brief": "Onyesho la bure"
     }
+  },
+  "fetStock": {
+    "stockIn": "Kipo stoo Kampala, tayari kufungwa",
+    "stockLow": "{count, plural, one {Kimebaki # tu stoo} other {Vimebaki # tu stoo}}",
+    "stockOrder": "Kinapatikana kwa kuagiza"
   }
 }

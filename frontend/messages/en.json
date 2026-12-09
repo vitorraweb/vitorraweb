@@ -282,7 +282,7 @@
     "reserveNowPay": "Reserve & pay securely",
     "reserveSubmitPay": "Continue to secure payment",
     "reserveTitlePay": "Reserve & pay for your {model}",
-    "reserveSubPay": "Reserve your unit and pay securely online by Mobile Money or card. Our team will then arrange your installation.",
+    "reserveSubPay": "Reserve your unit and pay securely online with MTN MoMo, Airtel Money or card. Our team will then arrange your installation.",
     "reserveRedirecting": "Taking you to secure payment…",
     "reserveOnlineNotice": "Secured by Flutterwave. Pay by MTN, Airtel, Visa or Mastercard.",
     "reservePayOffline": "Prefer to pay offline? Reserve and we'll contact you",
@@ -861,7 +861,7 @@
     "balanceLabel": "Balance",
     "dueLabel": "Due",
     "payOnline": "Pay now",
-    "payOnlineNotice": "Pay any instalment securely by Mobile Money (MTN, Airtel) or card.",
+    "payOnlineNotice": "Pay any instalment securely with MTN MoMo, Airtel Money or card.",
     "confirmingPayment": "Confirming your payment… this can take a moment for Mobile Money.",
     "savingsTitle": "Your fuel savings",
     "savingsFleetSize": "Vehicles fitted",
@@ -1211,7 +1211,7 @@
     "orderSummary": "Your order",
     "qty": "Qty",
     "payNow": "Pay {amount} now",
-    "payNotice": "Secured by Flutterwave. Pay by Mobile Money (MTN, Airtel) or card.",
+    "payNotice": "Secured by Flutterwave. Pay with MTN MoMo, Airtel Money or card.",
     "redirecting": "Taking you to secure payment…",
     "payFailedTitle": "We couldn't start the payment",
     "payFailedBody": "Something went wrong starting your payment. Please try again, or contact us to pay another way."
@@ -1234,7 +1234,7 @@
     "paid": "Paid",
     "balanceDue": "Balance due",
     "payNow": "Pay {amount} now",
-    "payNotice": "Secured by Flutterwave. Mobile Money (MTN, Airtel) or card.",
+    "payNotice": "Secured by Flutterwave. Pay with MTN MoMo, Airtel Money or card.",
     "redirecting": "Taking you to secure payment…",
     "paidTitle": "This invoice is paid",
     "paidBody": "Thank you. Invoice {number} is settled in full, and a receipt is on its way to you.",
@@ -2144,5 +2144,10 @@
       "body": "Send us your business name on WhatsApp. That's all you need to start.",
       "brief": "Free preview"
     }
+  },
+  "fetStock": {
+    "stockIn": "In stock in Kampala, ready to fit",
+    "stockLow": "{count, plural, one {Only # left in stock} other {Only # left in stock}}",
+    "stockOrder": "Available to order"
   }
 }

@@ -63,7 +63,7 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
             {VEHICLES.map((x) => {
               const on = x.id === vehicle;
               return (
-                <label key={x.id} className={`cursor-pointer rounded-frame border px-4 py-3 transition-colors duration-150 ${on ? "border-ink bg-paper" : "border-line-strong hover:border-ink"}`}>
+                <label key={x.id} className={`cursor-pointer rounded-frame border px-4 py-3 transition-colors duration-150 ${on ? "border-ink bg-paper" : "border-line bg-paper hover:border-ink"}`}>
                   <input type="radio" name="varta-vehicle" value={x.id} checked={on} onChange={() => { setVehicle(x.id); setAh(null); }} className="sr-only" />
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="text-ink font-medium">{x.label}</span>
@@ -80,9 +80,9 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
           <legend className="t-label text-ink-muted">2 · The Ah on your old battery</legend>
           <p className="t-small text-ink-muted mt-2">It is printed on the label, for example &ldquo;70Ah&rdquo;.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" aria-pressed={ah == null} onClick={() => pickAh(null)} className={`q-btn min-h-11 px-4 border text-sm ${ah == null ? "bg-ink text-paper border-ink" : "border-line-strong text-ink hover:border-ink"}`}>Not sure</button>
+            <button type="button" aria-pressed={ah == null} onClick={() => pickAh(null)} className={`q-btn min-h-11 px-4 border text-sm ${ah == null ? "bg-ink text-paper border-ink" : "border-line bg-paper text-ink hover:border-ink"}`}>Not sure</button>
             {ahs.map((n) => (
-              <button key={n} type="button" aria-pressed={ah === n} onClick={() => pickAh(n)} className={`q-btn min-h-11 px-4 border text-sm font-numeric ${ah === n ? "bg-ink text-paper border-ink" : "border-line-strong text-ink hover:border-ink"}`}>{n} Ah</button>
+              <button key={n} type="button" aria-pressed={ah === n} onClick={() => pickAh(n)} className={`q-btn min-h-11 px-4 border text-sm font-numeric ${ah === n ? "bg-ink text-paper border-ink" : "border-line bg-paper text-ink hover:border-ink"}`}>{n} Ah</button>
             ))}
           </div>
         </fieldset>

@@ -151,7 +151,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
                   role="radio"
                   aria-checked={on}
                   onClick={() => { setTier(t); setErrors((x) => ({ ...x, tier: undefined })); }}
-                  className={`text-left rounded-frame border p-5 transition-colors ${on ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}
+                  className={`text-left rounded-frame border p-5 transition-colors ${on ? "border-ink bg-paper ring-1 ring-ink" : "border-line bg-paper hover:border-ink"}`}
                 >
                   <span className="flex items-start justify-between gap-3">
                     <span className="font-display text-[1.25rem] leading-tight text-ink">{t.label}</span>
@@ -187,7 +187,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
                 return (
                   <button key={v} type="button" role="radio" aria-checked={on}
                     onClick={() => { setDate(v); setErrors((x) => ({ ...x, date: undefined })); }}
-                    className={`min-h-12 rounded-frame border px-2 text-sm font-numeric ${on ? "bg-ink text-paper border-ink" : "border-line-strong text-ink hover:border-ink"}`}>
+                    className={`min-h-12 rounded-frame border px-2 text-sm font-numeric ${on ? "bg-ink text-paper border-ink" : "border-line bg-paper text-ink hover:border-ink"}`}>
                     {dayFmt.format(d)}
                   </button>
                 );
@@ -199,7 +199,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
             <legend className="t-label text-ink-muted mb-3">Where</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               {([["office", "At our Kampala office", "Bring the vehicle on your booked day. We call first to confirm the time."], ["site", "At your premises in Kampala", "For fleets and busy owners. We confirm the time by phone."]] as const).map(([k, t, b]) => (
-                <label key={k} className={`cursor-pointer rounded-frame border p-4 ${place === k ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
+                <label key={k} className={`cursor-pointer rounded-frame border p-4 ${place === k ? "border-ink bg-paper ring-1 ring-ink" : "border-line bg-paper hover:border-ink"}`}>
                   <input type="radio" name="place" value={k} checked={place === k} onChange={() => setPlace(k)} className="sr-only" />
                   <span className="block text-ink font-medium">{t}</span>
                   <span className="block t-small text-ink-muted mt-1">{b}</span>
@@ -234,7 +234,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
 
           <div className="mt-6 flex items-center justify-between gap-4 border-y border-line py-4">
             <span className="text-ink">Number of vehicles</span>
-            <span className="inline-flex items-center border border-ink" role="group" aria-label="Number of vehicles">
+            <span className="inline-flex items-center overflow-hidden rounded-full border border-ink" role="group" aria-label="Number of vehicles">
               <button type="button" aria-label="One fewer" onClick={() => setQty((q) => Math.max(1, q - 1))} className="size-11 inline-flex items-center justify-center text-ink hover:bg-paper-deep"><Minus className="size-4" /></button>
               <span className="w-10 text-center font-numeric text-ink" aria-live="polite">{qty}</span>
               <button type="button" aria-label="One more" onClick={() => setQty((q) => Math.min(50, q + 1))} className="size-11 inline-flex items-center justify-center text-ink hover:bg-paper-deep"><Plus className="size-4" /></button>
@@ -250,7 +250,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
                   ...(months > 0 ? [["parts", `Instalments: ${formatUgx(deposit)} now`, `Then ${months} monthly instalments of about ${formatUgx(monthly)}, from a month after fitting. No extra charge. The device stays ours until the last instalment.`] as const] : []),
                   ["full", `Pay in full: ${formatUgx(total)}`, "Nothing more to pay on the day."],
                 ] as const).map(([k, t, b]) => (
-                  <label key={k} className={`cursor-pointer rounded-frame border p-4 ${payment === k || (k === "deposit" && payment === "parts" && months === 0) ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
+                  <label key={k} className={`cursor-pointer rounded-frame border p-4 ${payment === k || (k === "deposit" && payment === "parts" && months === 0) ? "border-ink bg-paper ring-1 ring-ink" : "border-line bg-paper hover:border-ink"}`}>
                     <input type="radio" name="payment" value={k} checked={payment === k || (k === "deposit" && payment === "parts" && months === 0)} onChange={() => setPayment(k)} className="sr-only" />
                     <span className="block text-ink font-medium font-numeric">{t}</span>
                     <span className="block t-small text-ink-muted mt-1">{b}</span>
@@ -280,7 +280,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
 
       {/* Summary: sticky beside the steps on a laptop */}
       <aside className="hidden lg:block lg:col-span-5">
-        <div className="sticky top-32 rounded-frame border border-line-strong bg-paper p-7">
+        <div className="sticky top-32 rounded-[28px] bg-paper p-7 shadow-[0_1px_2px_rgba(18,18,18,0.04),0_12px_40px_rgba(18,18,18,0.08)]">
           <Summary tier={tier} qty={qty} date={date} place={place === "office" ? OFFICE : address || "Your premises"} total={total} useDeposit={useDeposit} dueNow={dueNow} balanceLabel={payment === "parts" && months > 0 ? `Then ${months} monthly instalments` : "Balance at fitting"} />
           <PayButton status={status} dueNow={dueNow} onClick={submit} className="mt-6 w-full" />
           <Assurances />
@@ -307,7 +307,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
   );
 }
 
-const inputCls = "w-full min-h-12 border border-line-strong bg-paper px-4 text-base text-ink";
+const inputCls = "w-full min-h-12 rounded-edge border border-line-strong bg-paper px-4 text-base text-ink";
 
 function Field({ label, field, error, className, children }: { label: string; field: string; error?: string; className?: string; children: React.ReactNode }) {
   return (

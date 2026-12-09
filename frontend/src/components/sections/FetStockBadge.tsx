@@ -5,7 +5,7 @@ import type { FetStock } from "@/lib/fet-availability";
 /* Live stock line for one FET model: a small status dot and a few words,
    taken from the stock book. Renders nothing if the status isn't known. */
 export function FetStockBadge({ stock, onInk = false, className }: { stock?: FetStock; onInk?: boolean; className?: string }) {
-  const t = useTranslations("fetCatalogue");
+  const t = useTranslations("fetStock");
   if (!stock) return null;
 
   const tone = stock.status === "in_stock" ? "#2F8F5B" : stock.status === "low" ? "#C9861A" : onInk ? "rgba(255,255,255,0.55)" : "#8A8A8A";

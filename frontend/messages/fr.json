@@ -42,5 +42,10 @@
     "teamPhotoAlt": "Des membres de l'équipe Vitorra au lancement de Fuel Eco Tech à Kampala",
     "teamPhotoCaption": "L'équipe Vitorra au lancement de Fuel Eco Tech, Kampala",
     "openRoles": "Postes ouverts"
+  },
+  "fetStock": {
+    "stockIn": "In stock in Kampala, ready to fit",
+    "stockLow": "{count, plural, one {Only # left in stock} other {Only # left in stock}}",
+    "stockOrder": "Available to order"
   }
 }

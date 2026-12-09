@@ -158,7 +158,7 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
   const fmt = (a: number) => formatMoney(a, invoice.currency);
 
   return (
-    <div className="q-scope bg-paper rounded-frame border border-line-strong max-w-2xl w-full mx-auto overflow-hidden">
+    <div className="q-scope bg-paper rounded-[28px] border border-line max-w-2xl w-full mx-auto overflow-hidden">
       <div className="p-7 md:p-10">
         <div className="flex items-start justify-between gap-4 mb-7">
           <div>
@@ -181,7 +181,7 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
         </div>
 
         {/* Line items */}
-        <div className="rounded-frame overflow-hidden border border-line">
+        <div className="rounded-edge overflow-hidden border border-line">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-paper-deep">

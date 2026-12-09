@@ -12,7 +12,7 @@ export const BTN_SECONDARY = "q-btn w-full min-h-12 border border-line-strong te
 /** The page's one card: paper, hairline, small corners. `align="left"` for summaries. */
 export function StatusCard({ children, align = "center", flush = false }: { children: React.ReactNode; align?: "center" | "left"; flush?: boolean }) {
   return (
-    <div className={`q-scope w-full max-w-lg mx-auto rounded-frame border border-line-strong bg-paper ${flush ? "overflow-hidden" : "p-7 sm:p-10"} ${align === "center" ? "text-center" : "text-left"}`}>
+    <div className={`q-scope w-full max-w-lg mx-auto rounded-[28px] border border-line bg-paper ${flush ? "overflow-hidden" : "p-7 sm:p-10"} ${align === "center" ? "text-center" : "text-left"}`}>
       {children}
     </div>
   );

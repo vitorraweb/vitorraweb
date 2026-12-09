@@ -33,8 +33,8 @@ export default async function FetBuyPage({ params }: { params: Promise<{ locale:
   return (
     <>
       <Header />
-      <main id="main" className="flex-1 bg-paper pt-16 lg:pt-[6.25rem]">
-        <Section tone="paper" className="!pt-12 lg:!pt-16" aria-labelledby="buy-title">
+      <main id="main" className="flex-1 bg-paper-deep pt-16 lg:pt-[6.25rem]">
+        <Section tone="deep" className="!pt-12 lg:!pt-16" aria-labelledby="buy-title">
           <Container>
             <div className="max-w-[44rem] mb-12 lg:mb-16">
               <Heading as="h1" size="h1" id="buy-title" className="text-ink">Fuel Eco Tech, fitted for your vehicle.</Heading>

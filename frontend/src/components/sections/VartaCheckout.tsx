@@ -17,7 +17,7 @@ import { isValidPhone } from "@/lib/phone";
 
 type Line = { code: string; ah: number; qty: number; unit: number };
 const ugx = (n: number) => `UGX ${n.toLocaleString("en-UG")}`;
-const inputCls = "w-full min-h-12 border border-line-strong bg-paper px-4 text-base text-ink";
+const inputCls = "w-full min-h-12 rounded-edge border border-line-strong bg-paper px-4 text-base text-ink";
 
 export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: Line[]; quoteHref: string; onClose: () => void }) {
   // Quantities can be changed here, so a one-tap "Buy now" still lets a fleet buy four.
@@ -95,7 +95,7 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
             <li key={`${l.code}|${l.ah}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line py-3 t-small">
               <span className="text-ink min-w-0 flex-1 basis-44">Varta {l.code} · {l.ah} Ah<span className="block text-ink-muted font-numeric">{ugx(l.unit)} each</span></span>
               <span className="flex items-center gap-3 shrink-0">
-                <span className="inline-flex items-center border border-line-strong" role="group" aria-label={`Quantity of ${l.code}`}>
+                <span className="inline-flex items-center overflow-hidden rounded-full border border-line-strong" role="group" aria-label={`Quantity of ${l.code}`}>
                   <button type="button" aria-label="One fewer" disabled={l.qty <= 1} onClick={() => setQty(i, l.qty - 1)} className="size-11 text-lg text-ink hover:bg-paper-deep disabled:text-ink-muted">−</button>
                   <span className="w-8 text-center text-ink font-numeric" aria-live="polite">{l.qty}</span>
                   <button type="button" aria-label="One more" onClick={() => setQty(i, l.qty + 1)} className="size-11 text-lg text-ink hover:bg-paper-deep">+</button>
@@ -122,7 +122,7 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
             <legend className="t-label text-ink-muted mb-2">Collection</legend>
             <div className="grid gap-2">
               {([["collect", "Collect from our office", "Padre Pio House, Plot 32, Lumumba Avenue, Kampala. We call you when your order is ready."], ["quote", "Deliver to me", "We call with a delivery price first. Delivery is charged separately."]] as const).map(([k, t, b]) => (
-                <label key={k} className={`cursor-pointer rounded-frame border p-4 ${delivery === k ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
+                <label key={k} className={`cursor-pointer rounded-frame border p-4 ${delivery === k ? "border-ink bg-paper ring-1 ring-ink" : "border-line bg-paper hover:border-ink"}`}>
                   <input type="radio" name="delivery" value={k} checked={delivery === k} onChange={() => setDelivery(k)} className="sr-only" />
                   <span className="block text-ink font-medium">{t}</span>
                   <span className="block t-small text-ink-muted mt-1">{b}</span>

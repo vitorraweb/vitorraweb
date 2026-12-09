@@ -169,7 +169,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
 
   /* ── View: order summary + Pay button ───────────────────────────────────── */
   return (
-    <div className="q-scope bg-paper rounded-frame border border-line-strong max-w-lg w-full mx-auto overflow-hidden">
+    <div className="q-scope bg-paper rounded-[28px] border border-line max-w-lg w-full mx-auto overflow-hidden">
       <div className="p-7 md:p-9">
         <span className="t-label text-gold-ink block mb-2">Vitorra Holdings</span>
         <h1 className="t-h2 text-ink mb-1">
@@ -178,7 +178,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
         <p className="text-sm mb-6 text-ink-muted">{order.reference}</p>
 
         <p className="t-label text-ink-muted mb-2">{t("orderSummary")}</p>
-        <div className="rounded-frame border border-line divide-y divide-line">
+        <div className="rounded-edge border border-line divide-y divide-line">
           {order.items.map((it) => (
             <div key={it.id} className="flex items-center justify-between gap-3 px-4 py-3">
               <span className="text-sm text-ink">{it.product_name}<span className="text-ink-muted"> · {t("qty")} {it.quantity}</span></span>
@@ -187,7 +187,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
           ))}
         </div>
         {order.installment_plan && (
-          <div className="mt-4 rounded-frame border border-line divide-y divide-line">
+          <div className="mt-4 rounded-edge border border-line divide-y divide-line">
             {order.installment_plan.payments.map((p) => (
               <div key={p.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <span className="text-sm text-ink">{p.label ?? "Instalment"}{p.paid_at ? <span className="text-ok-ink"> · paid</span> : null}</span>

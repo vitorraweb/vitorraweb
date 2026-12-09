@@ -919,23 +919,27 @@
    Rules of the system:
      • Colour comes from these tokens only — never a hex in a component.
      • Type comes from the t-* utilities only — never a one-off clamp().
-     • Corners are `rounded-edge` (2px, controls) or `rounded-frame` (4px,
-       images and panels). Nothing rounder except avatars.
-     • Gold is a line, an index number or a focus ring. It is never a large
-       fill and never a gradient.
+     • December 2026 shop upgrade (approved by John, 9 Dec): product-commerce
+       look in the Apple Store / Tesla / Starlink family. White cards on a soft
+       grey page, product photos on their own tile, pill buttons, bolder type.
+     • Corners are `rounded-edge` (12px, controls and inputs) or `rounded-frame`
+       (20px, cards, images and panels). Buttons (`q-btn`) are fully round.
+     • Gold is an accent: labels, icons, a focus ring, one button on dark.
+       Never a gradient.
      • Content is visible without JavaScript. Motion only ever adds.
 
    Scoped by name (paper / ink / q-*), so the admin, staff and customer
    portals — which use the shadcn tokens above — are unaffected.             */
 
 @theme inline {
-  --color-paper:          #FAFAF8;   /* canvas                                  */
-  --color-paper-deep:     #F2F2F2;   /* alternate band                          */
-  --color-ink:            #1E1E1E;   /* type, dark bands                        */
-  --color-ink-soft:       #454545;   /* body copy                               */
-  --color-ink-muted:      #6B6B6B;   /* captions — 5.2:1 on paper               */
-  --color-line:           #E3DFD5;   /* hairlines on paper                      */
-  --color-line-strong:    #C9C2AF;   /* control borders, emphasised rules       */
+  --color-paper:          #FFFFFF;   /* cards, white sections                   */
+  --color-paper-deep:     #F5F5F3;   /* the page: soft grey under white cards   */
+  --color-paper-tile:     #ECECE8;   /* product photo tiles                     */
+  --color-ink:            #121212;   /* type, buttons, dark bands               */
+  --color-ink-soft:       #46463F;   /* body copy — 9.9:1 on paper-deep         */
+  --color-ink-muted:      #6B6B66;   /* captions — 5.0:1 on paper-deep          */
+  --color-line:           #E3E3DE;   /* hairlines                               */
+  --color-line-strong:    #CFCFC8;   /* control borders                         */
   --color-gold-ink:       #7A6020;   /* gold that can be read on paper — 5.9:1  */
   --color-alert-ink:      #9B2C2C;   /* form errors — 7.4:1 on paper            */
   --color-ok-ink:         #2F6B3A;   /* positive status (paid, confirmed) — 6.6:1 on paper */
@@ -945,8 +949,8 @@
   --color-ink-fg-muted:   #A8A398;   /* 7.0:1 on ink                            */
   --color-ink-line:       #3B3934;
 
-  --radius-edge:  2px;
-  --radius-frame: 4px;
+  --radius-edge:  12px;
+  --radius-frame: 20px;
 
   --font-display: var(--font-inter), system-ui, sans-serif;
 
@@ -956,7 +960,7 @@
 /* ── Type scale — the only sizes the public site uses ───────────────────── */
 @utility t-display {
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 700;
   font-size: clamp(2.6rem, 1.5rem + 4.4vw, 5.5rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -964,7 +968,7 @@
 }
 @utility t-h1 {
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 700;
   font-size: clamp(2.125rem, 1.45rem + 2.8vw, 3.75rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -972,7 +976,7 @@
 }
 @utility t-h2 {
   font-family: var(--font-display);
-  font-weight: 620;
+  font-weight: 700;
   font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -980,7 +984,7 @@
 }
 @utility t-h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -1012,10 +1016,10 @@
 }
 @utility t-label {
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -1045,10 +1049,10 @@
   gap: 0.625rem;
   min-height: 3rem;
   padding-inline: 1.5rem;
-  border-radius: var(--radius-edge);
+  border-radius: 9999px;
   font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  letter-spacing: 0;
   white-space: nowrap;
   transition: background-color 200ms var(--ease-quiet), color 200ms var(--ease-quiet),
               border-color 200ms var(--ease-quiet);

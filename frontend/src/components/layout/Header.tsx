@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTACT_PHONE } from "@/lib/constants";
 import { Link, usePathname } from "@/i18n/navigation";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -190,6 +191,10 @@ export default function Header({ overlay = false, languageSwitcher }: {
           </nav>
 
           <div className="flex items-center gap-4">
+            {/* Calling to order is normal here: the number sits beside Buy. */}
+            <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`} className={cn("hidden xl:inline text-[0.9375rem] font-numeric transition-colors", light ? "text-ink-fg/85 hover:text-ink-fg" : "text-ink-soft hover:text-ink")}>
+              {CONTACT_PHONE}
+            </a>
             <Magnetic className="hidden lg:inline-flex">
               <Link href={DIGITAL_SALES_ENABLED ? "/products/fuel-eco-tech/buy" : "/enquire"} className={cn("q-btn min-h-10 px-5", light ? "bg-ink-fg text-ink hover:bg-white" : "bg-ink text-paper hover:bg-black")}>
                 {DIGITAL_SALES_ENABLED ? "Buy online" : t("common.requestQuote")}
