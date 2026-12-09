@@ -156,7 +156,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         )}
 
         {/* ══ 3 · Evidence — a pinned chapter: the device turns and opens as
-               the measured result builds up beside it ══════════════════════ */}
+               the measured result builds up beside it. Shop mode shows the
+               same result as one compact band inside ShopHome instead. ══════ */}
+        {!DIGITAL_SALES_ENABLED && (
         <EvidenceStory
           label={t("evidenceLabel")}
           before={{ k: t("evidenceRowBefore"), v: "11.52" }}
@@ -173,6 +175,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             { label: t("evidenceLinkProduct"), href: "/products/fuel-eco-tech" },
           ]}
         />
+        )}
 
         {/* Shop mode: credentials, the four-business carousel and the company
             story give way to buyer content (trust strip and FAQ in ShopHome). */}
@@ -231,7 +234,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </>
         )}
 
-        {/* ══ 6 · News ══════════════════════════════════════════════════════ */}
+        {/* ══ 6 · News (company mode only: buyers came to buy) ═══════════════ */}
+        {!DIGITAL_SALES_ENABLED && (
         <Section tone="paper" aria-labelledby="news-heading">
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6 mb-10 sm:mb-12">
@@ -291,13 +295,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             )}
           </Container>
         </Section>
+        )}
 
         {!DIGITAL_SALES_ENABLED && <QuickAnswers page="home" />}
 
         {/* ══ 7 · Contact ═══════════════════════════════════════════════════ */}
         <ContactBand
           title={DIGITAL_SALES_ENABLED ? "Ready to spend less on fuel?" : t("closeTitle")}
-          body={DIGITAL_SALES_ENABLED ? "Buy online in about two minutes, or call or WhatsApp us and a person answers." : t("closeBody")}
+          body={DIGITAL_SALES_ENABLED ? "Buy online in a few minutes, or call or WhatsApp to order. A real person answers." : t("closeBody")}
           briefLabel={DIGITAL_SALES_ENABLED ? "Buy online" : t("closeBrief")}
           {...(DIGITAL_SALES_ENABLED ? { briefHref: "/products/fuel-eco-tech/buy" } : {})}
           labels={{ call: t("closeCall"), email: t("closeEmail"), visit: t("closeVisit"), whatsapp: t("closeWhatsApp") }}

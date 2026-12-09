@@ -47,26 +47,26 @@ export function ShopHome({
           {/* Phones: promise → chooser → proof, so the price is on the first screen.
               Laptops: promise and proof on the left, chooser on the right. */}
           <div className="lg:col-span-7 lg:row-start-1 q-rise">
-            <p className="t-label text-gold">Fuel Eco Tech · Fitted in Kampala</p>
+            <p className="t-label text-gold">Fuel Eco Tech · Varta batteries · Kampala</p>
             <h1 id="shop-hero" className="t-display text-ink-fg mt-5 sm:mt-6 max-w-[40rem]">
-              Spend less on fuel, from your next fill-up.
+              Why pay more for fuel?
             </h1>
             <p className="t-lead text-ink-fg/85 mt-5 sm:mt-6 max-w-[34rem]">
-              One price with fitting included. Book your day, pay by mobile money or card, and we fit it. No salesperson needed.
+              Fuel Eco Tech cuts what your vehicle burns. One price, fitting included. Pay with MTN MoMo, Airtel Money or card, pick your day, and we fit it in Kampala.
             </p>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 q-rise">
-            <HeroChooser availability={availability} />
+            <HeroChooser availability={availability} vartaPrices={vartaPrices} />
           </div>
           <div className="lg:col-span-7 lg:row-start-2 lg:self-start q-rise">
             <ul className="lg:mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-ink-fg/85">
               <Bullet onInk>Tested in Germany: 13.9% less fuel*</Bullet>
               {anyInStock && <Bullet onInk>In stock in Kampala</Bullet>}
-              <Bullet onInk>Questions? WhatsApp us</Bullet>
+              <Bullet onInk>Call or WhatsApp to order</Bullet>
             </ul>
             <div className="mt-6 lg:mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              <Link href="/products/fuel-eco-tech#fet-calculator" className="q-link text-ink-fg">Estimate your saving</Link>
-              {VARTA_ENABLED && <Link href="/products/varta-batteries#varta-finder" className="q-link text-ink-fg">Shop Varta batteries</Link>}
+              <Link href="/products/fuel-eco-tech#fet-calculator" className="q-link text-ink-fg">Work out your saving</Link>
+              {VARTA_ENABLED && <Link href="/products/varta-batteries#varta-finder" className="q-link text-ink-fg">Shop car batteries</Link>}
             </div>
           </div>
         </Container>
@@ -83,7 +83,7 @@ export function ShopHome({
           <div className="flex flex-wrap items-end justify-between gap-6 mb-10 sm:mb-12">
             <div>
               <Label className="mb-5">Shop</Label>
-              <Heading as="h2" size="h2" id="shop-shelf" className="text-ink">Buy what keeps your vehicles moving.</Heading>
+              <Heading as="h2" size="h2" id="shop-shelf" className="text-ink">Buy online. Pay with MoMo.</Heading>
             </div>
           </div>
           <ul className={`grid gap-4 sm:gap-5 ${VARTA_ENABLED ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
@@ -94,7 +94,7 @@ export function ShopHome({
               dark={false}
               label="Fuel Eco Tech"
               title="Use less fuel on every trip."
-              price={`From ${formatUgx(fetFrom)}, fitted`}
+              price={deposit > 0 ? `From ${formatUgx(fetFrom)}, fitted · ${formatUgx(deposit)} deposit` : `From ${formatUgx(fetFrom)}, fitted`}
               note={<FetStockBadge stock={availability?.models.FI} />}
               cta="Buy online"
             />
@@ -105,10 +105,10 @@ export function ShopHome({
                 imageAlt="Varta batteries: Black, Silver, Silver AGM and Blue Dynamic"
                 dark
                 label="Varta Batteries"
-                title="Start every morning, first time."
+                title="Start first time, every morning."
                 price={vartaFrom ? `From ${formatUgx(vartaFrom)}, VAT included` : "115 models · price on quote"}
                 note={<span className="t-small text-ink-muted">Collect in Kampala · trade quotes for fleets</span>}
-                cta="Shop batteries"
+                cta="Buy a battery"
               />
             )}
             <ShelfCard
@@ -126,19 +126,47 @@ export function ShopHome({
         </Container>
       </Section>
 
+      {/* ══ 2b · The measured result, compact (replaces the long pinned
+             evidence chapter in shop mode) ═════════════════════════════════ */}
+      <Section tone="paper" aria-labelledby="shop-proof">
+        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-5">
+            <Label className="mb-5">Tested in Germany</Label>
+            <Heading as="h2" size="h2" id="shop-proof" className="text-ink">13.9% less fuel in an independent test.</Heading>
+            <Text className="mt-5">CTI GmbH measured a VW T5 van over 13,468 km before and after fitting, in 2025. Your saving depends on the vehicle and how it is driven.</Text>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              <Link href="/products/fuel-eco-tech#fet-calculator" className="q-link">Work out your saving</Link>
+              <Link href="/products/fuel-eco-tech" className="q-link">Read the test</Link>
+            </div>
+          </div>
+          <dl className="lg:col-span-7 grid grid-cols-2 gap-px bg-line border border-line">
+            <div className="bg-paper p-6 sm:p-8">
+              <dt className="t-label text-ink-muted">Before</dt>
+              <dd className="mt-3 font-numeric text-ink text-[2.25rem] sm:text-[3rem] font-semibold leading-none tracking-[-0.03em]">11.52</dd>
+              <dd className="t-small text-ink-muted mt-2">litres per 100 km</dd>
+            </div>
+            <div className="bg-paper p-6 sm:p-8">
+              <dt className="t-label text-ink-muted">With Fuel Eco Tech</dt>
+              <dd className="mt-3 font-numeric text-ink text-[2.25rem] sm:text-[3rem] font-semibold leading-none tracking-[-0.03em]">9.92</dd>
+              <dd className="t-small text-ink-muted mt-2">litres per 100 km</dd>
+            </div>
+          </dl>
+        </Container>
+      </Section>
+
       {/* ══ 3 · How buying works ═════════════════════════════════════════ */}
       <Section tone="paper" aria-labelledby="shop-how">
         <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <Label className="mb-5">How buying works</Label>
-            <Heading as="h2" size="h2" id="shop-how" className="text-ink">Three steps, all on your phone.</Heading>
-            <Text className="mt-5">Questions at any point? WhatsApp or call us and a person answers.</Text>
+            <Label className="mb-5">How to buy</Label>
+            <Heading as="h2" size="h2" id="shop-how" className="text-ink">Buy in 3 steps, on your phone.</Heading>
+            <Text className="mt-5">Prefer to talk? Call or WhatsApp to order. A real person answers.</Text>
           </div>
           <ol className="lg:col-span-8 grid gap-px bg-line border border-line md:grid-cols-3">
             {[
-              ["Choose", "Pick your vehicle or battery. The price you see is the price you pay at checkout, with fitting included for Fuel Eco Tech."],
-              ["Pay", deposit > 0 ? `Pay in full, or a refundable ${formatUgx(deposit)} deposit${months > 0 ? ` and the rest over ${months} months, no fee` : ""}. Mobile money or card.` : "Mobile money or card, on a secure Flutterwave page."],
-              ["Drive", "We fit your device on the day you booked, or call you when your batteries are ready to collect."],
+              ["Choose", "Pick your vehicle or battery size. The price you see is what you pay. Fuel Eco Tech includes fitting."],
+              ["Pay", deposit > 0 ? `Full price, or a refundable ${formatUgx(deposit)} deposit${months > 0 ? ` and the balance in ${months} monthly instalments, no extra charge` : ""}. MTN MoMo, Airtel Money or card.` : "MTN MoMo, Airtel Money or card, on a secure Flutterwave page."],
+              ["Drive", "We fit your device on the day you booked, or call you when your battery is ready to collect."],
             ].map(([t, b], i) => (
               <li key={t} className="bg-paper p-6 sm:p-8">
                 <p className="t-label text-ink-muted font-numeric">0{i + 1}</p>
@@ -212,8 +240,8 @@ export function ShopHome({
                 { q: "Which Fuel Eco Tech fits my vehicle?", a: "Pick your vehicle type above: car or mini-bus, SUV, light truck or heavy truck. The full fitting list by engine size is on the Fuel Eco Tech page. Not sure? Send us the make and model on WhatsApp." },
                 { q: "Where and when is it fitted?", a: "At our Kampala office, or at your premises in Kampala for fleets. You choose the day when you buy, and our team calls to confirm the time." },
                 ...(deposit > 0 ? [{ q: "Can I get my deposit back?", a: `Yes. The ${formatUgx(deposit)} deposit is refundable until your device is fitted.` }] : []),
-                ...(months > 0 ? [{ q: "Can I pay in parts?", a: `Yes, for one or two vehicles: the deposit now, then ${months} equal monthly payments, starting a month after fitting, with no fee. The device remains ours until the last payment.` }] : []),
-                { q: "How do I pay?", a: "MTN Mobile Money, Airtel Money or card, on a secure Flutterwave page. You get a receipt by email." },
+                ...(months > 0 ? [{ q: "Can I pay in instalments?", a: `Yes, for one or two vehicles: the deposit now, then ${months} equal monthly instalments, starting a month after fitting, with no extra charge. The device remains ours until the last instalment.` }] : []),
+                { q: "How do I pay?", a: "With MTN MoMo, Airtel Money or card, on a secure Flutterwave page. You get a receipt by email." },
                 ...(VARTA_ENABLED ? [{ q: "Do you supply batteries to fleets and garages?", a: "Yes. Single batteries can be bought online and collected in Kampala. For larger quantities, send your list from the Varta page for a trade quote." }] : []),
               ]}
             />

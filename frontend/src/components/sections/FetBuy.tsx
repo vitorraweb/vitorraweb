@@ -246,8 +246,8 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
               <legend className="t-label text-ink-muted mb-3">How would you like to pay?</legend>
               <div className={`grid gap-3 ${months > 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                 {([
-                  ["deposit", `Deposit now: ${formatUgx(deposit)}`, `Balance of ${formatUgx(total - deposit)} when your device is fitted. Refundable until fitting.`],
-                  ...(months > 0 ? [["parts", `Pay in parts: ${formatUgx(deposit)} now`, `Then ${months} monthly payments of about ${formatUgx(monthly)}, starting a month after fitting. No fee. The device is ours until the last payment.`] as const] : []),
+                  ["deposit", `Deposit: ${formatUgx(deposit)} now`, `Balance of ${formatUgx(total - deposit)} on fitting day. Refundable until fitting.`],
+                  ...(months > 0 ? [["parts", `Instalments: ${formatUgx(deposit)} now`, `Then ${months} monthly instalments of about ${formatUgx(monthly)}, from a month after fitting. No extra charge. The device stays ours until the last instalment.`] as const] : []),
                   ["full", `Pay in full: ${formatUgx(total)}`, "Nothing more to pay on the day."],
                 ] as const).map(([k, t, b]) => (
                   <label key={k} className={`cursor-pointer rounded-frame border p-4 ${payment === k || (k === "deposit" && payment === "parts" && months === 0) ? "border-ink bg-paper-deep" : "border-line-strong hover:border-ink"}`}>
@@ -261,7 +261,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
           )}
 
           {offeredMonths > 0 && qty > 2 && (
-            <p className="t-small text-ink-muted mt-3">Paying in parts is for one or two vehicles. For a fleet, <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">ask Sales about a fleet plan</a>.</p>
+            <p className="t-small text-ink-muted mt-3">Instalments are for one or two vehicles. For a fleet, <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">ask Sales about a fleet plan</a>.</p>
           )}
 
           <label className="block mt-6">
@@ -281,7 +281,7 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
       {/* Summary: sticky beside the steps on a laptop */}
       <aside className="hidden lg:block lg:col-span-5">
         <div className="sticky top-32 rounded-frame border border-line-strong bg-paper p-7">
-          <Summary tier={tier} qty={qty} date={date} place={place === "office" ? OFFICE : address || "Your premises"} total={total} useDeposit={useDeposit} dueNow={dueNow} balanceLabel={payment === "parts" && months > 0 ? `Then ${months} monthly payments` : "Balance at fitting"} />
+          <Summary tier={tier} qty={qty} date={date} place={place === "office" ? OFFICE : address || "Your premises"} total={total} useDeposit={useDeposit} dueNow={dueNow} balanceLabel={payment === "parts" && months > 0 ? `Then ${months} monthly instalments` : "Balance at fitting"} />
           <PayButton status={status} dueNow={dueNow} onClick={submit} className="mt-6 w-full" />
           <Assurances />
         </div>
@@ -358,7 +358,7 @@ function Assurances() {
   return (
     <ul className="mt-6 space-y-2 t-small text-ink-soft">
       {FET_GUARANTEE_ENABLED && <li className="flex gap-2 font-medium text-ink"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />{FET_GUARANTEE_TEXT}</li>}
-      <li className="flex gap-2"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay by MTN Mobile Money, Airtel Money or card, on a secure Flutterwave page.</li>
+      <li className="flex gap-2"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay with MTN MoMo, Airtel Money or card, on a secure Flutterwave page.</li>
       <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />The deposit is refundable until your device is fitted.</li>
       <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Our team calls to confirm the time of your fitting.</li>
       <li className="flex gap-2 pt-2"><WhatsAppIcon className="size-4 mt-0.5 shrink-0" /><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">Questions? WhatsApp us before you pay</a></li>

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: "Varta car batteries for garages, fleets and dealers",
-    description: "Find the right Varta battery for your vehicle in two taps, pay with MTN, Airtel Money or card, and collect in Kampala. Trade quotes for garages and fleets.",
+    description: "Find the right Varta battery for your vehicle in two taps, pay with MTN MoMo, Airtel Money or card, and collect in Kampala. Trade quotes for garages and fleets.",
     alternates: localeAlternates(locale, "/products/varta-batteries"),
     robots: VARTA_LIVE ? undefined : { index: false, follow: false },
   };
@@ -55,7 +55,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
               </Heading>
               <Text size="lead" className="mt-6 max-w-[32rem] q-rise">
                 {priced > 0
-                  ? "Tell us what you drive and the Ah on your old battery. We show the matching Varta, its price, and a Buy button. MTN, Airtel Money or card."
+                  ? "Tell us what you drive and the Ah on your old battery. We show the matching Varta and its price. Pay with MTN MoMo, Airtel Money or card."
                   : "Choose from the Varta range by type, capacity and size. Build your list, send it, and we reply with a written quote."}
               </Text>
               <div className="mt-10 flex flex-wrap gap-3 q-rise">
@@ -86,7 +86,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             priced > 0
               ? [
                   { k: "Genuine", v: "Varta, from the distributor" },
-                  { k: "Pay", v: "MTN, Airtel Money or card" },
+                  { k: "Pay", v: "MTN MoMo, Airtel Money or card" },
                   { k: "Collect", v: "Kampala store, we call first" },
                   { k: "Fit", v: "Type checked before you collect" },
                 ]

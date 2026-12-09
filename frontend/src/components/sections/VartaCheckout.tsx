@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Loader2, ShieldCheck, X } from "lucide-react";
 import { createVartaOrder, payOrder } from "@/lib/api";
@@ -79,7 +80,8 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
     }
   };
 
-  return (
+  // Rendered on <body> so no parent (the hero card has backdrop-filter) can trap the fixed overlay.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center q-scope" role="dialog" aria-modal="true" aria-labelledby="varta-checkout-title">
       <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-black/50" />
       <div ref={dialog} className="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-paper rounded-t-frame sm:rounded-frame p-6 sm:p-8" style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}>
@@ -151,10 +153,11 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
             {ONLINE_PAYMENTS_ENABLED ? `Pay ${ugx(total)}` : "Place order"}
             {status !== "sending" && <ArrowRight className="size-4" aria-hidden="true" />}
           </button>
-          <p className="flex gap-2 t-small text-ink-muted"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />MTN Mobile Money, Airtel Money or card, on a secure Flutterwave page.</p>
+          <p className="flex gap-2 t-small text-ink-muted"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay with MTN MoMo, Airtel Money or card, on a secure Flutterwave page.</p>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

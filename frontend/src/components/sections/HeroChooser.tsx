@@ -4,17 +4,50 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { VehicleIcon } from "@/components/ui/VehicleIcon";
+import { VartaCheckout } from "@/components/sections/VartaCheckout";
 import { FET_TIERS, TIER_CODE, formatUgx } from "@/lib/fet-pricing";
+import { VARTA_MODELS } from "@/lib/varta-range";
+import { VARTA_SERIES } from "@/lib/varta-content";
 import type { FetAvailability } from "@/lib/fet-availability";
 
-/* ─── "What do you drive?" — the hero's one question ──────────────────────────
-   Starlink asks for an address and answers with a price and a date. We ask
-   for the vehicle and answer with the installed price, today's deposit and
-   stock, then one button. Tapping a vehicle swaps the answer at once (no
-   animation: it is a direct response, and people tap through all four). The
-   Buy button carries the choice into the checkout (?tier=).               */
+/* ─── The hero's shop counter ─────────────────────────────────────────────────
+   Selling starts on the first screen. Two tabs, one per product people can pay
+   for online. Fuel Eco Tech asks for the vehicle and answers with the fitted
+   price, today's deposit, stock and a Buy button carrying the choice (?tier=).
+   Battery asks for the size printed on the old battery (Ah) and answers with
+   the priced Varta model and a Buy button that opens checkout right here.
+   Tapping swaps the answer at once: people tap through every option.        */
 
-export function HeroChooser({ availability }: { availability: FetAvailability | null }) {
+const keyOf = (m: { code: string; ah: number }) => `${m.code}|${m.ah}`;
+
+export function HeroChooser({ availability, vartaPrices = {} }: { availability: FetAvailability | null; vartaPrices?: Record<string, number> }) {
+  const batteries = VARTA_MODELS.filter((m) => vartaPrices[keyOf(m)]).sort((a, b) => a.ah - b.ah);
+  const [tab, setTab] = useState<"fet" | "battery">("fet");
+
+  return (
+    <div className="rounded-frame border border-ink-line bg-[rgba(20,19,17,0.72)] backdrop-blur-md p-5 sm:p-6">
+      {batteries.length > 0 && (
+        <div role="tablist" aria-label="What are you buying?" className="mb-5 grid grid-cols-2 border border-ink-line rounded-frame p-1">
+          {([["fet", "Save fuel"], ["battery", "Car battery"]] as const).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={`min-h-11 rounded-edge text-sm font-medium transition-colors duration-150 ${tab === id ? "bg-ink-fg text-ink" : "text-ink-fg hover:text-ink-fg/80"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {tab === "fet" || batteries.length === 0 ? <FetPanel availability={availability} /> : <BatteryPanel batteries={batteries} prices={vartaPrices} />}
+    </div>
+  );
+}
+
+function FetPanel({ availability }: { availability: FetAvailability | null }) {
   const [id, setId] = useState<(typeof FET_TIERS)[number]["id"]>("car");
   const tier = FET_TIERS.find((t) => t.id === id) ?? FET_TIERS[0];
   const deposit = availability?.deposit_ugx ?? 0;
@@ -22,7 +55,7 @@ export function HeroChooser({ availability }: { availability: FetAvailability | 
   const stock = availability?.models[TIER_CODE[tier.id]];
 
   return (
-    <div className="rounded-frame border border-ink-line bg-[rgba(20,19,17,0.72)] backdrop-blur-md p-5 sm:p-6">
+    <div role="tabpanel" aria-label="Fuel Eco Tech">
       <p className="t-label text-ink-fg-muted">What do you drive?</p>
       <div role="radiogroup" aria-label="Vehicle type" className="mt-4 grid grid-cols-4 gap-2">
         {FET_TIERS.map((t) => {
@@ -62,12 +95,70 @@ export function HeroChooser({ availability }: { availability: FetAvailability | 
         href={`/products/fuel-eco-tech/buy?tier=${tier.id}`}
         className="q-btn mt-5 w-full min-h-[3.25rem] bg-gold text-ink hover:bg-gold-light inline-flex items-center justify-center gap-2 font-semibold"
       >
-        {deposit > 0 ? `Buy now · ${formatUgx(deposit)} today` : `Buy now · ${formatUgx(tier.priceUgx)}`}
+        {deposit > 0 ? `Buy now · ${formatUgx(deposit)} deposit` : `Buy now · ${formatUgx(tier.priceUgx)}`}
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
       <p className="t-small text-ink-fg-muted mt-3 text-center">
-        {deposit > 0 ? `Refundable deposit${months > 0 ? `, or pay over ${months} months, no fee` : ""} · MTN, Airtel or card` : "MTN, Airtel Money or card"}
+        {deposit > 0 ? `Refundable deposit${months > 0 ? `, or ${months} monthly instalments, no extra charge` : ""}. MTN MoMo, Airtel Money or card.` : "MTN MoMo, Airtel Money or card"}
       </p>
+    </div>
+  );
+}
+
+function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; prices: Record<string, number> }) {
+  const [k, setK] = useState(keyOf(batteries.find((m) => m.series === "blue" && m.ah >= 60) ?? batteries[0]));
+  const [checkout, setCheckout] = useState(false);
+  const m = batteries.find((b) => keyOf(b) === k) ?? batteries[0];
+  const price = prices[keyOf(m)];
+  const series = VARTA_SERIES.find((s) => s.id === m.series);
+
+  return (
+    <div role="tabpanel" aria-label="Varta car battery">
+      <p className="t-label text-ink-fg-muted">The Ah on your old battery</p>
+      <div role="radiogroup" aria-label="Battery size" className="mt-4 grid grid-cols-4 gap-2">
+        {batteries.map((b) => {
+          const on = keyOf(b) === k;
+          return (
+            <button
+              key={keyOf(b)}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setK(keyOf(b))}
+              className={`min-h-12 rounded-frame border px-1 text-center font-numeric text-sm font-medium transition-colors duration-150 ${
+                on ? "border-gold bg-ink-fg text-ink" : "border-ink-line text-ink-fg hover:border-ink-fg-muted"
+              }`}
+            >
+              {b.ah} Ah
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-5" aria-live="polite">
+        <p className="text-ink-fg font-numeric text-[1.75rem] sm:text-[2rem] font-semibold leading-none tracking-[-0.03em]">{formatUgx(price)}</p>
+        <p className="t-small text-ink-fg-muted mt-2">Varta {m.code} · {series?.name} · {series?.tag} · VAT included</p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setCheckout(true)}
+        className="q-btn mt-5 w-full min-h-[3.25rem] bg-gold text-ink hover:bg-gold-light inline-flex items-center justify-center gap-2 font-semibold"
+      >
+        Buy now · {formatUgx(price)}
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </button>
+      <p className="t-small text-ink-fg-muted mt-3 text-center">
+        Collect in Kampala · <Link href="/products/varta-batteries#varta-finder" className="underline underline-offset-4 hover:text-ink-fg">Not sure of the size?</Link>
+      </p>
+
+      {checkout && (
+        <VartaCheckout
+          lines={[{ code: m.code, ah: m.ah, qty: 1, unit: price }]}
+          quoteHref={`/enquire?sector=GENERAL&message=${encodeURIComponent(`Varta battery quote request:\n- ${series?.name ?? "Varta"} ${m.code} (${m.ah} Ah), quantity 1\n\nDelivery to: `)}`}
+          onClose={() => setCheckout(false)}
+        />
+      )}
     </div>
   );
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: "Buy Fuel Eco Tech online, fitted in Kampala",
-    description: "Choose your vehicle, see the installed price, book your fitting day and pay a refundable deposit by mobile money or card.",
+    description: "Choose your vehicle, see the installed price, book your fitting day and pay a refundable deposit with MTN MoMo, Airtel Money or card.",
     alternates: localeAlternates(locale, "/products/fuel-eco-tech/buy"),
     robots: DIGITAL_SALES_LIVE ? undefined : { index: false, follow: false },
   };
@@ -39,7 +39,7 @@ export default async function FetBuyPage({ params }: { params: Promise<{ locale:
             <div className="max-w-[44rem] mb-12 lg:mb-16">
               <Heading as="h1" size="h1" id="buy-title" className="text-ink">Fuel Eco Tech, fitted for your vehicle.</Heading>
               <Text size="lead" className="mt-5">
-                One price with fitting included. Book your day and pay a refundable deposit by mobile money or card. It takes about two minutes.
+                One price, fitting included. Book your day and pay a refundable deposit with MTN MoMo, Airtel Money or card. Prefer to talk? Call or WhatsApp to order.
               </Text>
               <p className="t-small text-ink-muted mt-4">
                 In an independent test on a VW T5 van (CTI GmbH, Germany, 2025), fuel use fell 13.9%. Results vary with the vehicle and how it is driven.
