@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { isChristmas } from "@/lib/season";
+import { FestiveRibbon } from "@/components/season/Festive";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -45,6 +47,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
     <>
       <Header />
       <main id="main" className="flex-1 bg-paper pt-16 lg:pt-[6.25rem]">
+        {isChristmas() && <FestiveRibbon deposit={0} months={0} varta />}
         {/* ══ Opening ═══════════════════════════════════════════════════════ */}
         <Section tone="paper" className="!pt-14 lg:!pt-20 !pb-12 lg:!pb-16" aria-labelledby="varta-title">
           <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

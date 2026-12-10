@@ -7,7 +7,9 @@ import Footer from "@/components/layout/Footer";
 import { Section, Container, Heading, Text } from "@/components/system";
 import { FetBuy } from "@/components/sections/FetBuy";
 import { getFetAvailability } from "@/lib/fet-availability";
-import { DIGITAL_SALES_ENABLED, DIGITAL_SALES_LIVE } from "@/lib/config";
+import { DIGITAL_SALES_ENABLED, DIGITAL_SALES_LIVE, VARTA_ENABLED } from "@/lib/config";
+import { isChristmas } from "@/lib/season";
+import { FestiveRibbon } from "@/components/season/Festive";
 import { localeAlternates } from "@/lib/seo";
 
 /* ─── Buy Fuel Eco Tech online ────────────────────────────────────────────────
@@ -34,6 +36,7 @@ export default async function FetBuyPage({ params }: { params: Promise<{ locale:
     <>
       <Header />
       <main id="main" className="flex-1 bg-paper-deep pt-16 lg:pt-[6.25rem]">
+        {isChristmas() && <FestiveRibbon deposit={availability?.deposit_ugx ?? 0} months={availability?.pay_in_parts_months ?? 0} varta={VARTA_ENABLED} />}
         <Section tone="deep" className="!pt-12 lg:!pt-16" aria-labelledby="buy-title">
           <Container>
             <div className="max-w-[44rem] mb-12 lg:mb-16">

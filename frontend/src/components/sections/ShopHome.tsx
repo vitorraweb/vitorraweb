@@ -11,6 +11,8 @@ import { CONTACT_PHONE, CONTACT_ADDRESS } from "@/lib/constants";
 import type { FetAvailability } from "@/lib/fet-availability";
 import type { PublicReviews } from "@/lib/api";
 import { Faq } from "@/components/ui/faq";
+import { isChristmas } from "@/lib/season";
+import { ChristmasRoad, FairyLights, FestiveOffers, FestiveRibbon } from "@/components/season/Festive";
 
 /* ─── The home page as a shop front ───────────────────────────────────────────
    Shown when NEXT_PUBLIC_DIGITAL_SALES is on (planning/11–12). Product-commerce
@@ -41,20 +43,37 @@ export function ShopHome({
   const deposit = availability?.deposit_ugx ?? 0;
   const months = availability?.pay_in_parts_months ?? 0;
   const anyInStock = FET_TIERS.some((t) => availability?.models[TIER_CODE[t.id]]?.status === "in_stock");
+  // Christmas dressing, 1 Dec – 6 Jan (lib/season); off the rest of the year.
+  const xmas = isChristmas();
+  const referralShare = `https://wa.me/?text=${encodeURIComponent("I am fitting Fuel Eco Tech from Vitorra to use less fuel. Put my name in the \"Referred by\" box when you order and you get UGX 100,000 off at fitting: https://vitorra.org/products/fuel-eco-tech/buy?utm_source=whatsapp&utm_medium=referral&utm_campaign=xmas-site")}`;
 
   return (
     <div className="q-scope bg-paper-deep">
       {/* ══ 1 · Promise left, the shop counter right ═══════════════════════ */}
-      <section aria-labelledby="shop-hero">
-        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 items-center pt-28 pb-10 sm:pt-32 lg:pt-40 lg:pb-14">
+      {xmas && (
+        <div className="pt-16 lg:pt-[6.25rem]">
+          <FestiveRibbon deposit={deposit} months={months} varta={VARTA_ENABLED} />
+        </div>
+      )}
+      <section aria-labelledby="shop-hero" className="relative isolate">
+        {xmas && <FairyLights className="absolute inset-x-0 top-0 -z-10" />}
+        <Container className={`grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 items-center pb-10 lg:pb-14 ${xmas ? "pt-20 sm:pt-24 lg:pt-24" : "pt-28 sm:pt-32 lg:pt-40"}`}>
           <div className="lg:col-span-7 q-rise">
-            {anyInStock && (
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 t-small text-ink-soft">
-                <span aria-hidden="true" className="size-2 rounded-full bg-ok-ink" />
-                In stock in Kampala
-              </p>
-            )}
-            <h1 id="shop-hero" className="t-display text-ink mt-5 max-w-[40rem]">Why pay more for fuel?</h1>
+            <div className="flex flex-wrap gap-2">
+              {xmas && (
+                <p className="inline-flex items-center gap-2 rounded-full border border-berry/25 bg-paper px-3.5 py-1.5 t-small font-semibold text-berry">
+                  <Star aria-hidden="true" className="size-3.5 fill-current" />
+                  Ssekukkulu Ennungi · Merry Christmas
+                </p>
+              )}
+              {anyInStock && (
+                <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 t-small text-ink-soft">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-ok-ink" />
+                  In stock in Kampala
+                </p>
+              )}
+            </div>
+            <h1 id="shop-hero" className="t-display text-ink mt-5 max-w-[40rem]">{xmas ? "Going home for Christmas? Spend less on fuel." : "Why pay more for fuel?"}</h1>
             <p className="t-lead text-ink-soft mt-5 sm:mt-6 max-w-[34rem]">
               Fuel Eco Tech cuts what your vehicle burns. One price with fitting. Pay with MTN MoMo, Airtel Money or card, pick your day, and we fit it in Kampala.
             </p>
@@ -90,6 +109,9 @@ export function ShopHome({
           </div>
         </Container>
       </section>
+
+      {/* ══ 2b · Christmas: the trip home, four stops (lib/season) ════════ */}
+      {xmas && <ChristmasRoad deposit={deposit} months={months} varta={VARTA_ENABLED} />}
 
       {/* ══ 3 · The shelf ═════════════════════════════════════════════════ */}
       <section aria-labelledby="shop-shelf">
@@ -136,6 +158,9 @@ export function ShopHome({
           </ul>
         </Container>
       </section>
+
+      {/* ══ 3b · Christmas: the referral and the fleet offer (lib/season) ═ */}
+      {xmas && <FestiveOffers whatsappShare={referralShare} />}
 
       {/* ══ 4 · How to buy, and why it is safe ════════════════════════════ */}
       <section aria-labelledby="shop-how">

@@ -944,6 +944,10 @@
   --color-alert-ink:      #9B2C2C;   /* form errors — 7.4:1 on paper            */
   --color-ok-ink:         #2F6B3A;   /* positive status (paid, confirmed) — 6.6:1 on paper */
 
+  /* Christmas accents (lib/season): pine for bands, berry for small labels */
+  --color-pine:           #14382B;   /* ink-fg on pine — 11.6:1                 */
+  --color-berry:          #A3221B;   /* labels on paper — 6.9:1                 */
+
   /* on ink */
   --color-ink-fg:         #F3F1EC;
   --color-ink-fg-muted:   #A8A398;   /* 7.0:1 on ink                            */
@@ -1701,4 +1705,21 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
 @layer base {
   :root { --font-playfair: var(--font-inter); }
   .font-display { font-weight: 600; letter-spacing: -0.025em; }
+}
+
+/* ─── Christmas (components/season/Festive, lib/season) ───────────────────────
+   Decorative and slow: twinkling lights (opacity only), a car driving the
+   road at a constant speed, and a gentle drift on the story photos. All of it
+   stops under reduced motion; nothing here carries information.            */
+@keyframes xmas-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes xmas-glow    { from { opacity: 0.1; }  to { opacity: 0.65; } }
+@keyframes xmas-drive   { from { transform: translateX(-2rem); } to { transform: translateX(100%); } }
+@keyframes xmas-drift   { from { transform: scale(1); } to { transform: scale(1.06); } }
+.xmas-bulb  { animation: xmas-twinkle 2.6s ease-in-out infinite alternate; }
+.xmas-glow  { animation: xmas-glow 2.6s ease-in-out infinite alternate; }
+.xmas-drive { animation: xmas-drive 16s linear infinite; }
+.xmas-drift { animation: xmas-drift 18s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .xmas-glow, .xmas-drive, .xmas-drift { animation: none; }
+  .xmas-drive { transform: translateX(0.75rem); }
 }
