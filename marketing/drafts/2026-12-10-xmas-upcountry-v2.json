@@ -2,8 +2,8 @@
  "campaigns": [
   {
    "name": "Xmas upcountry 1 of 4 (send Thu 11 Dec): battery",
-   "subject": "Going to the village this Christmas? Don't let your battery disappoint you",
-   "preheader": "Find your Varta in two taps, pay on MoMo, pick it from our office on Lumumba Avenue.",
+   "subject": "Eh! Ssekukkulu is here. Is your battery ready for the village?",
+   "preheader": "Before you go to see jjajja, check the battery. Find yours in two taps, pay on MoMo.",
    "design": {
     "settings": {
      "canvas": "#F2F2F2",
@@ -21,7 +21,17 @@
      {
       "type": "image",
       "props": {
-       "src": "https://vitorra.org/email/xmas/hero-battery.jpg",
+       "src": "https://vitorra.org/email/xmas/xmas-strip.png",
+       "alt": "Ssekukkulu Ennungi! Merry Christmas from all of us at Vitorra",
+       "width": 100,
+       "paddingY": 0,
+       "paddingX": 0
+      }
+     },
+     {
+      "type": "image",
+      "props": {
+       "src": "https://vitorra.org/email/xmas/hero-battery-xmas.jpg",
        "alt": "Going upcountry? Check your battery before you set off.",
        "width": 100,
        "link": "https://vitorra.org/products/varta-batteries?utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=1-hero#varta-finder",
@@ -32,11 +42,21 @@
      {
       "type": "text",
       "props": {
-       "html": "<p>Hello {name}, how are you? We hope the year has been kind to you.</p><p>It is that time again. Very soon the whole of Kampala will be packing the car and going home for Christmas, Masaka side, Mbale side, Gulu side. The last thing you want is to get stuck in Lukaya with a car that has refused to start, and the whole family waiting.</p>",
+       "html": "<p>Hello {name}, oli otya? We hope the year has been kind to you.</p><p>Eh, December has come quickly! Very soon everyone will be packing the car with the bags, the gifts for jjajja and the children, and heading home for Christmas. Masaka side, Mbale side, Gulu side, wherever home is.</p><p>The last thing you want is the car refusing to start in Lukaya, with the whole family waiting by the road. Bambi! Let us sort that out before you travel.</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
        "paddingY": 18,
+       "paddingX": 32
+      }
+     },
+     {
+      "type": "image",
+      "props": {
+       "src": "https://vitorra.org/email/xmas/xmas-divider.png",
+       "alt": "",
+       "width": 100,
+       "paddingY": 10,
        "paddingX": 32
       }
      },
@@ -55,7 +75,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/battery-warning-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">The car is slow to start in the morning</b><br>You hear it struggling before it catches.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/lightbulb-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">The lights go dim when the engine is idling</b><br>Especially at night with the AC or radio on.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/clock-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">It has been with you for some years</b><br>Batteries weaken with age, so check it before a long trip.</td></tr></table>",
+       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/battery-warning-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">The car is slow to start in the morning</b><br>You hear it struggling before it catches.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/lightbulb-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">The lights go dim when the engine is idling</b><br>Especially at night with the AC or radio on.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/clock-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">It has been with you for some years</b><br>Batteries weaken with age, so check it before a long journey.</td></tr></table>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -66,7 +86,7 @@
      {
       "type": "spacer",
       "props": {
-       "height": 8
+       "height": 14
       }
      },
      {
@@ -74,12 +94,12 @@
       "props": {
        "text": "What do you drive? Tap it.",
        "size": 22,
-       "color": "#1E1E1E",
-       "align": "left",
+       "color": "#FFFFFF",
+       "align": "center",
        "font": "georgia",
        "weight": "bold",
-       "paddingY": 16,
-       "background": "#FAFAF8"
+       "paddingY": 20,
+       "background": "#14382B"
       }
      },
      {
@@ -91,19 +111,19 @@
        "lineHeight": 1.6,
        "paddingY": 4,
        "paddingX": 24,
-       "background": "#FAFAF8"
+       "background": "#14382B"
       }
      },
      {
       "type": "text",
       "props": {
-       "html": "<p style=\"margin:0;font-size:12px;line-height:1.5;color:#8A8A8A;\">Each one opens our battery finder. Pick your vehicle and the Ah on your old battery, and you see the matching Varta with its price, VAT included.</p>",
+       "html": "<p style=\"margin:0;font-size:12px;line-height:1.5;color:#8A8A8A;\"><span style=\"color:#D9E6DE;\">Each one opens our battery finder. Pick your vehicle and the Ah on your old battery, and you see the matching Varta with its price, VAT included.</span></p>",
        "size": 16,
        "align": "center",
        "lineHeight": 1.6,
        "paddingY": 8,
        "paddingX": 32,
-       "background": "#FAFAF8"
+       "background": "#14382B"
       }
      },
      {
@@ -117,20 +137,32 @@
        "align": "center",
        "radius": 30,
        "fullWidth": true,
-       "paddingY": 14,
-       "background": "#FAFAF8"
+       "paddingY": 16,
+       "background": "#14382B"
       }
      },
      {
       "type": "spacer",
       "props": {
-       "height": 10
+       "height": 14
+      }
+     },
+     {
+      "type": "heading",
+      "props": {
+       "text": "No need to move up and down",
+       "size": 22,
+       "color": "#1E1E1E",
+       "align": "left",
+       "font": "georgia",
+       "weight": "bold",
+       "paddingY": 10
       }
      },
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/smartphone-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pay on MTN MoMo, Airtel Money or card</b><br>No need to carry cash around.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/map-pin-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pick it from our office</b><br>Padre Pio House, Plot 32, Lumumba Avenue, Kampala.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/shield-check-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">We confirm the size with you first</b><br>Before you pick it, so it fits the first time.</td></tr></table>",
+       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/smartphone-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pay on MTN MoMo, Airtel Money or card</b><br>Right from your phone.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/map-pin-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pick it from our office</b><br>Padre Pio House, Plot 32, Lumumba Avenue, Kampala.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/shield-check-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">We confirm the size with you first</b><br>Before you pick it, so it fits the first time.</td></tr></table>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -139,18 +171,19 @@
       }
      },
      {
-      "type": "divider",
+      "type": "image",
       "props": {
-       "color": "#E8E1CF",
-       "thickness": 1,
+       "src": "https://vitorra.org/email/xmas/xmas-divider.png",
+       "alt": "",
        "width": 100,
-       "paddingY": 8
+       "paddingY": 10,
+       "paddingX": 32
       }
      },
      {
       "type": "text",
       "props": {
-       "html": "<p style=\"margin:0 0 10px;\"><b>Not sure of the size?</b> Just snap your old battery and send us the photo on WhatsApp. We shall tell you which one fits.</p>",
+       "html": "<p style=\"margin:0 0 10px;\"><b>Not sure of the size?</b> Just snap your old battery and send us the photo on WhatsApp. We shall tell you which one fits, kale?</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -172,7 +205,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<p>Safe journey and Merry Christmas!<br>Webale nnyo,<br><b>The Vitorra team</b></p>",
+       "html": "<p>Safe journey, and Ssekukkulu Ennungi!<br>Webale nnyo,<br><b>The Vitorra team</b></p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -183,14 +216,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
@@ -378,14 +411,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
@@ -513,14 +546,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
@@ -657,21 +690,21 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
    "name": "Xmas past buyers: referral (send Thu 11 Dec, FET buyers only)",
    "product": "FET",
-   "subject": "Webale for trusting us! Here is UGX 100,000 for you and a friend",
-   "preheader": "Know someone who complains about fuel? Share the link and you both benefit.",
+   "subject": "Webale nnyo! UGX 100,000 for you and a friend this Ssekukkulu",
+   "preheader": "That friend who says fuel is eating their money? Share the link and you both benefit.",
    "design": {
     "settings": {
      "canvas": "#F2F2F2",
@@ -689,7 +722,17 @@
      {
       "type": "image",
       "props": {
-       "src": "https://vitorra.org/email/xmas/hero-referral.jpg",
+       "src": "https://vitorra.org/email/xmas/xmas-strip-thanks.png",
+       "alt": "Webale nnyo! Thank you, and Merry Christmas from Vitorra",
+       "width": 100,
+       "paddingY": 0,
+       "paddingX": 0
+      }
+     },
+     {
+      "type": "image",
+      "props": {
+       "src": "https://vitorra.org/email/xmas/hero-referral-xmas.jpg",
        "alt": "Share the saving. UGX 100,000 for each of you.",
        "width": 100,
        "link": "https://wa.me/?text=I%20fitted%20Fuel%20Eco%20Tech%20from%20Vitorra%20and%20it%20helps%20with%20fuel.%20If%20you%20order%2C%20put%20my%20name%20in%20the%20%22Referred%20by%22%20box%20and%20you%20get%20UGX%20100%2C000%20off%20at%20fitting%3A%20https%3A//vitorra.org/products/fuel-eco-tech/buy%3Futm_source%3Dwhatsapp%26utm_medium%3Dreferral%26utm_campaign%3Dxmas-upcountry",
@@ -700,7 +743,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<p>Hello {name},</p><p>Thank you for trusting us with your vehicle. As a small thank you this Christmas: do you have a friend, a workmate or a taxi owner who is always complaining about fuel? Send them our way and you both get something.</p>",
+       "html": "<p>Hello {name}, oli otya?</p><p>Ssekukkulu is around the corner, and we wanted to say webale nnyo for trusting us with your vehicle.</p><p>You know that friend, workmate or taxi owner who is always saying \"fuel is eating my money\"? This Christmas, send them our way and you both get something nice.</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -717,20 +760,20 @@
        "align": "center",
        "font": "georgia",
        "weight": "bold",
-       "paddingY": 18,
-       "background": "#1E1E1E"
+       "paddingY": 20,
+       "background": "#14382B"
       }
      },
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"33%\" style=\"width:33%;padding:6px 8px;vertical-align:top;text-align:center;\"><img src=\"https://vitorra.org/email/xmas/icons/users-gold.png\" width=\"56\" height=\"56\" alt=\"\" style=\"display:block;width:56px;height:56px;margin:0 auto 8px;border:0;\"><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#C5B27A;font-weight:bold;\">STEP 1</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;margin:4px 0;\">Share the link</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#CFCFCF;\">Send it on WhatsApp to anyone who drives.</span></td><td width=\"33%\" style=\"width:33%;padding:6px 8px;vertical-align:top;text-align:center;\"><img src=\"https://vitorra.org/email/xmas/icons/gift-gold.png\" width=\"56\" height=\"56\" alt=\"\" style=\"display:block;width:56px;height:56px;margin:0 auto 8px;border:0;\"><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#C5B27A;font-weight:bold;\">STEP 2</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;margin:4px 0;\">They save UGX 100,000</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#CFCFCF;\">When they put your name or phone in \"Referred by\".</span></td><td width=\"33%\" style=\"width:33%;padding:6px 8px;vertical-align:top;text-align:center;\"><img src=\"https://vitorra.org/email/xmas/icons/hand-coins-gold.png\" width=\"56\" height=\"56\" alt=\"\" style=\"display:block;width:56px;height:56px;margin:0 auto 8px;border:0;\"><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#C5B27A;font-weight:bold;\">STEP 3</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;margin:4px 0;\">You get UGX 100,000</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#CFCFCF;\">As credit or a free service, once their device is fitted and paid.</span></td></tr></table>",
+       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"33%\" style=\"width:33%;padding:6px 8px;vertical-align:top;text-align:center;\"><img src=\"https://vitorra.org/email/xmas/icons/users-gold.png\" width=\"56\" height=\"56\" alt=\"\" style=\"display:block;width:56px;height:56px;margin:0 auto 8px;border:0;\"><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#C5B27A;font-weight:bold;\">STEP 1</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;margin:4px 0;\">Share the link</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#CFCFCF;\">Send it on WhatsApp to anyone who drives.</span></td><td width=\"33%\" style=\"width:33%;padding:6px 8px;vertical-align:top;text-align:center;\"><img src=\"https://vitorra.org/email/xmas/icons/gift-red.png\" width=\"56\" height=\"56\" alt=\"\" style=\"display:block;width:56px;height:56px;margin:0 auto 8px;border:0;\"><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#C5B27A;font-weight:bold;\">STEP 2</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;margin:4px 0;\">They save UGX 100,000</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#CFCFCF;\">When they put your name or phone in \"Referred by\".</span></td><td width=\"33%\" style=\"width:33%;padding:6px 8px;vertical-align:top;text-align:center;\"><img src=\"https://vitorra.org/email/xmas/icons/hand-coins-gold.png\" width=\"56\" height=\"56\" alt=\"\" style=\"display:block;width:56px;height:56px;margin:0 auto 8px;border:0;\"><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;color:#C5B27A;font-weight:bold;\">STEP 3</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;margin:4px 0;\">You get UGX 100,000</span><span style=\"display:block;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#CFCFCF;\">As credit or a free service, once their device is fitted and paid.</span></td></tr></table>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
        "paddingY": 6,
        "paddingX": 20,
-       "background": "#1E1E1E"
+       "background": "#14382B"
       }
      },
      {
@@ -744,14 +787,18 @@
        "align": "center",
        "radius": 30,
        "fullWidth": true,
-       "paddingY": 18,
-       "background": "#1E1E1E"
+       "paddingY": 20,
+       "background": "#14382B"
       }
      },
      {
-      "type": "spacer",
+      "type": "image",
       "props": {
-       "height": 8
+       "src": "https://vitorra.org/email/xmas/xmas-divider.png",
+       "alt": "",
+       "width": 100,
+       "paddingY": 10,
+       "paddingX": 32
       }
      },
      {
@@ -761,14 +808,14 @@
        "size": 16,
        "align": "center",
        "lineHeight": 1.6,
-       "paddingY": 12,
+       "paddingY": 8,
        "paddingX": 32
       }
      },
      {
       "type": "text",
       "props": {
-       "html": "<p>Merry Christmas and webale nnyo,<br><b>The Vitorra team</b></p>",
+       "html": "<p>Ssekukkulu Ennungi, and a prosperous New Year.<br>Tuli wamu,<br><b>The Vitorra team</b></p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -779,14 +826,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
@@ -809,13 +856,23 @@
       }
      },
      {
+      "type": "image",
+      "props": {
+       "src": "https://vitorra.org/email/xmas/xmas-formal.png",
+       "alt": "Compliments of the season",
+       "width": 100,
+       "paddingY": 0,
+       "paddingX": 0
+      }
+     },
+     {
       "type": "text",
       "props": {
-       "html": "<p>Dear {name},</p><p>Greetings from Vitorra Holdings Limited. We hope this finds you and the team well.</p><p>Many fleets slow down a bit over Christmas, which makes it a good time to look at fuel costs before the 2027 budget is set.</p><p>We fit Fuel Eco Tech, a device on the fuel line that helps the engine burn fuel more completely. In a test by CTI GmbH in Germany, a VW T5 van used 13.9% less fuel over months of normal work. We do not promise that figure for every vehicle, which is why we start by measuring yours.</p><p>We are offering a <b>free on-site fuel assessment</b>: our team comes to you, looks at your vehicles and how they are used, then tells you which device fits and what the saving could be. If you would like to see it on your own roads first, we can fit <b>one vehicle on trial</b>.</p><p>Kindly let us know a convenient day in the next two weeks, or <a href=\"https://vitorra.org/enquire?sector=FET&utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=fleet\" style=\"color:#7A6020;font-weight:bold;\">book the assessment here</a>.</p>",
+       "html": "<p>Dear {name},</p><p>Greetings from Vitorra Holdings Limited, and compliments of the season. We hope this finds you and the team well.</p><p>Many fleets slow down a bit over Christmas, which makes it a good time to look at fuel costs before the 2027 budget is set.</p><p>We fit Fuel Eco Tech, a device on the fuel line that helps the engine burn fuel more completely. In a test by CTI GmbH in Germany, a VW T5 van used 13.9% less fuel over months of normal work. We do not promise that figure for every vehicle, which is why we start by measuring yours.</p><p>We are offering a <b>free on-site fuel assessment</b>: our team comes to you, looks at your vehicles and how they are used, then tells you which device fits and what the saving could be. If you would like to see it on your own roads first, we can fit <b>one vehicle on trial</b>.</p><p>Kindly let us know a convenient day in the next two weeks, or <a href=\"https://vitorra.org/enquire?sector=FET&utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=fleet\" style=\"color:#7A6020;font-weight:bold;\">book the assessment here</a>.</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
-       "paddingY": 14,
+       "paddingY": 16,
        "paddingX": 32
       }
      },
@@ -864,7 +921,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"84\" style=\"width:84px;padding:4px 14px 4px 0;vertical-align:middle;\"><img src=\"https://vitorra.org/email/xmas/victor.png\" width=\"72\" height=\"72\" alt=\"Victor Lojum\" style=\"display:block;width:72px;height:72px;border:0;border-radius:36px;\"></td><td style=\"vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#454545;\"><b style=\"font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#1E1E1E;\">Victor Lojum</b><br>Head of Operations, Vitorra Holdings Ltd<br><a href=\"tel:+256740026294\" style=\"color:#7A6020;text-decoration:none;\">0740 026 294</a> &middot; support@vitorra.org</td></tr></table>",
+       "html": "<p style=\"margin:0 0 4px;\">Kind regards,</p><p style=\"margin:0;\"><b style=\"font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#1E1E1E;\">The Vitorra team</b><br>Vitorra Holdings Limited &middot; Fuel Eco Tech, fitted in Kampala<br><a href=\"tel:+256740026294\" style=\"color:#7A6020;text-decoration:none;\">0740 026 294</a> &middot; <a href=\"mailto:support@vitorra.org\" style=\"color:#7A6020;text-decoration:none;\">support@vitorra.org</a></p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -881,14 +938,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
@@ -911,13 +968,23 @@
       }
      },
      {
+      "type": "image",
+      "props": {
+       "src": "https://vitorra.org/email/xmas/xmas-formal.png",
+       "alt": "Compliments of the season",
+       "width": 100,
+       "paddingY": 0,
+       "paddingX": 0
+      }
+     },
+     {
       "type": "text",
       "props": {
        "html": "<p>Dear {name},</p><p>We are following up on our note from last week, in case it got buried in the end-of-year emails.</p><p>The quickest way to know whether Fuel Eco Tech pays for itself on your fleet is to try it on one vehicle. We fit it, set up a simple fuel log with your driver, and you compare the litres before and after on your own routes. The device remains our stock until you decide.</p><p>Is there one vehicle you would be comfortable starting with? A reply with a good day for us to come is all we need.</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
-       "paddingY": 14,
+       "paddingY": 16,
        "paddingX": 32
       }
      },
@@ -966,7 +1033,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"84\" style=\"width:84px;padding:4px 14px 4px 0;vertical-align:middle;\"><img src=\"https://vitorra.org/email/xmas/victor.png\" width=\"72\" height=\"72\" alt=\"Victor Lojum\" style=\"display:block;width:72px;height:72px;border:0;border-radius:36px;\"></td><td style=\"vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#454545;\"><b style=\"font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#1E1E1E;\">Victor Lojum</b><br>Head of Operations, Vitorra Holdings Ltd<br><a href=\"tel:+256740026294\" style=\"color:#7A6020;text-decoration:none;\">0740 026 294</a> &middot; support@vitorra.org</td></tr></table>",
+       "html": "<p style=\"margin:0 0 4px;\">Kind regards,</p><p style=\"margin:0;\"><b style=\"font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#1E1E1E;\">The Vitorra team</b><br>Vitorra Holdings Limited &middot; Fuel Eco Tech, fitted in Kampala<br><a href=\"tel:+256740026294\" style=\"color:#7A6020;text-decoration:none;\">0740 026 294</a> &middot; <a href=\"mailto:support@vitorra.org\" style=\"color:#7A6020;text-decoration:none;\">support@vitorra.org</a></p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -983,14 +1050,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   },
   {
@@ -1019,7 +1086,7 @@
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
-       "paddingY": 14,
+       "paddingY": 16,
        "paddingX": 32
       }
      },
@@ -1068,7 +1135,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"84\" style=\"width:84px;padding:4px 14px 4px 0;vertical-align:middle;\"><img src=\"https://vitorra.org/email/xmas/victor.png\" width=\"72\" height=\"72\" alt=\"Victor Lojum\" style=\"display:block;width:72px;height:72px;border:0;border-radius:36px;\"></td><td style=\"vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#454545;\"><b style=\"font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#1E1E1E;\">Victor Lojum</b><br>Head of Operations, Vitorra Holdings Ltd<br><a href=\"tel:+256740026294\" style=\"color:#7A6020;text-decoration:none;\">0740 026 294</a> &middot; support@vitorra.org</td></tr></table>",
+       "html": "<p style=\"margin:0 0 4px;\">Kind regards,</p><p style=\"margin:0;\"><b style=\"font-family:Georgia,'Times New Roman',serif;font-size:17px;color:#1E1E1E;\">The Vitorra team</b><br>Vitorra Holdings Limited &middot; Fuel Eco Tech, fitted in Kampala<br><a href=\"tel:+256740026294\" style=\"color:#7A6020;text-decoration:none;\">0740 026 294</a> &middot; <a href=\"mailto:support@vitorra.org\" style=\"color:#7A6020;text-decoration:none;\">support@vitorra.org</a></p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -1085,14 +1152,14 @@
     ]
    },
    "replaces": [
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
    ]
   }
  ]

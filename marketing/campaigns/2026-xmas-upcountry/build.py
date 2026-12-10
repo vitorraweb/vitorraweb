@@ -149,16 +149,6 @@ def signoff(lines):
     return "<p>" + "<br>".join(lines) + "</p>"
 
 
-def signature_card(name, role, line):
-    return (
-        '<table width="100%" style="width:100%;border-collapse:collapse;"><tr>'
-        f'<td width="84" style="width:84px;padding:4px 14px 4px 0;vertical-align:middle;"><img src="{IMG}victor.png" width="72" height="72" alt="{name}" style="display:block;width:72px;height:72px;border:0;border-radius:36px;"></td>'
-        f'<td style="vertical-align:middle;font-family:{FONT};font-size:14px;line-height:1.5;color:#454545;">'
-        f'<b style="font-family:{SERIF};font-size:17px;color:{INK};">{name}</b><br>{role}, Vitorra Holdings Ltd<br>'
-        f'<a href="{TEL}" style="color:{GOLD_DARK};text-decoration:none;">0740 026 294</a> &middot; {line}</td></tr></table>'
-    )
-
-
 def quick_replies(options):
     """One-tap replies that open a ready email to support@ (replies reach the whole team)."""
     cells = ""
@@ -184,44 +174,62 @@ TIERS = [  # from frontend/src/lib/fet-pricing.ts; monthly = ceil((price - 200,0
 ugx = lambda n: f"UGX {n:,}"
 
 
+PINE = "#14382B"
+
+
+def strip(src, alt):
+    return {"type": "image", "props": {"src": IMG + src, "alt": alt, "width": 100, "paddingY": 0, "paddingX": 0}}
+
+
+def star_divider(bg=None):
+    p = {"src": IMG + "xmas-divider.png", "alt": "", "width": 100, "paddingY": 10, "paddingX": 32}
+    if bg:
+        p["background"] = bg
+    return {"type": "image", "props": p}
+
+
 def email_battery():
     finder = lambda c: utm("/products/varta-batteries#varta-finder", c)
     return {
         "name": "Xmas upcountry 1 of 4 (send Thu 11 Dec): battery",
-        "subject": "Going to the village this Christmas? Don't let your battery disappoint you",
-        "preheader": "Find your Varta in two taps, pay on MoMo, pick it from our office on Lumumba Avenue.",
+        "subject": "Eh! Ssekukkulu is here. Is your battery ready for the village?",
+        "preheader": "Before you go to see jjajja, check the battery. Find yours in two taps, pay on MoMo.",
         "design": {"settings": {"canvas": "#F2F2F2", "background": "#FFFFFF", "font": "arial"}, "blocks": [
             logo(),
-            hero("hero-battery.jpg", "Going upcountry? Check your battery before you set off.", finder("1-hero")),
-            text("<p>Hello {name}, how are you? We hope the year has been kind to you.</p>"
-                 "<p>It is that time again. Very soon the whole of Kampala will be packing the car and going home for Christmas, Masaka side, Mbale side, Gulu side. "
-                 "The last thing you want is to get stuck in Lukaya with a car that has refused to start, and the whole family waiting.</p>", py=18),
+            strip("xmas-strip.png", "Ssekukkulu Ennungi! Merry Christmas from all of us at Vitorra"),
+            hero("hero-battery-xmas.jpg", "Going upcountry? Check your battery before you set off.", finder("1-hero")),
+            text("<p>Hello {name}, oli otya? We hope the year has been kind to you.</p>"
+                 "<p>Eh, December has come quickly! Very soon everyone will be packing the car with the bags, the gifts for jjajja and the children, "
+                 "and heading home for Christmas. Masaka side, Mbale side, Gulu side, wherever home is.</p>"
+                 "<p>The last thing you want is the car refusing to start in Lukaya, with the whole family waiting by the road. Bambi! Let us sort that out before you travel.</p>", py=18),
+            star_divider(),
             heading("Is your battery getting tired?", 22),
             text(icon_rows([
                 ("battery-warning-gold", "The car is slow to start in the morning", "You hear it struggling before it catches."),
                 ("lightbulb-gold", "The lights go dim when the engine is idling", "Especially at night with the AC or radio on."),
-                ("clock-gold", "It has been with you for some years", "Batteries weaken with age, so check it before a long trip."),
+                ("clock-gold", "It has been with you for some years", "Batteries weaken with age, so check it before a long journey."),
             ]), py=4),
-            spacer(8),
-            heading("What do you drive? Tap it.", 22, bg=LIFT, py=16),
+            spacer(14),
+            heading("What do you drive? Tap it.", 22, bg=PINE, color="#FFFFFF", align="center", py=20),
             text(tiles([
                 ("car-front-gold", "Saloon car", "Premio, Corolla, Fielder", finder("1-saloon")),
                 ("car-taxi-front-gold", "SUV / 4x4", "RAV4, Harrier, Prado", finder("1-suv")),
                 ("bus-gold", "Taxi / van", "14-seater, Hiace", finder("1-taxi")),
                 ("truck-gold", "Lorry / truck", "Canter, Fuso, Isuzu", finder("1-truck")),
-            ]), bg=LIFT, py=4, px=24),
-            text(note("Each one opens our battery finder. Pick your vehicle and the Ah on your old battery, and you see the matching Varta with its price, VAT included."), bg=LIFT, py=8, align="center"),
-            button("Find my battery", finder("1-button"), bg=LIFT, py=14),
-            spacer(10),
+            ]), bg=PINE, py=4, px=24),
+            text(note('<span style="color:#D9E6DE;">Each one opens our battery finder. Pick your vehicle and the Ah on your old battery, and you see the matching Varta with its price, VAT included.</span>'), bg=PINE, py=8, align="center"),
+            button("Find my battery", finder("1-button"), bg=PINE, py=16),
+            spacer(14),
+            heading("No need to move up and down", 22),
             text(icon_rows([
-                ("smartphone-gold", "Pay on MTN MoMo, Airtel Money or card", "No need to carry cash around."),
+                ("smartphone-gold", "Pay on MTN MoMo, Airtel Money or card", "Right from your phone."),
                 ("map-pin-gold", "Pick it from our office", "Padre Pio House, Plot 32, Lumumba Avenue, Kampala."),
                 ("shield-check-gold", "We confirm the size with you first", "Before you pick it, so it fits the first time."),
             ]), py=4),
-            divider(),
-            text("<p style=\"margin:0 0 10px;\"><b>Not sure of the size?</b> Just snap your old battery and send us the photo on WhatsApp. We shall tell you which one fits.</p>", py=6),
+            star_divider(),
+            text("<p style=\"margin:0 0 10px;\"><b>Not sure of the size?</b> Just snap your old battery and send us the photo on WhatsApp. We shall tell you which one fits, kale?</p>", py=6),
             text(talk_row("Hello Vitorra, I want a battery for my car. Here is a photo of the old one.", "Send us a photo"), py=4, px=28),
-            text(signoff(["Safe journey and Merry Christmas!", "Webale nnyo,", "<b>The Vitorra team</b>"]), py=18),
+            text(signoff(["Safe journey, and Ssekukkulu Ennungi!", "Webale nnyo,", "<b>The Vitorra team</b>"]), py=18),
         ]},
     }
 
@@ -360,46 +368,59 @@ def email_referral():
     return {
         "name": "Xmas past buyers: referral (send Thu 11 Dec, FET buyers only)",
         "product": "FET",
-        "subject": "Webale for trusting us! Here is UGX 100,000 for you and a friend",
-        "preheader": "Know someone who complains about fuel? Share the link and you both benefit.",
+        "subject": "Webale nnyo! UGX 100,000 for you and a friend this Ssekukkulu",
+        "preheader": "That friend who says fuel is eating their money? Share the link and you both benefit.",
         "design": {"settings": {"canvas": "#F2F2F2", "background": "#FFFFFF", "font": "arial"}, "blocks": [
             logo(),
-            hero("hero-referral.jpg", "Share the saving. UGX 100,000 for each of you.", share),
-            text("<p>Hello {name},</p><p>Thank you for trusting us with your vehicle. As a small thank you this Christmas: "
-                 "do you have a friend, a workmate or a taxi owner who is always complaining about fuel? Send them our way and you both get something.</p>", py=18),
-            heading("How it works", 22, bg=INK, color="#FFFFFF", align="center", py=18),
+            strip("xmas-strip-thanks.png", "Webale nnyo! Thank you, and Merry Christmas from Vitorra"),
+            hero("hero-referral-xmas.jpg", "Share the saving. UGX 100,000 for each of you.", share),
+            text("<p>Hello {name}, oli otya?</p><p>Ssekukkulu is around the corner, and we wanted to say webale nnyo for trusting us with your vehicle.</p>"
+                 "<p>You know that friend, workmate or taxi owner who is always saying \"fuel is eating my money\"? This Christmas, send them our way and you both get something nice.</p>", py=18),
+            heading("How it works", 22, bg=PINE, color="#FFFFFF", align="center", py=20),
             text(steps([
                 ("users-gold", "Share the link", "Send it on WhatsApp to anyone who drives."),
-                ("gift-gold", "They save UGX 100,000", "When they put your name or phone in \"Referred by\"."),
+                ("gift-red", "They save UGX 100,000", "When they put your name or phone in \"Referred by\"."),
                 ("hand-coins-gold", "You get UGX 100,000", "As credit or a free service, once their device is fitted and paid."),
-            ]), bg=INK, py=6, px=20),
-            button("Share on WhatsApp", share, color="#25D366", fg="#FFFFFF", bg=INK, py=18),
-            spacer(8),
+            ]), bg=PINE, py=6, px=20),
+            button("Share on WhatsApp", share, color="#25D366", fg="#FFFFFF", bg=PINE, py=20),
+            star_divider(),
             text("<p style=\"margin:0;\">Or copy this link and share it anywhere:<br><a href=\"" + utm("/products/fuel-eco-tech/buy", "referral-link")
-                 + "\" style=\"color:#7A6020;font-weight:bold;\">vitorra.org/products/fuel-eco-tech/buy</a></p>", py=12, align="center"),
-            text(signoff(["Merry Christmas and webale nnyo,", "<b>The Vitorra team</b>"]), py=18),
+                 + "\" style=\"color:#7A6020;font-weight:bold;\">vitorra.org/products/fuel-eco-tech/buy</a></p>", py=8, align="center"),
+            text(signoff(["Ssekukkulu Ennungi, and a prosperous New Year.", "Tuli wamu,", "<b>The Vitorra team</b>"]), py=18),
         ]},
     }
 
 
-def fleet(n, send, subject, preheader, paras, replies):
-    sig = signature_card("Victor Lojum", "Head of Operations", "support@vitorra.org")
+def company_signoff():
+    return (
+        "<p style=\"margin:0 0 4px;\">Kind regards,</p>"
+        f'<p style="margin:0;"><b style="font-family:{SERIF};font-size:17px;color:{INK};">The Vitorra team</b><br>'
+        f'Vitorra Holdings Limited &middot; Fuel Eco Tech, fitted in Kampala<br>'
+        f'<a href="{TEL}" style="color:{GOLD_DARK};text-decoration:none;">0740 026 294</a> &middot; '
+        f'<a href="mailto:support@vitorra.org" style="color:{GOLD_DARK};text-decoration:none;">support@vitorra.org</a></p>'
+    )
+
+
+def fleet(n, send, subject, preheader, paras, replies, festive=False):
     body = "".join(f"<p>{p}</p>" for p in paras)
+    blocks = [logo()]
+    if festive:
+        blocks.append(strip("xmas-formal.png", "Compliments of the season"))
+    blocks += [
+        text(body, py=16),
+        text(eyebrow("ONE TAP TO REPLY"), py=4),
+        text(quick_replies(replies), py=6, px=28),
+        text(note("Each button opens an email to us, ready to send. Or simply reply to this one."), py=4),
+        divider(),
+        text(company_signoff(), py=12),
+        spacer(10),
+    ]
     return {
         "name": f"Xmas fleet {n} of 3 ({send})",
         "product": "FET",
         "subject": subject,
         "preheader": preheader,
-        "design": {"settings": {"canvas": "#F2F2F2", "background": "#FFFFFF", "font": "arial"}, "blocks": [
-            logo(),
-            text(body, py=14),
-            text(eyebrow("ONE TAP TO REPLY"), py=4),
-            text(quick_replies(replies), py=6, px=28),
-            text(note("Each button opens an email to us, ready to send. Or simply reply to this one."), py=4),
-            divider(),
-            text(sig, py=12),
-            spacer(10),
-        ]},
+        "design": {"settings": {"canvas": "#F2F2F2", "background": "#FFFFFF", "font": "arial"}, "blocks": blocks},
     }
 
 
@@ -409,14 +430,14 @@ def fleets():
         fleet(1, "send Thu 11 Dec", "{name}: a free fuel check for your fleet before the new year",
               "We come to you, look at your vehicles, and show you what you could save.",
               ["Dear {name},",
-               "Greetings from Vitorra Holdings Limited. We hope this finds you and the team well.",
+               "Greetings from Vitorra Holdings Limited, and compliments of the season. We hope this finds you and the team well.",
                "Many fleets slow down a bit over Christmas, which makes it a good time to look at fuel costs before the 2027 budget is set.",
                "We fit Fuel Eco Tech, a device on the fuel line that helps the engine burn fuel more completely. In a test by CTI GmbH in Germany, a VW T5 van used 13.9% less fuel over months of normal work. "
                "We do not promise that figure for every vehicle, which is why we start by measuring yours.",
                "We are offering a <b>free on-site fuel assessment</b>: our team comes to you, looks at your vehicles and how they are used, then tells you which device fits and what the saving could be. "
                "If you would like to see it on your own roads first, we can fit <b>one vehicle on trial</b>.",
                f"Kindly let us know a convenient day in the next two weeks, or <a href=\"{assess}\" style=\"color:#7A6020;font-weight:bold;\">book the assessment here</a>."],
-              [("Yes, visit us", "Fuel assessment: yes, please visit us", True), ("Call me first", "Fuel assessment: please call me first", False), ("Not now", "Fuel assessment: not now, thank you", False)]),
+              [("Yes, visit us", "Fuel assessment: yes, please visit us", True), ("Call me first", "Fuel assessment: please call me first", False), ("Not now", "Fuel assessment: not now, thank you", False)], festive=True),
         fleet(2, "send Wed 17 Dec, only to those who have not replied", "Re: a free fuel check for your fleet",
               "One vehicle on trial, measured on your own routes.",
               ["Dear {name},",
@@ -424,7 +445,7 @@ def fleets():
                "The quickest way to know whether Fuel Eco Tech pays for itself on your fleet is to try it on one vehicle. "
                "We fit it, set up a simple fuel log with your driver, and you compare the litres before and after on your own routes. The device remains our stock until you decide.",
                "Is there one vehicle you would be comfortable starting with? A reply with a good day for us to come is all we need."],
-              [("Yes, let us try one", "Fuel Eco Tech trial: yes, let us try one vehicle", True), ("Call me first", "Fuel Eco Tech trial: please call me first", False), ("Not now", "Fuel Eco Tech trial: not now, thank you", False)]),
+              [("Yes, let us try one", "Fuel Eco Tech trial: yes, let us try one vehicle", True), ("Call me first", "Fuel Eco Tech trial: please call me first", False), ("Not now", "Fuel Eco Tech trial: not now, thank you", False)], festive=True),
         fleet(3, "send Mon 5 Jan, only to those who have not replied", "Fuel costs for 2027",
               "Our last note on this: the free assessment stands whenever you are ready.",
               ["Dear {name},",
@@ -438,7 +459,7 @@ def fleets():
 campaigns = [email_battery(), email_fuel(), email_lastdate(), email_parts(), email_referral(), *fleets()]
 for c in campaigns:
     assert len(c["design"]["blocks"]) <= 60, c["name"]
-    c["replaces"] = list(range(18, 26))
+    c["replaces"] = list(range(26, 34))
 out = ROOT + "/marketing/drafts/2026-12-10-xmas-upcountry-v2.json"
 json.dump({"campaigns": campaigns}, open(out, "w"), indent=1, ensure_ascii=False)
 print("wrote", out, len(campaigns), "campaigns")
