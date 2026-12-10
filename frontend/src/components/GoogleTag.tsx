@@ -47,6 +47,7 @@ export function GoogleTag() {
     if (!tracked) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (a?.hasAttribute("data-no-track")) return; // e.g. "share on WhatsApp": not a contact with us
       const href = a?.getAttribute("href") ?? "";
       if (/^tel:/i.test(href)) trackConversion("call", { method: "phone" });
       else if (/(wa\.me|api\.whatsapp\.com|whatsapp:)/i.test(href)) trackConversion("call", { method: "whatsapp" });

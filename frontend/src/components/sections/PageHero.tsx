@@ -34,7 +34,7 @@ export function PageHero({
           </div>
         </div>
 
-        <h1 id={id} className="mt-8 lg:mt-10 overflow-hidden pb-[0.06em] font-display font-[330] text-[clamp(2.75rem,0.9rem+6.6vw,7.5rem)] leading-[0.95] tracking-[-0.03em] text-ink max-w-[16ch] [text-wrap:balance]">
+        <h1 id={id} className="mt-8 lg:mt-10 overflow-hidden pb-[0.06em] font-display font-bold text-[clamp(2.6rem,1.2rem+5vw,6rem)] leading-[0.98] tracking-[-0.04em] text-ink max-w-[16ch] [text-wrap:balance]">
           <span className="block q-mask-rise" style={d(200)}>{title}</span>
         </h1>
 

@@ -3,11 +3,11 @@ import { Link } from "@/i18n/navigation";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { cn } from "@/lib/utils";
 
-/* ─── Circle call to action ───────────────────────────────────────────────────
-   An outline disc with the label inside. On hover a gold fill rises from the
-   bottom and the disc leans toward the pointer (Magnetic). Used where one
-   action matters most in a section — never more than one per section.
-   Styles: .q-circle in globals.css (BOLD LAYER).                             */
+/* ─── Main call to action ─────────────────────────────────────────────────────
+   Was an outline disc (the 2026 editorial style). Since the December 2026 shop
+   upgrade it is the site's pill button: black on light, gold on dark, leaning
+   gently toward the pointer (Magnetic). One per section. The name is kept so
+   every page that uses it follows without changes.                          */
 
 export function CircleLink({
   href,
@@ -24,14 +24,16 @@ export function CircleLink({
   external?: boolean;
   className?: string;
 }) {
-  const style = { "--size": { sm: "7.5rem", md: "9.5rem", lg: "12rem" }[size] } as React.CSSProperties;
+  const height = { sm: "min-h-11 px-5", md: "min-h-12 px-6", lg: "min-h-14 px-7 text-base" }[size];
   const inner = (
     <>
-      <span className="t-small font-medium max-w-[6.5rem]">{children}</span>
+      <span>{children}</span>
       <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
     </>
   );
-  const props = { className: cn("q-circle", className), style, "data-on-ink": onInk ? "" : undefined };
+  const props = {
+    className: cn("q-btn", height, onInk ? "bg-gold text-ink hover:bg-gold-light" : "bg-ink text-paper hover:bg-black", className),
+  };
 
   return (
     <Magnetic strength={0.18}>

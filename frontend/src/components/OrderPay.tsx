@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Check, Clock, Loader2, ShieldCheck, XCircle } from "lucide-react";
 import { getOrder, getPaymentStatus, payOrder } from "@/lib/api";
+import { trackConversion } from "@/lib/google-ads";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import type { Order } from "@/types";
 
 /* ─── Order payment page ──────────────────────────────────────────────────────
@@ -73,6 +75,18 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
     return () => { cancelled.current = true; };
   }, [reference, justPaid, poll]);
 
+  /* The sale itself, reported once when the gateway confirms it (deposit or
+     full payment), so Google, Meta and PostHog can count real purchases. */
+  useEffect(() => {
+    if (!justPaid || !order || (phase !== "paid" && phase !== "deposit")) return;
+    trackConversion("purchase", {
+      value: order.currency === "USD" ? order.total / 100 : order.total,
+      currency: order.currency,
+      transactionId: `paid-${order.reference}`,
+      category: isFetOrder(order) ? "FET" : "VARTA",
+    });
+  }, [justPaid, order, phase]);
+
   const pay = async () => {
     setPhase("redirecting");
     try {
@@ -116,6 +130,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
         <Title>{t("successTitle")}</Title><Body>{t("successBody", { reference: order.reference })}</Body>
         <StatusNote label={t("successNextLabel")}>{t("successNextBody")}</StatusNote>
         <Link href="/account/orders" className={BTN_PRIMARY}>{t("trackOrder")}<ArrowRight className="w-4 h-4" /></Link>
+        {isFetOrder(order) && <ReferralShare reference={order.reference} />}
       </Centered>
     );
   }
@@ -137,6 +152,7 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
             </StatusNote>
         )}
         <button type="button" onClick={() => setPhase("view")} className={BTN_SECONDARY}>View order</button>
+        {isFetOrder(order) && <ReferralShare reference={order.reference} />}
       </Centered>
     );
   }
@@ -218,3 +234,22 @@ export default function OrderPay({ reference, justPaid }: { reference: string; j
 }
 
 /* ── Presentational helpers ────────────────────────────────────────────────── */
+
+const isFetOrder = (o: Order) => o.items.some((i) => /FET|fuel eco/i.test(i.product_name));
+
+/* "Give 100,000, get 100,000" (planning/12 §5), offered at the happiest
+   moment: right after paying. The link carries only the order reference, never
+   a name or phone, and fills the friend's "Referred by" field (FetBuy ?ref=). */
+function ReferralShare({ reference }: { reference: string }) {
+  const link = `https://vitorra.org/products/fuel-eco-tech/buy?ref=${encodeURIComponent(reference)}`;
+  const text = `I just ordered Fuel Eco Tech from Vitorra to cut my fuel costs. Order through this link and you get UGX 100,000 off at fitting: ${link}`;
+  return (
+    <div className="mt-6 rounded-edge border border-line bg-paper-deep p-5 text-left">
+      <p className="t-label text-gold-ink">Give UGX 100,000, get UGX 100,000</p>
+      <p className="t-small text-ink-soft mt-2">Share your link. Your friend gets UGX 100,000 off at fitting, and you get UGX 100,000 credit once their device is fitted and paid.</p>
+      <a data-no-track href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer" className={`${BTN_SECONDARY} mt-4`}>
+        <WhatsAppIcon className="size-4" />Share on WhatsApp
+      </a>
+    </div>
+  );
+}

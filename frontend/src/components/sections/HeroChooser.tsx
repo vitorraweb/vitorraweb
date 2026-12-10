@@ -5,7 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { VehicleIcon } from "@/components/ui/VehicleIcon";
 import { VartaCheckout } from "@/components/sections/VartaCheckout";
-import { FET_TIERS, TIER_CODE, formatUgx } from "@/lib/fet-pricing";
+import { FET_TIERS, TIER_CODE, SAVINGS, formatUgx } from "@/lib/fet-pricing";
+import { FET_GUARANTEE_ENABLED } from "@/lib/config";
 import { VARTA_MODELS } from "@/lib/varta-range";
 import { VARTA_SERIES } from "@/lib/varta-content";
 import type { FetAvailability } from "@/lib/fet-availability";
@@ -62,12 +63,29 @@ export function HeroChooser({ availability, vartaPrices = {} }: { availability: 
   );
 }
 
+/* Typical monthly fuel spend per vehicle type, as quick picks for the saving
+   estimate. They are only starting points the visitor taps; nothing is claimed
+   about their vehicle. */
+const SPEND: Record<(typeof FET_TIERS)[number]["id"], number[]> = {
+  car: [300_000, 600_000, 1_000_000],
+  suv: [600_000, 1_000_000, 2_000_000],
+  lighttruck: [1_500_000, 3_000_000, 5_000_000],
+  heavytruck: [4_000_000, 8_000_000, 12_000_000],
+};
+const short = (n: number) => (n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(1)}M` : `${n / 1000}k`);
+
 function FetPanel({ availability }: { availability: FetAvailability | null }) {
   const [id, setId] = useState<(typeof FET_TIERS)[number]["id"]>("car");
+  const [spendIx, setSpendIx] = useState(1);
   const tier = FET_TIERS.find((t) => t.id === id) ?? FET_TIERS[0];
   const deposit = availability?.deposit_ugx ?? 0;
   const months = availability?.pay_in_parts_months ?? 0;
   const stock = availability?.models[TIER_CODE[tier.id]];
+  const monthly = deposit > 0 && months > 0 ? Math.ceil((tier.priceUgx - deposit) / months) : 0;
+  // Saving at the tested 13.9% (CTI GmbH): the figure the proof supports, labelled as such.
+  const spend = SPEND[tier.id][spendIx] ?? SPEND[tier.id][1];
+  const saving = Math.round((spend * SAVINGS.verified) / 100 / 1000) * 1000;
+  const payback = saving > 0 ? Math.ceil(tier.priceUgx / saving) : 0;
 
   return (
     <div role="tabpanel" aria-label="Fuel Eco Tech">
@@ -97,6 +115,7 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
         <div>
           <p className="text-ink font-numeric text-[2rem] sm:text-[2.5rem] font-bold leading-none tracking-[-0.035em]">{formatUgx(tier.priceUgx)}</p>
           <p className="t-small text-ink-muted mt-2">{tier.model} · fitted · {tier.examples}</p>
+          {monthly > 0 && <p className="t-small text-ink mt-1 font-numeric">or {formatUgx(deposit)} today, then {months} × {formatUgx(monthly)}</p>}
         </div>
         {stock && (
           <p className="t-small font-semibold text-ok-ink">
@@ -104,6 +123,25 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
             {stock.status === "in_stock" ? "In stock in Kampala" : stock.status === "low" ? `Only ${stock.left} left` : "Available to order"}
           </p>
         )}
+      </div>
+
+      <div className="mt-5 rounded-2xl bg-paper-deep p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="t-small text-ink-soft">Your fuel spend a month</p>
+          <div role="radiogroup" aria-label="Monthly fuel spend" className="flex gap-1.5">
+            {SPEND[tier.id].map((v, i) => (
+              <button key={v} type="button" role="radio" aria-checked={i === spendIx} onClick={() => setSpendIx(i)}
+                className={`min-h-9 rounded-full px-3 text-[0.8125rem] font-semibold font-numeric transition-colors duration-150 ${i === spendIx ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-line"}`}>
+                {short(v)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mt-3 text-ink" aria-live="polite">
+          <span className="font-bold font-numeric">Save about {formatUgx(saving)} a month</span>
+          <span className="t-small text-ink-muted"> · pays for itself in about {payback} months</span>
+        </p>
+        <p className="t-small text-ink-muted mt-1">At the 13.9% measured in the German test. {FET_GUARANTEE_ENABLED ? "At least 5% after 30 days, or your money back." : "Results vary by vehicle."}</p>
       </div>
 
       <Link

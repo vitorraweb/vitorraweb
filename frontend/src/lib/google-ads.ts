@@ -31,13 +31,15 @@ export const GOOGLE_ADS_ID =
     ? configuredAdsId
     : process.env.NODE_ENV === "production" ? DEFAULT_ADS_ID : "";
 
-export type ConversionKind = "enquiry" | "contact" | "reserve" | "newsletter" | "call" | "pack" | "website";
+export type ConversionKind = "enquiry" | "contact" | "reserve" | "newsletter" | "call" | "pack" | "website" | "purchase";
 
 /** The same moments as PostHog events — the console's "Leads from the website" counts the first three. */
 const POSTHOG_EVENTS: Record<ConversionKind, string> = {
   enquiry: "enquiry_submitted", contact: "contact_submitted", reserve: "reservation_submitted",
   newsletter: "newsletter_subscribed", call: "call_clicked", pack: "buyers_pack_requested",
   website: "website_preview_requested",
+  // A payment the gateway confirmed: the sale itself, the event ads should optimise for.
+  purchase: "purchase_completed",
 };
 
 const LABELS: Record<ConversionKind, string | undefined> = {
@@ -50,6 +52,8 @@ const LABELS: Record<ConversionKind, string | undefined> = {
   pack: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_PACK ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_ENQUIRY,
   // A website preview request (Vitorra Digital) gets its own action, so its cost per lead is not mixed with FET.
   website: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_WEBSITE ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_ENQUIRY,
+  // "Purchase" action in Google Ads (Goals → Conversions). Unset = not reported to Ads; PostHog and Meta still get it.
+  purchase: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_PURCHASE,
 };
 
 /** Routes that are staff tools or unattended screens, never ad landing pages. */
@@ -103,6 +107,7 @@ const META_EVENTS: Record<ConversionKind, { event: string; custom?: boolean }> =
   enquiry: { event: "Lead" }, contact: { event: "Lead" }, reserve: { event: "Lead" },
   pack: { event: "Lead" }, website: { event: "Lead" },
   newsletter: { event: "NewsletterSignup", custom: true }, call: { event: "Contact" },
+  purchase: { event: "Purchase" },
 };
 
 const SENT_KEY = "vitorra_conversions_sent";

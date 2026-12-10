@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Check, Clock, Loader2, XCircle } from "lucide-react";
 import { getPaymentStatus, payOrder } from "@/lib/api";
+import { trackConversion } from "@/lib/google-ads";
 
 /* ─── Payment return / confirmation ───────────────────────────────────────────
    Where Flutterwave sends the customer back after the hosted checkout. Mobile-
@@ -40,6 +41,7 @@ export default function PaymentReturn({ reference }: { reference: string | null 
         const { payment_status } = await getPaymentStatus(reference);
         if (cancelled.current) return;
         if (payment_status === "paid") {
+          trackConversion("purchase", { transactionId: `paid-${reference}` });
           setPhase("paid");
           return;
         }

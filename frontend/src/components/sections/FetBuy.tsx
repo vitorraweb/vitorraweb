@@ -58,7 +58,8 @@ export function FetBuy({ availability }: { availability: FetAvailability | null 
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [optIn, setOptIn] = useState(false);
-  const [referredBy, setReferredBy] = useState("");
+  // A shared referral link (?ref=<order reference>) fills the field in for the friend.
+  const [referredBy, setReferredBy] = useState(() => (params.get("ref") ?? "").replace(/[^A-Za-z0-9 -]/g, "").slice(0, 40));
   const depositPerUnit = ONLINE_PAYMENTS_ENABLED ? availability?.deposit_ugx ?? 0 : 0;
   const offeredMonths = depositPerUnit > 0 ? availability?.pay_in_parts_months ?? 0 : 0;
   const [payment, setPayment] = useState<"deposit" | "parts" | "full">(depositPerUnit > 0 ? "deposit" : "full");
