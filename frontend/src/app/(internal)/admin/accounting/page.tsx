@@ -10,6 +10,7 @@ import { Stock } from "@/components/admin/FetStock";
 import { SendDocumentDialog } from "@/components/admin/SendDocument";
 import { ReceiptInbox } from "@/components/admin/ReceiptInbox";
 import { PettyCash } from "@/components/admin/PettyCash";
+import { GeneralReceipts } from "@/components/admin/GeneralReceipts";
 import { InvoiceReceipts, PaymentReceiptsRegister, RecordPaymentDialog } from "@/components/admin/PaymentReceipts";
 
 const CURRENCIES = ["UGX", "USD", "EUR"];
@@ -17,13 +18,13 @@ const money = (c: string, a: number) => (c === "UGX" ? `UGX ${a.toLocaleString()
 const cls = "w-full text-sm rounded-xl px-3 py-2 border outline-none focus:border-[var(--o-accent)]";
 const st = { borderColor: "rgba(0,0,0,0.12)", background: "var(--o-surface)", color: "var(--o-text)" } as const;
 
-type Tab = "overview" | "receipts" | "invoices" | "payments" | "petty" | "transactions" | "accounts" | "bills" | "budgets" | "recurring" | "stock";
+type Tab = "overview" | "receipts" | "invoices" | "payments" | "general" | "petty" | "transactions" | "accounts" | "bills" | "budgets" | "recurring" | "stock";
 
 export default function AccountingPage() {
   // ?tab= deep-links straight to a section (command palette, emails).
   const [tab, setTabState] = useState<Tab>(() => {
     const t = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("tab") : null;
-    return (t && ["overview", "receipts", "invoices", "payments", "petty", "transactions", "accounts", "bills", "budgets", "recurring", "stock"].includes(t) ? t : "overview") as Tab;
+    return (t && ["overview", "receipts", "invoices", "payments", "general", "petty", "transactions", "accounts", "bills", "budgets", "recurring", "stock"].includes(t) ? t : "overview") as Tab;
   });
   const setTab = (t: Tab) => {
     setTabState(t);
@@ -31,7 +32,7 @@ export default function AccountingPage() {
   };
   const canApprove = canAccess(auth.getUser(), { module: "accounting_approve" });
 
-  const tabs: [Tab, string][] = [["overview", "Overview"], ["receipts", "Receipts"], ["invoices", "Invoices"], ["payments", "Payment receipts"], ["petty", "Petty cash"], ["transactions", "Transactions"], ["accounts", "Accounts"], ["bills", "Bills"], ["budgets", "Budgets"], ["recurring", "Recurring"], ["stock", "Stock"]];
+  const tabs: [Tab, string][] = [["overview", "Overview"], ["receipts", "Receipts"], ["invoices", "Invoices"], ["payments", "Payment receipts"], ["general", "General receipts"], ["petty", "Petty cash"], ["transactions", "Transactions"], ["accounts", "Accounts"], ["bills", "Bills"], ["budgets", "Budgets"], ["recurring", "Recurring"], ["stock", "Stock"]];
 
   return (
     <div className="pb-12">
@@ -45,6 +46,7 @@ export default function AccountingPage() {
       {tab === "receipts" && <ReceiptInbox />}
       {tab === "invoices" && <Invoices canApprove={canApprove} />}
       {tab === "payments" && <PaymentReceiptsRegister />}
+      {tab === "general" && <GeneralReceipts />}
       {tab === "petty" && <PettyCash />}
       {tab === "transactions" && <Transactions canApprove={canApprove} />}
       {tab === "accounts" && <Accounts canApprove={canApprove} />}

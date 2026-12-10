@@ -669,6 +669,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::match(['put', 'patch'], '/petty-cash/{voucher}', [\App\Http\Controllers\Api\PettyCashController::class, 'update']);
             Route::post('/petty-cash/{voucher}/void', [\App\Http\Controllers\Api\PettyCashController::class, 'void']);
             Route::get('/petty-cash/{voucher}/pdf', [\App\Http\Controllers\Api\PettyCashController::class, 'pdf']);
+            // General receipts: money received from anyone, typed in, numbered VHL-0001…, printed to sign and stamp.
+            Route::get('/general-receipts', [\App\Http\Controllers\Api\GeneralReceiptController::class, 'index']);
+            Route::post('/general-receipts', [\App\Http\Controllers\Api\GeneralReceiptController::class, 'store']);
+            Route::match(['put', 'patch'], '/general-receipts/{receipt}', [\App\Http\Controllers\Api\GeneralReceiptController::class, 'update']);
+            Route::post('/general-receipts/{receipt}/void', [\App\Http\Controllers\Api\GeneralReceiptController::class, 'void']);
+            Route::get('/general-receipts/{receipt}/pdf', [\App\Http\Controllers\Api\GeneralReceiptController::class, 'pdf']);
             // Receipts issued for one invoice's payments.
             Route::get('/invoices/{invoice}/receipts', [PaymentReceiptController::class, 'forInvoice']);
             // FET stock overview — devices in/out per model, rolled up by week.
