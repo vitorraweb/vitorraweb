@@ -54,7 +54,7 @@ class MarketingDraftTest extends TestCase
     {
         $h = $this->key();
         $old = $this->postJson('/api/drafts/campaign', ['name' => 'v1', 'subject' => 's', 'paragraphs' => ['x']], $h)->json('data.id');
-        $mine = ProspectCampaign::create(['name' => 'staff draft', 'subject' => 's', 'body' => '', 'status' => 'draft', 'created_by' => \App\Models\User::create(['name' => 'S', 'email' => 's-'.uniqid().'@v.org', 'password' => 'x-'.uniqid(), 'role' => 'ops'])->id]);
+        $mine = ProspectCampaign::create(['name' => 'staff draft', 'subject' => 's', 'body' => '', 'status' => 'draft', 'created_by' => User::create(['name' => 'S', 'email' => 's-'.uniqid().'@v.org', 'password' => 'x-'.uniqid(), 'role' => 'ops'])->id]);
 
         $this->postJson('/api/drafts/campaign', ['name' => 'v2', 'subject' => 's', 'replaces' => [$old, $mine->id], 'sections' => [
             ['type' => 'text', 'text' => "Dear {name},\n\nHello."],
@@ -73,5 +73,27 @@ class MarketingDraftTest extends TestCase
         ]], $h)->assertCreated();
         $types = array_column(ProspectCampaign::where('name', 'v4')->first()->design['blocks'], 'type');
         $this->assertSame(['logo', 'divider', 'text', 'button', 'text', 'spacer'], $types);
+    }
+
+    public function test_a_draft_can_carry_a_full_design_cleaned_like_the_console(): void
+    {
+        $this->postJson('/api/drafts/campaign', ['name' => 'designed', 'subject' => 's', 'design' => ['blocks' => [
+            ['type' => 'logo', 'props' => ['width' => 90]],
+            ['type' => 'text', 'props' => ['background' => '#1E1E1E', 'html' => '<p onclick="x()">Hi <a href="https://wa.me/256740026294">WhatsApp</a><script>bad()</script></p>']],
+            ['type' => 'button', 'props' => ['label' => 'Call us', 'url' => 'tel:+256740026294', 'color' => '#C5B27A']],
+            ['type' => 'image', 'props' => ['src' => 'javascript:alert(1)']],
+        ]]], $this->key())->assertCreated();
+
+        $c = ProspectCampaign::where('name', 'designed')->first();
+        $this->assertSame('draft', $c->status);
+        $this->assertSame(['logo', 'text', 'button', 'image'], array_column($c->design['blocks'], 'type'));
+        $json = json_encode($c->design);
+        $this->assertStringContainsString('wa.me', $json);
+        $this->assertStringContainsString('tel:+256740026294', $json);
+        $this->assertStringNotContainsString('script', $json);
+        $this->assertStringNotContainsString('onclick', $json);
+        $this->assertStringNotContainsString('javascript:', $json);
+
+        $this->postJson('/api/drafts/campaign', ['name' => 'bad', 'subject' => 's', 'design' => ['blocks' => [['type' => 'iframe']]]], $this->key())->assertUnprocessable();
     }
 }

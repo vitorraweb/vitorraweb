@@ -51,9 +51,16 @@ class MarketingDraftController extends Controller
             'preheader' => ['nullable', 'string', 'max:200'],
             'product' => ['nullable', Rule::in(Prospect::PRODUCTS)],
             // Either plain paragraphs, or ordered sections mixing text, headings and our own photos.
-            'paragraphs' => ['required_without:sections', 'array', 'min:1', 'max:12'],
+            'paragraphs' => ['required_without_all:sections,design', 'array', 'min:1', 'max:12'],
             'paragraphs.*' => ['string', 'max:1200'],
-            'sections' => ['required_without:paragraphs', 'array', 'min:1', 'max:20'],
+            'sections' => ['required_without_all:paragraphs,design', 'array', 'min:1', 'max:20'],
+            // Or a whole designer layout (the console's own block format), cleaned by
+            // EmailDesigner::normalise exactly as when a person saves it in the console.
+            'design' => ['nullable', 'array'],
+            'design.settings' => ['nullable', 'array'],
+            'design.blocks' => ['required_with:design', 'array', 'min:1', 'max:60'],
+            'design.blocks.*.type' => ['required', Rule::in(EmailDesigner::BLOCK_TYPES)],
+            'design.blocks.*.props' => ['nullable', 'array'],
             'sections.*.type' => ['required', Rule::in(['heading', 'text', 'image', 'photo_text', 'button'])],
             'sections.*.text' => ['nullable', 'string', 'max:1200'],
             'sections.*.src' => ['nullable', 'string', 'max:300', 'regex:#^/[A-Za-z0-9/_\-.]+\.(jpe?g|png|webp)$#'],
@@ -83,7 +90,7 @@ class MarketingDraftController extends Controller
                     default => ['type' => 'text', 'props' => ['html' => $para((string) ($sec['text'] ?? '')), 'paddingY' => 12]],
                 };
             }
-        } else {
+        } elseif (! empty($data['paragraphs'])) {
             $blocks[] = ['type' => 'text', 'props' => ['html' => collect($data['paragraphs'])->map(fn ($p) => '<p>'.nl2br(e($p)).'</p>')->implode(''), 'paddingY' => 28]];
         }
         // The button goes at the end unless a section already placed it.
@@ -92,10 +99,14 @@ class MarketingDraftController extends Controller
         }
         $blocks[] = ['type' => 'spacer', 'props' => ['height' => 28]];
 
+        $design = ! empty($data['design'])
+            ? ['settings' => ($data['design']['settings'] ?? []) + ['canvas' => '#F2F2F2', 'background' => '#FFFFFF', 'font' => 'arial'], 'blocks' => $data['design']['blocks']]
+            : ['settings' => ['canvas' => '#F2F2F2', 'background' => '#FFFFFF', 'font' => 'arial'], 'blocks' => $blocks];
+
         $c = ProspectCampaign::create([
             'name' => $data['name'], 'subject' => $data['subject'], 'preheader' => $data['preheader'] ?? null,
             'product' => $data['product'] ?? null, 'body' => '',
-            'design' => EmailDesigner::normalise(['settings' => ['canvas' => '#F2F2F2', 'background' => '#FFFFFF', 'font' => 'arial'], 'blocks' => $blocks], 'u'.$request->user()->id),
+            'design' => EmailDesigner::normalise($design, 'u'.$request->user()->id),
             'skip_avoid' => true, 'status' => 'draft', 'created_by' => $request->user()->id,
         ]);
         Audit::log('marketing.draft_campaign', "Claude added a campaign draft: {$c->name}");
