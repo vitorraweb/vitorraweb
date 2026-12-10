@@ -121,7 +121,7 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
           <fieldset>
             <legend className="t-label text-ink-muted mb-2">Collection</legend>
             <div className="grid gap-2">
-              {([["collect", "Collect from our office", "Padre Pio House, Plot 32, Lumumba Avenue, Kampala. We call you when your order is ready."], ["quote", "Deliver to me", "We call with a delivery price first. Delivery is charged separately."]] as const).map(([k, t, b]) => (
+              {([["collect", "Collect from our office", "Padre Pio House, Plot 32, Lumumba Avenue, Kampala. We import your order and call you when it arrives, usually within 1–2 weeks."], ["quote", "Deliver to me", "We call with a delivery price first. Delivery is charged separately."]] as const).map(([k, t, b]) => (
                 <label key={k} className={`cursor-pointer rounded-frame border p-4 ${delivery === k ? "border-ink bg-paper ring-1 ring-ink" : "border-line bg-paper hover:border-ink"}`}>
                   <input type="radio" name="delivery" value={k} checked={delivery === k} onChange={() => setDelivery(k)} className="sr-only" />
                   <span className="block text-ink font-medium">{t}</span>

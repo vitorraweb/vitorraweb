@@ -111,7 +111,7 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
                     {price ? (
                       <>
                         <p className="font-numeric text-[1.5rem] font-semibold leading-none tracking-[-0.02em] text-ink">{ugx(price)}</p>
-                        <p className="t-small text-ink-muted mt-1.5">VAT included · collect at our office</p>
+                        <p className="t-small text-ink-muted mt-1.5">VAT included · ready in 1–2 weeks</p>
                       </>
                     ) : (
                       <p className="t-small text-ink-muted">Price on request</p>
@@ -138,7 +138,7 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
             {matches.length - shown.length} more {ah == null ? "in this type. Pick the Ah to narrow it down, or" : "match."} <a href="#varta-range" className="q-link">see the full range</a>.
           </p>
         )}
-        <p className="t-small text-ink-muted mt-4">Check that the case code and size match your old battery. We confirm the type before you collect.</p>
+        <p className="t-small text-ink-muted mt-4">Check that the case code and size match your old battery. We confirm the type before we order it in for you.</p>
       </div>
 
       {/* Ready to buy today: every priced model, one tap from paying */}

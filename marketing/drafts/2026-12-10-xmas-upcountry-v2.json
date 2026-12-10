@@ -3,7 +3,7 @@
   {
    "name": "Xmas upcountry 1 of 4 (send Thu 11 Dec): battery",
    "subject": "Eh! Ssekukkulu is here. Is your battery ready for the village?",
-   "preheader": "Before you go to see jjajja, check the battery. Find yours in two taps, pay on MoMo.",
+   "preheader": "Before you go to see jjajja, check the battery. Order early: we import genuine Varta for you in about 1–2 weeks.",
    "design": {
     "settings": {
      "canvas": "#F2F2F2",
@@ -42,7 +42,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<p>Hello {name}, oli otya? We hope the year has been kind to you.</p><p>Eh, December has come quickly! Very soon everyone will be packing the car with the bags, the gifts for jjajja and the children, and heading home for Christmas. Masaka side, Mbale side, Gulu side, wherever home is.</p><p>The last thing you want is the car refusing to start in Lukaya, with the whole family waiting by the road. Bambi! Let us sort that out before you travel.</p>",
+       "html": "<p>Hello {name}, oli otya? We hope the year has been kind to you.</p><p>Eh, December has come quickly! Very soon everyone will be packing the car with the bags, the gifts for jjajja and the children, and heading home for Christmas. Masaka side, Mbale side, Gulu side, wherever home is.</p><p>The last thing you want is the car refusing to start in Lukaya, with the whole family waiting by the road. Bambi! So order early: we import each battery for you, and it is usually ready in 1–2 weeks.</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -162,7 +162,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/smartphone-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pay on MTN MoMo, Airtel Money or card</b><br>Right from your phone.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/map-pin-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pick it from our office</b><br>Padre Pio House, Plot 32, Lumumba Avenue, Kampala.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/shield-check-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">We confirm the size with you first</b><br>Before you pick it, so it fits the first time.</td></tr></table>",
+       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/smartphone-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Pay on MTN MoMo, Airtel Money or card</b><br>Right from your phone.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/shield-check-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">Genuine Varta, imported for you</b><br>We order it in after you pay, usually ready in 1–2 weeks.</td></tr><tr><td width=\"56\" style=\"width:56px;padding:6px 12px 6px 0;vertical-align:top;\"><img src=\"https://vitorra.org/email/xmas/icons/map-pin-gold.png\" width=\"44\" height=\"44\" alt=\"\" style=\"display:block;width:44px;height:44px;border:0;\"></td><td style=\"padding:6px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45;color:#454545;\"><b style=\"color:#1E1E1E;\">We call you to pick it</b><br>From our office at Padre Pio House, Plot 32, Lumumba Avenue, Kampala.</td></tr></table>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -216,14 +216,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
@@ -411,20 +411,20 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
    "name": "Xmas upcountry 3 of 4 (send Mon 22 Dec): last date. FILL IN BOTH [DATE]s BEFORE TESTING",
    "subject": "Kindly note: our last fittings before Christmas",
-   "preheader": "Order by [DATE] to have your battery or Fuel Eco Tech before the holiday.",
+   "preheader": "Fuel Eco Tech fittings until [DATE]. Battery orders are imported and take about 1–2 weeks.",
    "design": {
     "settings": {
      "canvas": "#F2F2F2",
@@ -453,7 +453,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<p>Hello {name},</p><p>A quick reminder before the holiday. Our team is also going home for Christmas, so kindly take note of these dates if you want your battery or Fuel Eco Tech before you travel.</p>",
+       "html": "<p>Hello {name},</p><p>A quick reminder before the holiday. Our team is also going home for Christmas, so kindly take note of these dates. Fuel Eco Tech can still be fitted before you travel. Batteries are imported to order and take about 1–2 weeks, so a battery ordered now will be ready soon after the holiday.</p>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -481,7 +481,7 @@
      {
       "type": "heading",
       "props": {
-       "text": "Sort it out before you travel",
+       "text": "Before we close for the holiday",
        "size": 22,
        "color": "#1E1E1E",
        "align": "left",
@@ -494,7 +494,7 @@
      {
       "type": "text",
       "props": {
-       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"50%\" style=\"width:50%;padding:6px;vertical-align:top;\"><a href=\"https://vitorra.org/products/varta-batteries?utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=3-battery#varta-finder\" style=\"display:block;text-decoration:none;background:#FFFFFF;border:1px solid #E8E1CF;border-radius:14px;overflow:hidden;\"><img src=\"https://vitorra.org/email/xmas/varta-blue.jpg\" width=\"248\" alt=\"A Varta Blue Dynamic car battery\" style=\"display:block;width:100%;height:auto;border:0;\"><span style=\"display:block;padding:12px 14px 4px;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:bold;color:#1E1E1E;\">Varta battery</span><span style=\"display:block;padding:0 14px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#454545;\">Find yours by vehicle, pay online, pick it from Lumumba Avenue.</span><span style=\"display:block;margin:0 14px 14px;background:#C5B27A;color:#1E1E1E;border-radius:30px;padding:9px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;\">Find my battery</span></a></td><td width=\"50%\" style=\"width:50%;padding:6px;vertical-align:top;\"><a href=\"https://vitorra.org/products/fuel-eco-tech/buy?utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=3-fet\" style=\"display:block;text-decoration:none;background:#FFFFFF;border:1px solid #E8E1CF;border-radius:14px;overflow:hidden;\"><img src=\"https://vitorra.org/email/xmas/fet-square.jpg\" width=\"248\" alt=\"A Fuel Eco Tech device\" style=\"display:block;width:100%;height:auto;border:0;\"><span style=\"display:block;padding:12px 14px 4px;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:bold;color:#1E1E1E;\">Fuel Eco Tech</span><span style=\"display:block;padding:0 14px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#454545;\">UGX 200,000 today, the rest over 3 months. We call you to book the fitting.</span><span style=\"display:block;margin:0 14px 14px;background:#C5B27A;color:#1E1E1E;border-radius:30px;padding:9px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;\">Book my fitting</span></a></td></tr></table>",
+       "html": "<table width=\"100%\" style=\"width:100%;border-collapse:collapse;\"><tr><td width=\"50%\" style=\"width:50%;padding:6px;vertical-align:top;\"><a href=\"https://vitorra.org/products/varta-batteries?utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=3-battery#varta-finder\" style=\"display:block;text-decoration:none;background:#FFFFFF;border:1px solid #E8E1CF;border-radius:14px;overflow:hidden;\"><img src=\"https://vitorra.org/email/xmas/varta-blue.jpg\" width=\"248\" alt=\"A Varta Blue Dynamic car battery\" style=\"display:block;width:100%;height:auto;border:0;\"><span style=\"display:block;padding:12px 14px 4px;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:bold;color:#1E1E1E;\">Varta battery</span><span style=\"display:block;padding:0 14px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#454545;\">Pay online before we close. We import it and call you when it arrives, usually 1–2 weeks.</span><span style=\"display:block;margin:0 14px 14px;background:#C5B27A;color:#1E1E1E;border-radius:30px;padding:9px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;\">Find my battery</span></a></td><td width=\"50%\" style=\"width:50%;padding:6px;vertical-align:top;\"><a href=\"https://vitorra.org/products/fuel-eco-tech/buy?utm_source=email&utm_medium=email&utm_campaign=xmas-upcountry&utm_content=3-fet\" style=\"display:block;text-decoration:none;background:#FFFFFF;border:1px solid #E8E1CF;border-radius:14px;overflow:hidden;\"><img src=\"https://vitorra.org/email/xmas/fet-square.jpg\" width=\"248\" alt=\"A Fuel Eco Tech device\" style=\"display:block;width:100%;height:auto;border:0;\"><span style=\"display:block;padding:12px 14px 4px;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:bold;color:#1E1E1E;\">Fuel Eco Tech</span><span style=\"display:block;padding:0 14px 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#454545;\">UGX 200,000 today, the rest over 3 months. We call you to book the fitting.</span><span style=\"display:block;margin:0 14px 14px;background:#C5B27A;color:#1E1E1E;border-radius:30px;padding:9px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;\">Book my fitting</span></a></td></tr></table>",
        "size": 16,
        "align": "left",
        "lineHeight": 1.6,
@@ -546,14 +546,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
@@ -690,14 +690,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
@@ -826,14 +826,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
@@ -938,14 +938,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
@@ -1050,14 +1050,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   },
   {
@@ -1152,14 +1152,14 @@
     ]
    },
    "replaces": [
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
    ]
   }
  ]

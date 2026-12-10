@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: "Varta car batteries for garages, fleets and dealers",
-    description: "Find the right Varta battery for your vehicle in two taps, pay with MTN MoMo, Airtel Money or card, and collect from our office on Lumumba Avenue, Kampala. Trade quotes for garages and fleets.",
+    description: "Find the right Varta battery for your vehicle in two taps, pay with MTN MoMo, Airtel Money or card. We import it for you and call you to collect it from our office on Lumumba Avenue, Kampala, usually within 1–2 weeks. Trade quotes for garages and fleets.",
     alternates: localeAlternates(locale, "/products/varta-batteries"),
     robots: VARTA_LIVE ? undefined : { index: false, follow: false },
   };
@@ -51,11 +51,11 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             <div className="lg:col-span-6">
               <Image src="/varta/logo.webp" alt="VARTA" width={640} height={129} priority className="h-9 w-auto mb-8 q-rise" />
               <Heading as="h1" size="h1" id="varta-title" className="text-ink max-w-[34rem] q-rise">
-                {priced > 0 ? "The right Varta battery. Pay online, collect in Kampala." : "The right Varta battery, quoted for your workshop or fleet."}
+                {priced > 0 ? "The right Varta battery, imported for you. Pay online, collect in Kampala." : "The right Varta battery, quoted for your workshop or fleet."}
               </Heading>
               <Text size="lead" className="mt-6 max-w-[32rem] q-rise">
                 {priced > 0
-                  ? "Tell us what you drive and the Ah on your old battery. We show the matching Varta and its price. Pay with MTN MoMo, Airtel Money or card."
+                  ? "Tell us what you drive and the Ah on your old battery. We show the matching Varta and its price. Pay with MTN MoMo, Airtel Money or card, and we import it to order, usually ready in 1–2 weeks."
                   : "Choose from the Varta range by type, capacity and size. Build your list, send it, and we reply with a written quote."}
               </Text>
               <div className="mt-10 flex flex-wrap gap-3 q-rise">
@@ -85,10 +85,10 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
           facts={
             priced > 0
               ? [
-                  { k: "Genuine", v: "Varta, from the distributor" },
+                  { k: "Genuine", v: "Varta, imported to order" },
                   { k: "Pay", v: "MTN MoMo, Airtel Money or card" },
+                  { k: "Ready in", v: "About 1–2 weeks, we call you" },
                   { k: "Collect", v: "Our office, Lumumba Avenue" },
-                  { k: "Fit", v: "Type checked before you collect" },
                 ]
               : [
                   { k: "In the range", v: `${VARTA_FACTS.models} models` },
@@ -103,7 +103,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         {priced > 0 && (
           <Section tone="deep" id="varta-finder" aria-labelledby="varta-finder-title">
             <Container>
-              <SectionHead id="varta-finder-title" label="Find my battery" title="Two taps to the right battery." body="Prices include VAT and are for collection from our office at Padre Pio House, Lumumba Avenue, Kampala." className="mb-10 sm:mb-14" />
+              <SectionHead id="varta-finder-title" label="Find my battery" title="Two taps to the right battery." body="Prices include VAT and are for collection from our office at Padre Pio House, Lumumba Avenue, Kampala. Each battery is imported to order and is usually ready in 1–2 weeks." className="mb-10 sm:mb-14" />
               <VartaFinder prices={prices} />
             </Container>
           </Section>
@@ -136,7 +136,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
         {/* ══ Range ═════════════════════════════════════════════════════════ */}
         <Section tone={priced > 0 ? "paper" : "deep"} rule={priced > 0} id="varta-range" aria-labelledby="varta-range-title">
           <Container>
-            <SectionHead id="varta-range-title" label="The range" title={priced > 0 ? "The full range." : "Find a model and add it to your quote."} body={priced > 0 ? "Sizes and capacities are from the supplier's list. Prices include VAT and are for collection from our office at Padre Pio House, Lumumba Avenue, Kampala." : "Sizes and capacities are from the supplier's list. We confirm price, availability and delivery in your quote."} className="mb-10 sm:mb-14" />
+            <SectionHead id="varta-range-title" label="The range" title={priced > 0 ? "The full range." : "Find a model and add it to your quote."} body={priced > 0 ? "Sizes and capacities are from the supplier's list. Prices include VAT and are for collection from our office at Padre Pio House, Lumumba Avenue, Kampala, usually 1–2 weeks after you order." : "Sizes and capacities are from the supplier's list. We confirm price, availability and delivery in your quote."} className="mb-10 sm:mb-14" />
             <VartaRange prices={prices} />
           </Container>
         </Section>
@@ -162,7 +162,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             <ol className="grid gap-px bg-line md:grid-cols-3 border border-line">
               {[
                 ...(priced > 0
-                  ? [["You choose", "Pick models and quantities above, or tell us the vehicle."], ["You pay or ask", "Pay online where a price is shown, or send your list for a written quote."], ["You collect", "We call when your order is ready to collect at our office on Lumumba Avenue."]]
+                  ? [["You choose", "Pick models and quantities above, or tell us the vehicle."], ["You pay or ask", "Pay online where a price is shown, or send your list for a written quote."], ["We import, you collect", "We order your battery in, usually 1–2 weeks, and call you to collect it at our office on Lumumba Avenue."]]
                   : [["You choose", "Pick models and quantities above, or tell us the vehicle."], ["We quote", "We reply in writing with price, availability and delivery."], ["You decide", "You approve the quote before anything is ordered."]]),
               ].map(([t, b], i) => (
                 <li key={t} className="bg-paper p-6 sm:p-8">

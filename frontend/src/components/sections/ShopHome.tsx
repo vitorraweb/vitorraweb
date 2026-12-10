@@ -117,7 +117,7 @@ export function ShopHome({
                 label="Varta Batteries"
                 title="Start first time, every morning."
                 price={vartaFrom ? `From ${formatUgx(vartaFrom)}, VAT included` : "115 models · price on request"}
-                note={<span className="t-small text-ink-muted">Collect at our Lumumba Avenue office</span>}
+                note={<span className="t-small text-ink-muted">Imported to order · ready in 1–2 weeks</span>}
                 cta="Find my battery"
               />
             )}
@@ -146,7 +146,7 @@ export function ShopHome({
               {[
                 ["Choose", "Pick your vehicle or battery size. The price you see is what you pay. Fuel Eco Tech includes fitting."],
                 ["Pay", deposit > 0 ? `Full price, or a refundable ${formatUgx(deposit)} deposit${months > 0 ? ` and ${months} monthly instalments, no extra charge` : ""}. MTN MoMo, Airtel Money or card.` : "MTN MoMo, Airtel Money or card, on a secure Flutterwave page."],
-                ["Drive", "We fit your device on the day you booked, or call you when your battery is ready to collect."],
+                ["Drive", "We fit your device on the day you booked, or call you when your imported battery arrives, usually within 1–2 weeks."],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-4">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-paper font-semibold font-numeric">{i + 1}</span>
@@ -215,7 +215,7 @@ export function ShopHome({
                 ...(deposit > 0 ? [{ q: "Can I get my deposit back?", a: `Yes. The ${formatUgx(deposit)} deposit is refundable until your device is fitted.` }] : []),
                 ...(months > 0 ? [{ q: "Can I pay in instalments?", a: `Yes, for one or two vehicles: the deposit now, then ${months} equal monthly instalments, starting a month after fitting, with no extra charge. The device remains ours until the last instalment.` }] : []),
                 { q: "How do I pay?", a: "With MTN MoMo, Airtel Money or card, on a secure Flutterwave page. You get a receipt by email." },
-                ...(VARTA_ENABLED ? [{ q: "Do you supply batteries to fleets and garages?", a: "Yes. Single batteries can be bought online and collected at our Lumumba Avenue office. For larger quantities, send your list from the Varta page for a trade quote." }] : []),
+                ...(VARTA_ENABLED ? [{ q: "Do you supply batteries to fleets and garages?", a: "Yes. Single batteries can be bought online; we import them to order and you collect them at our Lumumba Avenue office, usually within 1–2 weeks. For larger quantities, send your list from the Varta page for a trade quote." }] : []),
               ]}
             />
           </div>

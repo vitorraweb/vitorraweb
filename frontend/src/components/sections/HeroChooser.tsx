@@ -202,7 +202,7 @@ function BatteryPanel({ batteries, prices }: { batteries: typeof VARTA_MODELS; p
         <ArrowRight className="size-4" aria-hidden="true" />
       </button>
       <p className="t-small text-ink-muted mt-3 text-center">
-        Collect at our Lumumba Avenue office · <Link href="/products/varta-batteries#varta-finder" className="q-link">Not sure of the size?</Link>
+        Imported to order, ready in 1–2 weeks · <Link href="/products/varta-batteries#varta-finder" className="q-link">Not sure of the size?</Link>
       </p>
 
       {checkout && (

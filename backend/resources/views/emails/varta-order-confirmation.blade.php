@@ -18,8 +18,9 @@ Your batteries
 Total:  {{ $order->money($order->total) }}
 
 @if (($order->shipping_address['method'] ?? 'collect') === 'collect')
-Collection: from our Kampala store (ex-works). We will call you when your
-batteries are ready to collect.
+Collection: from our office on Lumumba Avenue, Kampala. We import your
+batteries to order and will call you when they arrive, usually within
+1–2 weeks.
 @else
 Delivery: we will call you with a delivery price to {{ $order->shipping_address['line1'] ?? 'your address' }}.
 Delivery is charged separately.

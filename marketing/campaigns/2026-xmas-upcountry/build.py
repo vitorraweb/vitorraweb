@@ -193,7 +193,7 @@ def email_battery():
     return {
         "name": "Xmas upcountry 1 of 4 (send Thu 11 Dec): battery",
         "subject": "Eh! Ssekukkulu is here. Is your battery ready for the village?",
-        "preheader": "Before you go to see jjajja, check the battery. Find yours in two taps, pay on MoMo.",
+        "preheader": "Before you go to see jjajja, check the battery. Order early: we import genuine Varta for you in about 1–2 weeks.",
         "design": {"settings": {"canvas": "#F2F2F2", "background": "#FFFFFF", "font": "arial"}, "blocks": [
             logo(),
             strip("xmas-strip.png", "Ssekukkulu Ennungi! Merry Christmas from all of us at Vitorra"),
@@ -201,7 +201,7 @@ def email_battery():
             text("<p>Hello {name}, oli otya? We hope the year has been kind to you.</p>"
                  "<p>Eh, December has come quickly! Very soon everyone will be packing the car with the bags, the gifts for jjajja and the children, "
                  "and heading home for Christmas. Masaka side, Mbale side, Gulu side, wherever home is.</p>"
-                 "<p>The last thing you want is the car refusing to start in Lukaya, with the whole family waiting by the road. Bambi! Let us sort that out before you travel.</p>", py=18),
+                 "<p>The last thing you want is the car refusing to start in Lukaya, with the whole family waiting by the road. Bambi! So order early: we import each battery for you, and it is usually ready in 1–2 weeks.</p>", py=18),
             star_divider(),
             heading("Is your battery getting tired?", 22),
             text(icon_rows([
@@ -223,8 +223,8 @@ def email_battery():
             heading("No need to move up and down", 22),
             text(icon_rows([
                 ("smartphone-gold", "Pay on MTN MoMo, Airtel Money or card", "Right from your phone."),
-                ("map-pin-gold", "Pick it from our office", "Padre Pio House, Plot 32, Lumumba Avenue, Kampala."),
-                ("shield-check-gold", "We confirm the size with you first", "Before you pick it, so it fits the first time."),
+                ("shield-check-gold", "Genuine Varta, imported for you", "We order it in after you pay, usually ready in 1–2 weeks."),
+                ("map-pin-gold", "We call you to pick it", "From our office at Padre Pio House, Plot 32, Lumumba Avenue, Kampala."),
             ]), py=4),
             star_divider(),
             text("<p style=\"margin:0 0 10px;\"><b>Not sure of the size?</b> Just snap your old battery and send us the photo on WhatsApp. We shall tell you which one fits, kale?</p>", py=6),
@@ -286,7 +286,7 @@ def email_lastdate():
         f'<span style="display:block;padding:0 14px 10px;font-family:{FONT};font-size:13px;line-height:1.45;color:#454545;">{line}</span>'
         f'<span style="display:block;margin:0 14px 14px;background:{GOLD};color:{INK};border-radius:30px;padding:9px;text-align:center;font-family:{FONT};font-size:14px;font-weight:bold;">{label}</span></a></td>')
     cards = ('<table width="100%" style="width:100%;border-collapse:collapse;"><tr>'
-             + card("varta-blue.jpg", "A Varta Blue Dynamic car battery", "Varta battery", "Find yours by vehicle, pay online, pick it from Lumumba Avenue.", "Find my battery", finder)
+             + card("varta-blue.jpg", "A Varta Blue Dynamic car battery", "Varta battery", "Pay online before we close. We import it and call you when it arrives, usually 1–2 weeks.", "Find my battery", finder)
              + card("fet-square.jpg", "A Fuel Eco Tech device", "Fuel Eco Tech", "UGX 200,000 today, the rest over 3 months. We call you to book the fitting.", "Book my fitting", buy)
              + "</tr></table>")
     date_card = (
@@ -302,15 +302,15 @@ def email_lastdate():
     return {
         "name": "Xmas upcountry 3 of 4 (send Mon 22 Dec): last date. FILL IN BOTH [DATE]s BEFORE TESTING",
         "subject": "Kindly note: our last fittings before Christmas",
-        "preheader": "Order by [DATE] to have your battery or Fuel Eco Tech before the holiday.",
+        "preheader": "Fuel Eco Tech fittings until [DATE]. Battery orders are imported and take about 1–2 weeks.",
         "design": {"settings": {"canvas": "#F2F2F2", "background": "#FFFFFF", "font": "arial"}, "blocks": [
             logo(),
             hero("hero-lastdate.jpg", "Last fittings and collections before Christmas.", buy),
-            text("<p>Hello {name},</p><p>A quick reminder before the holiday. Our team is also going home for Christmas, so kindly take note of these dates "
-                 "if you want your battery or Fuel Eco Tech before you travel.</p>", py=18),
+            text("<p>Hello {name},</p><p>A quick reminder before the holiday. Our team is also going home for Christmas, so kindly take note of these dates. "
+                 "Fuel Eco Tech can still be fitted before you travel. Batteries are imported to order and take about 1–2 weeks, so a battery ordered now will be ready soon after the holiday.</p>", py=18),
             text(date_card, py=2, px=26),
             spacer(10),
-            heading("Sort it out before you travel", 22, bg=LIFT, py=16),
+            heading("Before we close for the holiday", 22, bg=LIFT, py=16),
             text(cards, bg=LIFT, py=4, px=26),
             spacer(14, bg=LIFT),
             text("<p style=\"margin:0 0 10px;\">Prefer to talk to a person? Call us or send a WhatsApp, we are around until the last day.</p>", py=12, align="center"),
@@ -459,7 +459,7 @@ def fleets():
 campaigns = [email_battery(), email_fuel(), email_lastdate(), email_parts(), email_referral(), *fleets()]
 for c in campaigns:
     assert len(c["design"]["blocks"]) <= 60, c["name"]
-    c["replaces"] = list(range(26, 34))
+    c["replaces"] = list(range(34, 42))
 out = ROOT + "/marketing/drafts/2026-12-10-xmas-upcountry-v2.json"
 json.dump({"campaigns": campaigns}, open(out, "w"), indent=1, ensure_ascii=False)
 print("wrote", out, len(campaigns), "campaigns")
