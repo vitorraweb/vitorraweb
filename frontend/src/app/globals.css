@@ -1708,18 +1708,19 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
 }
 
 /* ─── Christmas (components/season/Festive, lib/season) ───────────────────────
-   Decorative and slow: twinkling lights (opacity only), a car driving the
-   road at a constant speed, and a gentle drift on the story photos. All of it
+   Decorative and slow: twinkling lights (opacity only), soft light circles
+   drifting on the gift, and its tag swinging a few degrees. The road's car
+   moves only when a stop is chosen (RoadStory, a transition). All of it
    stops under reduced motion; nothing here carries information.            */
 @keyframes xmas-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
 @keyframes xmas-glow    { from { opacity: 0.1; }  to { opacity: 0.65; } }
-@keyframes xmas-drive   { from { transform: translateX(-2rem); } to { transform: translateX(100%); } }
-@keyframes xmas-drift   { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes xmas-float   { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(6px, -14px, 0); } }
+@keyframes xmas-swing   { from { transform: rotate(-7deg); } to { transform: rotate(-2deg); } }
 .xmas-bulb  { animation: xmas-twinkle 2.6s ease-in-out infinite alternate; }
 .xmas-glow  { animation: xmas-glow 2.6s ease-in-out infinite alternate; }
-.xmas-drive { animation: xmas-drive 16s linear infinite; }
-.xmas-drift { animation: xmas-drift 18s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+.xmas-float { animation: xmas-float 7s ease-in-out infinite alternate; }
+.xmas-swing { animation: xmas-swing 3.2s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb, .xmas-glow, .xmas-drive, .xmas-drift { animation: none; }
-  .xmas-drive { transform: translateX(0.75rem); }
+  .xmas-bulb, .xmas-glow, .xmas-float, .xmas-swing { animation: none; }
+  .xmas-swing { transform: rotate(-4deg); }
 }
