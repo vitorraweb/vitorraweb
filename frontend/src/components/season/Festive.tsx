@@ -11,45 +11,10 @@ import { RoadStory, type RoadStop } from "@/components/season/RoadStory";
 /* ─── Christmas on the shop front (lib/season decides when) ───────────────────
    The site's own language stays in charge: paper cards with 28px corners,
    gold labels, black pill buttons, photos with the house grade, TiltCard
-   for the one object worth touching. The season adds a slim ink bar with
-   tiny lights, fairy lights over the hero, an interactive road for the
-   trip home and a gift for the referral. Every offer is a real one
+   for the one object worth touching. The season adds a slim ink bar, an
+   interactive road for the trip home and a gift for the referral. Every offer is a real one
    (planning/12); no countdowns, no invented stock. Decorative motion is CSS
    and stops under reduced motion (globals.css "Christmas").                 */
-
-const BULB_COLOURS = ["#C62828", "#E6C65C", "#2E7D32", "#FFF1CC"];
-
-/** A string of fairy lights in three swags, for the top of a hero. Decorative. */
-export function FairyLights({ className = "" }: { className?: string }) {
-  const swags = 3, perSwag = 8, w = 1200, sag = 34;
-  const bulbs: { x: number; y: number; c: string; d: number }[] = [];
-  for (let s = 0; s < swags; s++) {
-    const x0 = (s * w) / swags, x1 = ((s + 1) * w) / swags, xm = (x0 + x1) / 2;
-    for (let k = 1; k <= perSwag; k++) {
-      const t = k / (perSwag + 1);
-      const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * xm + t * t * x1;
-      const y = (1 - t) ** 2 * 6 + 2 * (1 - t) * t * (6 + sag * 2) + t * t * 6;
-      const i = s * perSwag + k;
-      bulbs.push({ x, y, c: BULB_COLOURS[i % 4], d: ((i * 37) % 23) / 10 });
-    }
-  }
-  return (
-    <svg aria-hidden="true" viewBox={`0 0 ${w} 110`} preserveAspectRatio="xMidYMin slice" className={`pointer-events-none h-[72px] w-full sm:h-[88px] ${className}`}>
-      {Array.from({ length: swags }, (_, s) => {
-        const x0 = (s * w) / swags, x1 = ((s + 1) * w) / swags;
-        return <path key={s} d={`M${x0},6 Q${(x0 + x1) / 2},${6 + sag * 2} ${x1},6`} stroke="#3A3A35" strokeWidth="2" fill="none" />;
-      })}
-      {bulbs.map((b, i) => (
-        <g key={i}>
-          <circle cx={b.x} cy={b.y + 15} r="11" fill={b.c} className="xmas-glow" style={{ animationDelay: `${b.d}s`, filter: "blur(3px)" }} />
-          <rect x={b.x - 3} y={b.y} width="6" height="5" rx="1" fill="#46463F" />
-          <ellipse cx={b.x} cy={b.y + 14} rx="5" ry="8" fill={b.c} className="xmas-bulb" style={{ animationDelay: `${b.d}s` }} />
-          <ellipse cx={b.x - 1.8} cy={b.y + 11} rx="1.3" ry="2.6" fill="#FFFFFF" opacity="0.6" />
-        </g>
-      ))}
-    </svg>
-  );
-}
 
 /** The season bar under the header: short offers, one at a time. */
 export function FestiveRibbon({ deposit, months, varta }: { deposit: number; months: number; varta: boolean }) {

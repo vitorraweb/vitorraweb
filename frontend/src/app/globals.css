@@ -1708,19 +1708,14 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
 }
 
 /* ─── Christmas (components/season/Festive, lib/season) ───────────────────────
-   Decorative and slow: twinkling lights (opacity only), soft light circles
-   drifting on the gift, and its tag swinging a few degrees. The road's car
+   Decorative and slow: soft light circles drifting on the gift, and its tag swinging a few degrees. The road's car
    moves only when a stop is chosen (RoadStory, a transition). All of it
    stops under reduced motion; nothing here carries information.            */
-@keyframes xmas-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
-@keyframes xmas-glow    { from { opacity: 0.1; }  to { opacity: 0.65; } }
 @keyframes xmas-float   { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(6px, -14px, 0); } }
 @keyframes xmas-swing   { from { transform: rotate(-7deg); } to { transform: rotate(-2deg); } }
-.xmas-bulb  { animation: xmas-twinkle 2.6s ease-in-out infinite alternate; }
-.xmas-glow  { animation: xmas-glow 2.6s ease-in-out infinite alternate; }
 .xmas-float { animation: xmas-float 7s ease-in-out infinite alternate; }
 .xmas-swing { animation: xmas-swing 3.2s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb, .xmas-glow, .xmas-float, .xmas-swing { animation: none; }
+  .xmas-float, .xmas-swing { animation: none; }
   .xmas-swing { transform: rotate(-4deg); }
 }

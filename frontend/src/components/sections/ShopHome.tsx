@@ -12,7 +12,7 @@ import type { FetAvailability } from "@/lib/fet-availability";
 import type { PublicReviews } from "@/lib/api";
 import { Faq } from "@/components/ui/faq";
 import { isChristmas } from "@/lib/season";
-import { ChristmasRoad, FairyLights, FestiveOffers, FestiveRibbon } from "@/components/season/Festive";
+import { ChristmasRoad, FestiveOffers, FestiveRibbon } from "@/components/season/Festive";
 
 /* ─── The home page as a shop front ───────────────────────────────────────────
    Shown when NEXT_PUBLIC_DIGITAL_SALES is on (planning/11–12). Product-commerce
@@ -56,8 +56,7 @@ export function ShopHome({
         </div>
       )}
       <section aria-labelledby="shop-hero" className="relative isolate">
-        {xmas && <FairyLights className="absolute inset-x-0 top-0 -z-10" />}
-        <Container className={`grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 items-center pb-10 lg:pb-14 ${xmas ? "pt-20 sm:pt-24 lg:pt-24" : "pt-28 sm:pt-32 lg:pt-40"}`}>
+        <Container className={`grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 items-center pb-10 lg:pb-14 ${xmas ? "pt-10 sm:pt-12 lg:pt-16" : "pt-28 sm:pt-32 lg:pt-40"}`}>
           <div className="lg:col-span-7 q-rise">
             <div className="flex flex-wrap gap-2">
               {xmas && (

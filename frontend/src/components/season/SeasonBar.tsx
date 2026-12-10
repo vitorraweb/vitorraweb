@@ -9,11 +9,9 @@ import { Container } from "@/components/system";
    One short message at a time, so the bar never crowds: the greeting on the
    left, an offer in the middle that crossfades every few seconds (paused on
    hover or focus, and not at all under reduced motion), dots to pick one.
-   A string of tiny lights runs along the bottom edge.                      */
+   A gold hairline finishes the bottom edge.                      */
 
 export type SeasonOffer = { label: string; href: string };
-
-const LIGHTS = ["#E6C65C", "#C62828", "#F3F1EC", "#2E7D32"];
 
 export function SeasonBar({ offers }: { offers: SeasonOffer[] }) {
   const [active, setActive] = useState(0);
@@ -73,12 +71,7 @@ export function SeasonBar({ offers }: { offers: SeasonOffer[] }) {
           </div>
         )}
       </Container>
-      {/* Tiny lights along the bottom edge. Decorative. */}
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-[3px] items-center justify-between overflow-hidden px-2 opacity-90">
-        {Array.from({ length: 48 }, (_, i) => (
-          <span key={i} className="xmas-bulb block size-[3px] rounded-full" style={{ background: LIGHTS[i % 4], animationDelay: `${((i * 29) % 26) / 10}s` }} />
-        ))}
-      </div>
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgba(197,178,122,0.55),transparent)]" />
     </aside>
   );
 }
