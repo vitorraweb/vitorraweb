@@ -1,4 +1,5 @@
 import { VARTA_MODELS, type VartaSeriesId } from "@/lib/varta-range";
+import { PAY_METHODS } from "@/lib/config";
 
 /* Wording for the Varta page. Every product statement below comes from Varta's
    own Automotive catalogue (supplied by the distributor, December 2026) and is
@@ -33,7 +34,7 @@ export const VARTA_FITTING_RULES = [
 export const VARTA_FAQ = [
   { q: "What does a Varta battery cost?", a: "Where a price is shown, that is the price for one battery, VAT included, collected from our office at Padre Pio House, Lumumba Avenue, Kampala. You can pay online. We import each battery to order, so it is usually ready 1–2 weeks after you pay. For other models, larger quantities or trade terms, send your list and we reply with a written quote." },
   { q: "How do I know which battery fits my vehicle?", a: "Match the case code and size on your old battery, or tell us the make, model, year and whether it has Start-Stop. We confirm the right type before you collect." },
-  { q: "How do I pay?", a: "Online, with MTN MoMo, Airtel Money or card, on Flutterwave's secure payment page. You get an emailed receipt and an order number." },
+  { q: "How do I pay?", a: `Online, with ${PAY_METHODS}, on Flutterwave's secure payment page. You get an emailed receipt and an order number.` },
   { q: "How do I get my batteries?", a: "We import your batteries to order. They are usually ready 1–2 weeks after you pay, and we call you when they arrive so you can collect them from our office at Padre Pio House, Lumumba Avenue, Kampala. If you need delivery, we tell you the delivery price first; it is charged separately." },
   { q: "Do you supply garages, fleets and dealers?", a: "Yes. Businesses buying in volume should request a quote for trade prices." },
 ];

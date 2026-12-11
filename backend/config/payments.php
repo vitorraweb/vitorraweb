@@ -30,7 +30,23 @@ return [
     |
     */
 
-    'currencies' => ['UGX', 'USD'],
+    'currencies' => env('PAYMENT_CARD_ENABLED', false) ? ['UGX', 'USD'] : ['UGX'],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Card payments
+    |--------------------------------------------------------------------------
+    |
+    | Off until Flutterwave actually shows card on our live hosted checkout
+    | (audit 11 Dec 2026: a "card" link in UGX showed mobile money only, and
+    | in USD "No Payment method available"). While off, customer wording says
+    | MTN or Airtel Mobile Money only, and USD (card-only) can't be paid
+    | online. Turn on with PAYMENT_CARD_ENABLED=true + config:cache once
+    | Flutterwave confirms, together with NEXT_PUBLIC_CARD_PAYMENTS=on on Vercel.
+    |
+    */
+
+    'card_enabled' => (bool) env('PAYMENT_CARD_ENABLED', false),
 
     /*
     |--------------------------------------------------------------------------

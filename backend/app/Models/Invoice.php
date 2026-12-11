@@ -24,7 +24,11 @@ class Invoice extends Model implements Payable
     public const STATUSES = ['draft', 'sent', 'partial', 'paid', 'void'];
 
     /** Flutterwave settles UGX/USD for a Ugandan merchant — EUR invoices stay offline. */
-    public const ONLINE_PAYABLE_CURRENCIES = ['UGX', 'USD'];
+    /** Currencies that can be paid online now: USD is card-only, so it needs card payments on (config/payments.php). */
+    public static function onlinePayableCurrencies(): array
+    {
+        return config('payments.card_enabled') ? ['UGX', 'USD'] : ['UGX'];
+    }
 
     protected $fillable = [
         'number', 'public_token', 'customer_user_id', 'customer_name', 'customer_email', 'customer_address',
@@ -45,17 +49,17 @@ class Invoice extends Model implements Payable
     }
 
     protected $casts = [
-        'issue_date'       => 'date',
-        'due_date'         => 'date',
-        'subtotal'         => 'integer',
-        'vat_total'        => 'integer',
-        'total'            => 'integer',
-        'tax_inclusive'    => 'boolean',
-        'amount_paid'      => 'integer',
-        'sent_at'          => 'datetime',
+        'issue_date' => 'date',
+        'due_date' => 'date',
+        'subtotal' => 'integer',
+        'vat_total' => 'integer',
+        'total' => 'integer',
+        'tax_inclusive' => 'boolean',
+        'amount_paid' => 'integer',
+        'sent_at' => 'datetime',
         'last_reminded_at' => 'datetime',
-        'tax_rate'         => 'integer',
-        'deposit_percent'  => 'integer',
+        'tax_rate' => 'integer',
+        'deposit_percent' => 'integer',
     ];
 
     public function isProforma(): bool
@@ -101,9 +105,9 @@ class Invoice extends Model implements Payable
     public function recalcTotals(): void
     {
         $items = $this->items()->get();
-        $this->subtotal  = (int) $items->sum('line_subtotal');
+        $this->subtotal = (int) $items->sum('line_subtotal');
         $this->vat_total = (int) $items->sum('vat_amount');
-        $this->total     = (int) $items->sum('line_total');
+        $this->total = (int) $items->sum('line_total');
         $this->save();
     }
 
@@ -129,7 +133,9 @@ class Invoice extends Model implements Payable
             return static::nextNumber();
         }
         $year = now()->year;
-        $prefix = ($business === 'coffee' ? 'VHL-CF' : 'VHL-FET').'-'.(match ($kind) { 'commercial' => 'CI', 'proforma' => 'PF', default => 'INV' })."-{$year}-";
+        $prefix = ($business === 'coffee' ? 'VHL-CF' : 'VHL-FET').'-'.(match ($kind) {
+            'commercial' => 'CI', 'proforma' => 'PF', default => 'INV'
+        })."-{$year}-";
         $last = static::where('number', 'like', $prefix.'%')->orderByDesc('number')->value('number');
         $seq = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
 
@@ -150,7 +156,7 @@ class Invoice extends Model implements Payable
     public function isOnlinePayable(): bool
     {
         return ! $this->isProforma()
-            && in_array($this->currency, self::ONLINE_PAYABLE_CURRENCIES, true)
+            && in_array($this->currency, self::onlinePayableCurrencies(), true)
             && in_array($this->status, ['sent', 'partial'], true)
             && $this->balance() > 0;
     }
@@ -181,9 +187,9 @@ class Invoice extends Model implements Payable
     {
         return [
             'email_address' => $this->customer_email ?? '',
-            'phone_number'  => '',
-            'first_name'    => Str::before($this->customer_name, ' ') ?: $this->customer_name,
-            'last_name'     => Str::contains($this->customer_name, ' ') ? Str::after($this->customer_name, ' ') : '',
+            'phone_number' => '',
+            'first_name' => Str::before($this->customer_name, ' ') ?: $this->customer_name,
+            'last_name' => Str::contains($this->customer_name, ' ') ? Str::after($this->customer_name, ' ') : '',
         ];
     }
 

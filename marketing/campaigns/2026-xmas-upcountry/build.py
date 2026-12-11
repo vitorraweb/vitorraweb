@@ -222,7 +222,7 @@ def email_battery():
             spacer(14),
             heading("No need to move up and down", 22),
             text(icon_rows([
-                ("smartphone-gold", "Pay on MTN MoMo, Airtel Money or card", "Right from your phone."),
+                ("smartphone-gold", "Pay on MTN MoMo or Airtel Money", "Right from your phone."),
                 ("shield-check-gold", "Genuine Varta, imported for you", "We order it in after you pay, usually ready in 1–2 weeks."),
                 ("map-pin-gold", "We call you to pick it", "From our office at Padre Pio House, Plot 32, Lumumba Avenue, Kampala."),
             ]), py=4),
@@ -262,7 +262,7 @@ def email_fuel():
             spacer(8),
             heading("Getting it is simple", 22, bg=INK, color="#FFFFFF", align="center", py=18),
             text(steps([
-                ("wallet-dark", "Pay UGX 200,000", "Book on our website with MoMo, Airtel Money or card."),
+                ("wallet-dark", "Pay UGX 200,000", "Book on our website with MTN MoMo or Airtel Money."),
                 ("wrench-dark", "We fit it", "At our office or at your place, on the day you choose."),
                 ("calendar-check-dark", "Pay the rest in 3 months", "Equal monthly parts, no extra charge."),
             ]), bg=INK, py=6, px=20),
@@ -459,7 +459,7 @@ def fleets():
 campaigns = [email_battery(), email_fuel(), email_lastdate(), email_parts(), email_referral(), *fleets()]
 for c in campaigns:
     assert len(c["design"]["blocks"]) <= 60, c["name"]
-    c["replaces"] = list(range(34, 42))
+    c["replaces"] = list(range(42, 50))
 out = ROOT + "/marketing/drafts/2026-12-10-xmas-upcountry-v2.json"
 json.dump({"campaigns": campaigns}, open(out, "w"), indent=1, ensure_ascii=False)
 print("wrote", out, len(campaigns), "campaigns")

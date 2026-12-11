@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { VehicleIcon } from "@/components/ui/VehicleIcon";
 import { VartaCheckout } from "@/components/sections/VartaCheckout";
 import { FET_TIERS, TIER_CODE, SAVINGS, formatUgx } from "@/lib/fet-pricing";
-import { FET_GUARANTEE_ENABLED } from "@/lib/config";
+import { FET_GUARANTEE_ENABLED, PAY_METHODS } from "@/lib/config";
 import { VARTA_MODELS } from "@/lib/varta-range";
 import { VARTA_SERIES } from "@/lib/varta-content";
 import type { FetAvailability } from "@/lib/fet-availability";
@@ -152,7 +152,7 @@ function FetPanel({ availability }: { availability: FetAvailability | null }) {
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
       <p className="t-small text-ink-muted mt-3 text-center">
-        {deposit > 0 ? `Refundable deposit${months > 0 ? `, or ${months} monthly instalments, no extra charge` : ""}. MTN MoMo, Airtel Money or card.` : "MTN MoMo, Airtel Money or card"}
+        {deposit > 0 ? `Refundable deposit${months > 0 ? `, or ${months} monthly instalments, no extra charge` : ""}. ${PAY_METHODS}.` : PAY_METHODS}
       </p>
     </div>
   );

@@ -27,7 +27,7 @@ Delivery is charged separately.
 @endif
 
 @if ($online)
-▶ Pay securely online (card or Mobile Money):
+▶ Pay securely online ({{ config('payments.card_enabled') ? 'card or Mobile Money' : 'MTN or Airtel Mobile Money' }}):
 {{ $payUrl }}
 @else
 Our team will contact you to arrange payment.

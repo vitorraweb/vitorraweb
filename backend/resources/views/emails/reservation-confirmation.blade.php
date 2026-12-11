@@ -5,8 +5,8 @@ Hi {{ $order->customer_name }},
 
 @if (!empty($online))
 Thank you for reserving a Fuel Eco Tech unit. To secure your installation,
-please complete your payment securely online (card or Mobile Money — MTN /
-Airtel). Once payment is received, our team will be in touch to arrange a
+please complete your payment securely online ({{ config('payments.card_enabled') ? 'card or Mobile Money — MTN / Airtel' : 'MTN or Airtel Mobile Money' }}).
+Once payment is received, our team will be in touch to arrange a
 suitable installation date.
 @else
 Thank you for reserving a Fuel Eco Tech unit. No payment is required online —
@@ -36,12 +36,12 @@ Total price:      {{ $order->money($order->total) }}
 {{ $part->label }}:  {{ $order->money($part->amount) }}
 @endforeach
 
-▶ Pay your deposit securely online (card or Mobile Money):
+▶ Pay your deposit securely online ({{ config('payments.card_enabled') ? 'card or Mobile Money' : 'MTN or Airtel Mobile Money' }}):
 {{ $payUrl }}
 @elseif (!empty($online))
 Total to pay:  {{ $order->money($order->total) }}
 
-▶ Pay securely online (card or Mobile Money):
+▶ Pay securely online ({{ config('payments.card_enabled') ? 'card or Mobile Money' : 'MTN or Airtel Mobile Money' }}):
 {{ $payUrl }}
 @else
 Total due (cash, before installation):  {{ $order->money($order->total) }}

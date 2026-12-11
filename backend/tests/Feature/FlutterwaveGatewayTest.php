@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Contracts\PaymentGateway;
+use App\Models\Invoice;
 use App\Models\Order;
 use App\Services\DocumentService;
 use App\Services\Payments\FlutterwaveGateway;
@@ -15,9 +17,9 @@ class FlutterwaveGatewayTest extends TestCase
     use RefreshDatabase;
 
     private array $config = [
-        'public_key'   => 'FLWPUBK_TEST-pk',
-        'secret_key'   => 'FLWSECK_TEST-sk',
-        'secret_hash'  => 'test-secret-hash',
+        'public_key' => 'FLWPUBK_TEST-pk',
+        'secret_key' => 'FLWSECK_TEST-sk',
+        'secret_hash' => 'test-secret-hash',
         'frontend_url' => 'https://vitorra.org',
     ];
 
@@ -29,15 +31,15 @@ class FlutterwaveGatewayTest extends TestCase
     private function order(string $currency = 'UGX', int $total = 2650000): Order
     {
         return Order::create([
-            'reference'        => 'VIT-'.strtoupper(uniqid()),
-            'currency'         => $currency,
-            'subtotal'         => $total,
-            'total'            => $total,
-            'status'           => 'pending',
-            'payment_status'   => 'pending',
-            'customer_name'    => 'Solomon Okello',
-            'customer_email'   => 'buyer@vitorra.org',
-            'customer_phone'   => '+256700000000',
+            'reference' => 'VIT-'.strtoupper(uniqid()),
+            'currency' => $currency,
+            'subtotal' => $total,
+            'total' => $total,
+            'status' => 'pending',
+            'payment_status' => 'pending',
+            'customer_name' => 'Solomon Okello',
+            'customer_email' => 'buyer@vitorra.org',
+            'customer_phone' => '+256700000000',
             'shipping_address' => ['country' => 'Uganda'],
         ]);
     }
@@ -77,6 +79,7 @@ class FlutterwaveGatewayTest extends TestCase
 
     public function test_initiate_sends_major_units_not_cents(): void
     {
+        config(['payments.card_enabled' => true]);
         $this->fakeInitiateOk();
         $order = $this->order('USD', 69000); // 69000 cents = $690.00
 
@@ -94,6 +97,7 @@ class FlutterwaveGatewayTest extends TestCase
         // Regression: without an explicit payment_options list, Flutterwave can
         // default straight to a single method (e.g. a mobile-money-number prompt)
         // with no way for the customer to choose card instead.
+        config(['payments.card_enabled' => true]);
         $this->fakeInitiateOk();
         $order = $this->order('UGX');
 
@@ -105,12 +109,46 @@ class FlutterwaveGatewayTest extends TestCase
 
     public function test_initiate_offers_card_only_for_usd(): void
     {
+        config(['payments.card_enabled' => true]);
         $this->fakeInitiateOk();
         $order = $this->order('USD', 69000);
 
         $this->gateway()->initiate($order);
 
         Http::assertSent(fn ($request) => $request['payment_options'] === 'card');
+    }
+
+    public function test_with_card_off_ugx_offers_mobile_money_only(): void
+    {
+        // Audit 11 Dec 2026: card isn't active on the live account, so don't ask for it.
+        config(['payments.card_enabled' => false]);
+        $this->fakeInitiateOk();
+
+        $result = $this->gateway()->initiate($this->order('UGX'));
+
+        $this->assertSame('redirect', $result['status']);
+        Http::assertSent(fn ($request) => $request['payment_options'] === 'mobilemoneyuganda');
+    }
+
+    public function test_with_card_off_usd_is_not_sent_to_flutterwave(): void
+    {
+        // USD is card-only; Flutterwave would show "No Payment method available".
+        config(['payments.card_enabled' => false]);
+        Http::fake();
+
+        $result = $this->gateway()->initiate($this->order('USD', 69000));
+
+        $this->assertSame('pending', $result['status']);
+        $this->assertNull($result['redirect_url']);
+        Http::assertNothingSent();
+    }
+
+    public function test_usd_invoices_are_online_payable_only_with_card_on(): void
+    {
+        config(['payments.card_enabled' => false]);
+        $this->assertSame(['UGX'], Invoice::onlinePayableCurrencies());
+        config(['payments.card_enabled' => true]);
+        $this->assertSame(['UGX', 'USD'], Invoice::onlinePayableCurrencies());
     }
 
     public function test_initiate_handles_provider_error_gracefully(): void
@@ -133,7 +171,7 @@ class FlutterwaveGatewayTest extends TestCase
         Http::fake([
             '*/transactions/verify_by_reference*' => Http::response([
                 'status' => 'success',
-                'data'   => ['status' => 'successful', 'amount' => 2650000, 'currency' => 'UGX', 'tx_ref' => 'TRK-PAID'],
+                'data' => ['status' => 'successful', 'amount' => 2650000, 'currency' => 'UGX', 'tx_ref' => 'TRK-PAID'],
             ]),
         ]);
 
@@ -154,7 +192,7 @@ class FlutterwaveGatewayTest extends TestCase
         Http::fake([
             '*/transactions/verify_by_reference*' => Http::response([
                 'status' => 'success',
-                'data'   => ['status' => 'failed', 'amount' => 2650000, 'currency' => 'UGX'],
+                'data' => ['status' => 'failed', 'amount' => 2650000, 'currency' => 'UGX'],
             ]),
         ]);
 
@@ -173,7 +211,7 @@ class FlutterwaveGatewayTest extends TestCase
         Http::fake([
             '*/transactions/verify_by_reference*' => Http::response([
                 'status' => 'success',
-                'data'   => ['status' => 'successful', 'amount' => 1000, 'currency' => 'UGX'],
+                'data' => ['status' => 'successful', 'amount' => 1000, 'currency' => 'UGX'],
             ]),
         ]);
 
@@ -190,7 +228,7 @@ class FlutterwaveGatewayTest extends TestCase
         Http::fake([
             '*/transactions/verify_by_reference*' => Http::response([
                 'status' => 'success',
-                'data'   => ['status' => 'successful', 'amount' => 2650000, 'currency' => 'UGX'],
+                'data' => ['status' => 'successful', 'amount' => 2650000, 'currency' => 'UGX'],
             ]),
         ]);
 
@@ -231,7 +269,7 @@ class FlutterwaveGatewayTest extends TestCase
     public function test_pay_route_returns_redirect_url(): void
     {
         $this->fakeInitiateOk('https://checkout.flutterwave.com/v3/hosted/pay/TRK-ROUTE');
-        $this->app->singleton(\App\Contracts\PaymentGateway::class, fn () => $this->gateway());
+        $this->app->singleton(PaymentGateway::class, fn () => $this->gateway());
 
         $order = $this->order();
 
@@ -245,14 +283,14 @@ class FlutterwaveGatewayTest extends TestCase
 
     public function test_payment_status_route_reconciles_with_provider(): void
     {
-        $this->app->singleton(\App\Contracts\PaymentGateway::class, fn () => $this->gateway());
+        $this->app->singleton(PaymentGateway::class, fn () => $this->gateway());
         $order = $this->order();
         $order->update(['payment_reference' => 'TRK-RECON']);
 
         Http::fake([
             '*/transactions/verify_by_reference*' => Http::response([
                 'status' => 'success',
-                'data'   => ['status' => 'successful', 'amount' => 2650000, 'currency' => 'UGX'],
+                'data' => ['status' => 'successful', 'amount' => 2650000, 'currency' => 'UGX'],
             ]),
         ]);
         $this->mock(DocumentService::class)->shouldReceive('generatePaymentReceipt')->once();

@@ -44,31 +44,42 @@ class FlutterwaveGateway implements PaymentGateway
 
     public function initiate(Payable $payable): array
     {
+        // USD can only be paid by card. While card isn't active on our account,
+        // Flutterwave shows "No Payment method available", so don't send anyone there.
+        if ($payable->payableCurrency() !== 'UGX' && ! config('payments.card_enabled')) {
+            return [
+                'status' => 'pending',
+                'redirect_url' => null,
+                'reference' => $payable->payableReference(),
+                'message' => 'Online payment in '.$payable->payableCurrency().' isn’t available yet. We will contact you with bank transfer details.',
+            ];
+        }
+
         $billing = $payable->payableBilling();
         // Flutterwave requires a unique tx_ref per attempt (a retry can't reuse one),
         // so we suffix the payable's own reference rather than using it bare.
         $txRef = $payable->payableReference().'-'.time();
 
         $payload = [
-            'tx_ref'         => $txRef,
-            'amount'         => $payable->payableAmountMajor(),
-            'currency'       => $payable->payableCurrency(),
-            'redirect_url'   => $this->callbackUrl($payable),
+            'tx_ref' => $txRef,
+            'amount' => $payable->payableAmountMajor(),
+            'currency' => $payable->payableCurrency(),
+            'redirect_url' => $this->callbackUrl($payable),
             // Without this, Flutterwave falls back to whatever single method the
             // dashboard happens to default to for the currency — a customer could
             // land straight on a mobile-money-number prompt with no way to pick
             // card instead. Listing every method we support explicitly makes the
             // provider always show a real choice screen.
             'payment_options' => $this->paymentOptions($payable->payableCurrency()),
-            'customer'       => [
-                'email'       => $billing['email_address'],
+            'customer' => [
+                'email' => $billing['email_address'],
                 'phonenumber' => $billing['phone_number'],
-                'name'        => trim($billing['first_name'].' '.$billing['last_name']),
+                'name' => trim($billing['first_name'].' '.$billing['last_name']),
             ],
             'customizations' => [
-                'title'       => 'Vitorra Holdings',
+                'title' => 'Vitorra Holdings',
                 'description' => $payable->payableDescription(),
-                'logo'        => $this->logoUrl(),
+                'logo' => $this->logoUrl(),
             ],
             // Carried through to the webhook so we can find the payable even if
             // the tx_ref suffix makes a direct reference match impossible.
@@ -81,10 +92,10 @@ class FlutterwaveGateway implements PaymentGateway
             Log::error('Flutterwave payment link creation failed', ['reference' => $payable->payableReference(), 'response' => $res]);
 
             return [
-                'status'       => 'pending',
+                'status' => 'pending',
                 'redirect_url' => null,
-                'reference'    => $payable->payableReference(),
-                'message'      => 'We could not start the payment just now. Please try again, or contact us to pay another way.',
+                'reference' => $payable->payableReference(),
+                'message' => 'We could not start the payment just now. Please try again, or contact us to pay another way.',
             ];
         }
 
@@ -92,10 +103,10 @@ class FlutterwaveGateway implements PaymentGateway
         $payable->attachPaymentInitiation($txRef, $this->name());
 
         return [
-            'status'       => 'redirect',
+            'status' => 'redirect',
             'redirect_url' => $res['data']['link'],
-            'reference'    => $payable->payableReference(),
-            'message'      => 'Redirecting you to Flutterwave to complete payment securely.',
+            'reference' => $payable->payableReference(),
+            'message' => 'Redirecting you to Flutterwave to complete payment securely.',
         ];
     }
 
@@ -125,18 +136,24 @@ class FlutterwaveGateway implements PaymentGateway
         try {
             $res = Http::withToken($this->config['secret_key'])->acceptJson()->asJson()->timeout(30)
                 ->post(self::BASE.'/payments', [
-                    'tx_ref'         => 'HEALTHCHECK-'.time(),
-                    'amount'         => 100,
-                    'currency'       => 'UGX',
-                    'redirect_url'   => $origin.'/order/healthcheck',
-                    'customer'       => ['email' => 'health@vitorra.org', 'phonenumber' => '+256700000000', 'name' => 'Health Check'],
+                    'tx_ref' => 'HEALTHCHECK-'.time(),
+                    'amount' => 100,
+                    'currency' => 'UGX',
+                    'redirect_url' => $origin.'/order/healthcheck',
+                    'customer' => ['email' => 'health@vitorra.org', 'phonenumber' => '+256700000000', 'name' => 'Health Check'],
                     'customizations' => ['title' => 'Vitorra payment health check'],
                 ]);
 
             if ($res->successful() && $res->json('status') === 'success' && ! empty($res->json('data.link'))) {
                 $env = $this->isTestMode() ? 'sandbox' : 'live';
 
-                return ['ok' => true, 'message' => "All good — keys valid ({$env} mode), webhook secret configured, and a test payment link was accepted. Online payments are working."];
+                $methods = config('payments.card_enabled')
+                    ? 'Card is switched on here (PAYMENT_CARD_ENABLED), so customers are offered card and mobile money.'
+                    : 'Card is switched off here, so customers are offered MTN or Airtel Mobile Money only and USD is not taken online.';
+
+                // A link being accepted doesn't prove which methods Flutterwave shows:
+                // on 11 Dec 2026 links were accepted while card silently didn't appear.
+                return ['ok' => true, 'message' => "Keys valid ({$env} mode), webhook secret configured, and a test payment link was accepted. {$methods} This check can't see which methods Flutterwave actually shows: after any change to the Flutterwave account, open a real payment page and check card and mobile money by hand."];
             }
 
             $err = $res->json('message') ?? ('HTTP '.$res->status());
@@ -175,13 +192,13 @@ class FlutterwaveGateway implements PaymentGateway
             return ['status' => 'error', 'message' => 'invalid signature'];
         }
 
-        $data       = $request->input('data', []);
+        $data = $request->input('data', []);
         $trackingId = $data['tx_ref'] ?? null;
         $merchantRef = $data['meta']['payable_reference'] ?? null;
 
         if ($trackingId) {
             $resolver = app(PayableResolver::class);
-            $payable  = $resolver->byTrackingId($trackingId)
+            $payable = $resolver->byTrackingId($trackingId)
                 ?? ($merchantRef ? $resolver->byReference($merchantRef) : null);
 
             if ($payable) {
@@ -224,7 +241,7 @@ class FlutterwaveGateway implements PaymentGateway
      * payable's markPayablePaid(), so a webhook firing twice settles exactly once.
      * Amount/currency are checked so a manipulated notification can't under-pay.
      *
-     * @param array{state:string, raw:array} $status
+     * @param  array{state:string, raw:array}  $status
      */
     private function applyStatus(Payable $payable, array $status): void
     {
@@ -233,14 +250,14 @@ class FlutterwaveGateway implements PaymentGateway
         }
 
         $tx = $status['raw'];
-        $amountOk   = (float) ($tx['amount'] ?? 0) >= $payable->payableAmountMajor();
+        $amountOk = (float) ($tx['amount'] ?? 0) >= $payable->payableAmountMajor();
         $currencyOk = ($tx['currency'] ?? null) === $payable->payableCurrency();
 
         if (! $amountOk || ! $currencyOk) {
             Log::warning('Flutterwave transaction paid but amount/currency mismatch — not settling', [
                 'reference' => $payable->payableReference(),
-                'expected'  => [$payable->payableAmountMajor(), $payable->payableCurrency()],
-                'received'  => [$tx['amount'] ?? null, $tx['currency'] ?? null],
+                'expected' => [$payable->payableAmountMajor(), $payable->payableCurrency()],
+                'received' => [$tx['amount'] ?? null, $tx['currency'] ?? null],
             ]);
 
             return;
@@ -264,7 +281,11 @@ class FlutterwaveGateway implements PaymentGateway
      */
     private function paymentOptions(string $currency): string
     {
-        return $currency === 'UGX' ? 'card,mobilemoneyuganda' : 'card';
+        if ($currency !== 'UGX') {
+            return 'card';
+        }
+
+        return config('payments.card_enabled') ? 'card,mobilemoneyuganda' : 'mobilemoneyuganda';
     }
 
     /** Branded logo shown on the hosted checkout page. */

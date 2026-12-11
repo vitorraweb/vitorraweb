@@ -6,7 +6,7 @@ import { HeroChooser } from "@/components/sections/HeroChooser";
 import { FetStockBadge } from "@/components/sections/FetStockBadge";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { FET_TIERS, TIER_CODE, formatUgx } from "@/lib/fet-pricing";
-import { FET_GUARANTEE_ENABLED, VARTA_ENABLED } from "@/lib/config";
+import { FET_GUARANTEE_ENABLED, VARTA_ENABLED, PAY_METHODS } from "@/lib/config";
 import { CONTACT_PHONE, CONTACT_ADDRESS } from "@/lib/constants";
 import type { FetAvailability } from "@/lib/fet-availability";
 import type { PublicReviews } from "@/lib/api";
@@ -74,7 +74,7 @@ export function ShopHome({
             </div>
             <h1 id="shop-hero" className="t-display text-ink mt-5 max-w-[40rem]">{xmas ? "Going home for Christmas? Spend less on fuel." : "Why pay more for fuel?"}</h1>
             <p className="t-lead text-ink-soft mt-5 sm:mt-6 max-w-[34rem]">
-              Fuel Eco Tech cuts what your vehicle burns. One price with fitting. Pay with MTN MoMo, Airtel Money or card, pick your day, and we fit it in Kampala.
+              Fuel Eco Tech cuts what your vehicle burns. One price with fitting. Pay with {PAY_METHODS}, pick your day, and we fit it in Kampala.
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 t-small text-ink-soft">
               <Bullet>13.9% less fuel in a German test*</Bullet>
@@ -169,7 +169,7 @@ export function ShopHome({
             <ol className="mt-8 space-y-6">
               {[
                 ["Choose", "Pick your vehicle or battery size. The price you see is what you pay. Fuel Eco Tech includes fitting."],
-                ["Pay", deposit > 0 ? `Full price, or a refundable ${formatUgx(deposit)} deposit${months > 0 ? ` and ${months} monthly instalments, no extra charge` : ""}. MTN MoMo, Airtel Money or card.` : "MTN MoMo, Airtel Money or card, on a secure Flutterwave page."],
+                ["Pay", deposit > 0 ? `Full price, or a refundable ${formatUgx(deposit)} deposit${months > 0 ? ` and ${months} monthly instalments, no extra charge` : ""}. ${PAY_METHODS}.` : `${PAY_METHODS}, on a secure Flutterwave page.`],
                 ["Drive", "We fit your device on the day you booked, or call you when your imported battery arrives, usually within 1–2 weeks."],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-4">
@@ -238,7 +238,7 @@ export function ShopHome({
                 { q: "Where and when is it fitted?", a: "At our Kampala office, or at your premises in Kampala for fleets. You choose the day when you buy, and our team calls to confirm the time." },
                 ...(deposit > 0 ? [{ q: "Can I get my deposit back?", a: `Yes. The ${formatUgx(deposit)} deposit is refundable until your device is fitted.` }] : []),
                 ...(months > 0 ? [{ q: "Can I pay in instalments?", a: `Yes, for one or two vehicles: the deposit now, then ${months} equal monthly instalments, starting a month after fitting, with no extra charge. The device remains ours until the last instalment.` }] : []),
-                { q: "How do I pay?", a: "With MTN MoMo, Airtel Money or card, on a secure Flutterwave page. You get a receipt by email." },
+                { q: "How do I pay?", a: `With ${PAY_METHODS}, on a secure Flutterwave page. You get a receipt by email.` },
                 ...(VARTA_ENABLED ? [{ q: "Do you supply batteries to fleets and garages?", a: "Yes. Single batteries can be bought online; we import them to order and you collect them at our Lumumba Avenue office, usually within 1–2 weeks. For larger quantities, send your list from the Varta page for a trade quote." }] : []),
               ]}
             />

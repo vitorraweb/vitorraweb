@@ -12,7 +12,7 @@ import { VartaFinder } from "@/components/sections/VartaFinder";
 import { FactStrip } from "@/components/system/imagery";
 import { Section, Container, Heading, Text, ButtonLink } from "@/components/system";
 import { SectionHead, ContactBand } from "@/components/system/blocks";
-import { VARTA_ENABLED, VARTA_LIVE } from "@/lib/config";
+import { VARTA_ENABLED, VARTA_LIVE, PAY_METHODS } from "@/lib/config";
 import { VARTA_SERIES, VARTA_FACTS, VARTA_FITTING_RULES, VARTA_FAQ } from "@/lib/varta-content";
 import { localeAlternates } from "@/lib/seo";
 import { CONTACT_PHONE } from "@/lib/constants";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: "Varta car batteries for garages, fleets and dealers",
-    description: "Find the right Varta battery for your vehicle in two taps, pay with MTN MoMo, Airtel Money or card. We import it for you and call you to collect it from our office on Lumumba Avenue, Kampala, usually within 1–2 weeks. Trade quotes for garages and fleets.",
+    description: `Find the right Varta battery for your vehicle in two taps, pay with ${PAY_METHODS}. We import it for you and call you to collect it from our office on Lumumba Avenue, Kampala, usually within 1–2 weeks. Trade quotes for garages and fleets.`,
     alternates: localeAlternates(locale, "/products/varta-batteries"),
     robots: VARTA_LIVE ? undefined : { index: false, follow: false },
   };
@@ -58,7 +58,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
               </Heading>
               <Text size="lead" className="mt-6 max-w-[32rem] q-rise">
                 {priced > 0
-                  ? "Tell us what you drive and the Ah on your old battery. We show the matching Varta and its price. Pay with MTN MoMo, Airtel Money or card, and we import it to order, usually ready in 1–2 weeks."
+                  ? `Tell us what you drive and the Ah on your old battery. We show the matching Varta and its price. Pay with ${PAY_METHODS}, and we import it to order, usually ready in 1–2 weeks.`
                   : "Choose from the Varta range by type, capacity and size. Build your list, send it, and we reply with a written quote."}
               </Text>
               <div className="mt-10 flex flex-wrap gap-3 q-rise">
@@ -89,7 +89,7 @@ export default async function VartaPage({ params }: { params: Promise<{ locale: 
             priced > 0
               ? [
                   { k: "Genuine", v: "Varta, imported to order" },
-                  { k: "Pay", v: "MTN MoMo, Airtel Money or card" },
+                  { k: "Pay", v: PAY_METHODS },
                   { k: "Ready in", v: "About 1–2 weeks, we call you" },
                   { k: "Collect", v: "Our office, Lumumba Avenue" },
                 ]

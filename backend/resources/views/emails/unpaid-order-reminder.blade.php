@@ -14,7 +14,7 @@ Order reference:  {{ $order->reference }}
 Fitting booked:   {{ $order->preferred_installation_date->format('l d M Y') }}
 @endif
 
-▶ Finish paying ({{ $order->money($dueNow) }}), by Mobile Money or card:
+▶ Finish paying ({{ $order->money($dueNow) }}), by {{ config('payments.card_enabled') ? 'Mobile Money or card' : 'MTN or Airtel Mobile Money' }}:
 {{ $payUrl }}
 
 If something went wrong or you have a question, just reply to this email

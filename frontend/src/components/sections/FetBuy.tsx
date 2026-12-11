@@ -6,7 +6,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { ArrowRight, Check, Loader2, Minus, Plus, ShieldCheck } from "lucide-react";
 import { payOrder, reserveFet } from "@/lib/api";
 import { getAttribution } from "@/lib/attribution";
-import { FET_GUARANTEE_ENABLED, FET_GUARANTEE_TEXT, ONLINE_PAYMENTS_ENABLED } from "@/lib/config";
+import { FET_GUARANTEE_ENABLED, FET_GUARANTEE_TEXT, ONLINE_PAYMENTS_ENABLED, PAY_METHODS } from "@/lib/config";
 import { CONTACT_PHONE } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { isValidPhone } from "@/lib/phone";
@@ -359,7 +359,7 @@ function Assurances() {
   return (
     <ul className="mt-6 space-y-2 t-small text-ink-soft">
       {FET_GUARANTEE_ENABLED && <li className="flex gap-2 font-medium text-ink"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />{FET_GUARANTEE_TEXT}</li>}
-      <li className="flex gap-2"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay with MTN MoMo, Airtel Money or card, on a secure Flutterwave page.</li>
+      <li className="flex gap-2"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay with {PAY_METHODS}, on a secure Flutterwave page.</li>
       <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />The deposit is refundable until your device is fitted.</li>
       <li className="flex gap-2"><Check className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Our team calls to confirm the time of your fitting.</li>
       <li className="flex gap-2 pt-2"><WhatsAppIcon className="size-4 mt-0.5 shrink-0" /><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="q-link">Questions? WhatsApp us before you pay</a></li>

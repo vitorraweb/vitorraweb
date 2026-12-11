@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { Section, Container, Heading, Text } from "@/components/system";
 import { FetBuy } from "@/components/sections/FetBuy";
 import { getFetAvailability } from "@/lib/fet-availability";
-import { DIGITAL_SALES_ENABLED, DIGITAL_SALES_LIVE, VARTA_ENABLED } from "@/lib/config";
+import { DIGITAL_SALES_ENABLED, DIGITAL_SALES_LIVE, VARTA_ENABLED, PAY_METHODS } from "@/lib/config";
 import { isChristmas } from "@/lib/season";
 import { FestiveRibbon } from "@/components/season/Festive";
 import { localeAlternates } from "@/lib/seo";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     title: "Buy Fuel Eco Tech online, fitted in Kampala",
-    description: "Choose your vehicle, see the installed price, book your fitting day and pay a refundable deposit with MTN MoMo, Airtel Money or card.",
+    description: `Choose your vehicle, see the installed price, book your fitting day and pay a refundable deposit with ${PAY_METHODS}.`,
     alternates: localeAlternates(locale, "/products/fuel-eco-tech/buy"),
     robots: DIGITAL_SALES_LIVE ? undefined : { index: false, follow: false },
   };
@@ -42,7 +42,7 @@ export default async function FetBuyPage({ params }: { params: Promise<{ locale:
             <div className="max-w-[44rem] mb-12 lg:mb-16">
               <Heading as="h1" size="h1" id="buy-title" className="text-ink">Fuel Eco Tech, fitted for your vehicle.</Heading>
               <Text size="lead" className="mt-5">
-                One price, fitting included. Book your day and pay a refundable deposit with MTN MoMo, Airtel Money or card. Prefer to talk? Call or WhatsApp to order.
+                One price, fitting included. Book your day and pay a refundable deposit with {PAY_METHODS}. Prefer to talk? Call or WhatsApp to order.
               </Text>
               <p className="t-small text-ink-muted mt-4">
                 In an independent test on a VW T5 van (CTI GmbH, Germany, 2025), fuel use fell 13.9%. Results vary with the vehicle and how it is driven.

@@ -22,6 +22,15 @@ export const COFFEE_SHOP_ENABLED = false;
    "flutterwave" in tandem (this flag only controls what the customer is offered). */
 export const ONLINE_PAYMENTS_ENABLED = process.env.NEXT_PUBLIC_ONLINE_PAYMENTS === "true";
 
+/* CARD_PAYMENTS_ENABLED — card on Flutterwave's hosted page. Off until
+   Flutterwave activates card on our live account (audit 11 Dec 2026: a
+   card-only link in UGX showed mobile money only, and in USD "No Payment
+   method available"). Turn on with NEXT_PUBLIC_CARD_PAYMENTS=on on Vercel,
+   together with PAYMENT_CARD_ENABLED=true on the server. */
+export const CARD_PAYMENTS_ENABLED = process.env.NEXT_PUBLIC_CARD_PAYMENTS === "on";
+/** How customers can pay, in words, everywhere on the site. */
+export const PAY_METHODS = CARD_PAYMENTS_ENABLED ? "MTN MoMo, Airtel Money or card" : "MTN MoMo or Airtel Money";
+
 /* TURNSTILE_SITE_KEY — Cloudflare Turnstile site key for the public-form bot
    check (enquiry, contact, newsletter, supplier, careers). Free, privacy-
    friendly. Default-off: when this env var is unset the widget renders nothing

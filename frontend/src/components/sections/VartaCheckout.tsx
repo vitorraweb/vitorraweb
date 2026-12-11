@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowRight, Loader2, ShieldCheck, X } from "lucide-react";
 import { createVartaOrder, payOrder } from "@/lib/api";
 import { getAttribution } from "@/lib/attribution";
-import { ONLINE_PAYMENTS_ENABLED } from "@/lib/config";
+import { ONLINE_PAYMENTS_ENABLED, PAY_METHODS } from "@/lib/config";
 import { isValidPhone } from "@/lib/phone";
 
 /* ─── Varta checkout ──────────────────────────────────────────────────────────
@@ -153,7 +153,7 @@ export function VartaCheckout({ lines: initial, quoteHref, onClose }: { lines: L
             {ONLINE_PAYMENTS_ENABLED ? `Pay ${ugx(total)}` : "Place order"}
             {status !== "sending" && <ArrowRight className="size-4" aria-hidden="true" />}
           </button>
-          <p className="flex gap-2 t-small text-ink-muted"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay with MTN MoMo, Airtel Money or card, on a secure Flutterwave page.</p>
+          <p className="flex gap-2 t-small text-ink-muted"><ShieldCheck className="size-4 mt-0.5 shrink-0 text-gold-text" aria-hidden="true" />Pay with {PAY_METHODS}, on a secure Flutterwave page.</p>
         </form>
       </div>
     </div>,
