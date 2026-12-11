@@ -142,6 +142,7 @@ class Order extends Model implements Payable
         }
 
         $this->update(['payment_status' => 'paid']);
+        \App\Support\Alerts::toModule('orders', 'orders', 'Payment received: '.$this->reference, $this->customer_name.' paid '.$this->money($this->total).' online.', '/admin/orders');
 
         try {
             app(DocumentService::class)->generatePaymentReceipt($this->fresh());

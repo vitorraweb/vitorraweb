@@ -152,6 +152,10 @@ class TaskController extends Controller
         $data = $request->validate($this->rules(creating: true));
 
         $task = Task::create(array_merge($data, ['created_by' => $request->user()->id]));
+        $creating = true;
+        if ($task->assigned_to && $task->assigned_to !== $request->user()->id && ($creating || $task->wasChanged('assigned_to'))) {
+            \App\Support\Alerts::toUsers([\App\Models\User::find($task->assigned_to)], 'tasks', 'Task for you: '.\Illuminate\Support\Str::limit((string) $task->title, 60), $request->user()->name.' assigned you a task'.($task->due_date ? ', due '.\Illuminate\Support\Carbon::parse($task->due_date)->format('j M') : '').'.', '/admin/tasks');
+        }
 
         return response()->json(['data' => $task->load(['assignee:id,name', 'creator:id,name'])], 201);
     }
@@ -161,6 +165,10 @@ class TaskController extends Controller
         $data = $request->validate($this->rules(creating: false));
 
         $task->update($data);
+        $creating = false;
+        if ($task->assigned_to && $task->assigned_to !== $request->user()->id && ($creating || $task->wasChanged('assigned_to'))) {
+            \App\Support\Alerts::toUsers([\App\Models\User::find($task->assigned_to)], 'tasks', 'Task for you: '.\Illuminate\Support\Str::limit((string) $task->title, 60), $request->user()->name.' assigned you a task'.($task->due_date ? ', due '.\Illuminate\Support\Carbon::parse($task->due_date)->format('j M') : '').'.', '/admin/tasks');
+        }
 
         return response()->json(['data' => $task->fresh()->load(['assignee:id,name', 'creator:id,name'])]);
     }

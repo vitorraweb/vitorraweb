@@ -84,6 +84,8 @@ class InstallmentPayment extends Model implements Payable
 
         $this->update(['paid_at' => now(), 'method' => 'mobile_money']);
         $this->plan->order->recomputeInstallmentStatus();
+        $order = $this->plan->order;
+        \App\Support\Alerts::toModule('orders', 'orders', 'Instalment paid: '.$order->reference, $order->customer_name.' paid '.$order->money((int) $this->amount).' online.', '/admin/orders');
     }
 
     public function payableReturnPath(): string

@@ -249,6 +249,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead']);
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead']);
+    // Console alerts in the browser (Web Push) and which kinds each person wants.
+    Route::get('/alerts/settings', [\App\Http\Controllers\Api\AlertController::class, 'settings'])->middleware('role:admin,ops');
+    Route::put('/alerts/prefs', [\App\Http\Controllers\Api\AlertController::class, 'prefs'])->middleware('role:admin,ops');
+    Route::post('/alerts/subscribe', [\App\Http\Controllers\Api\AlertController::class, 'subscribe'])->middleware(['role:admin,ops', 'throttle:20,1']);
+    Route::post('/alerts/unsubscribe', [\App\Http\Controllers\Api\AlertController::class, 'unsubscribe'])->middleware('role:admin,ops');
+    Route::post('/alerts/test', [\App\Http\Controllers\Api\AlertController::class, 'test'])->middleware(['role:admin,ops', 'throttle:6,1']);
 
     /*
     |----------------------------------------------------------------------

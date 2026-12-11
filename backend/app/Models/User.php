@@ -61,6 +61,7 @@ class User extends Authenticatable
             'contract_end_date'      => 'date:Y-m-d',
             'date_of_birth'          => 'date:Y-m-d',
             'permissions'            => 'array',
+            'alert_prefs'            => 'array',
             'documents'              => 'array',
             'leave_entitlement_days' => 'integer',
             // Compared with `===` against another user's id when deciding who
@@ -159,6 +160,12 @@ class User extends Authenticatable
     }
 
     /** Whether this user can access a given operational module. */
+    /** Browsers this person switched console alerts on in. */
+    public function pushSubscriptions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PushSubscription::class);
+    }
+
     public function canModule(string $module): bool
     {
         return $this->isAdmin() || in_array($module, $this->effectivePermissions(), true);

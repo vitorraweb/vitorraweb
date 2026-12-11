@@ -133,6 +133,7 @@ class VartaShopController extends Controller
             Mail::to($order->customer_email)->send(new VartaOrderConfirmation($order, $online));
             Mail::to(config('mail.team_address'))->send(new NewOrder($order));
             app(\App\Services\Teams\TeamsAlerts::class)->newOrder($order, reservation: false);
+            \App\Support\Alerts::toModule('orders', 'orders', 'New order '.$order->reference, $order->customer_name.' · '.$order->money($order->total), '/admin/orders');
         } catch (\Throwable $e) {
             Log::warning('Varta order notifications failed', ['order' => $order->reference, 'error' => $e->getMessage()]);
         }

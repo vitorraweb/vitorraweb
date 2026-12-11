@@ -142,6 +142,7 @@ class OrderController extends Controller
         Mail::to($order->customer_email)->send(new OrderConfirmation($order));
         Mail::to(config('mail.team_address'))->send(new NewOrder($order));
         app(\App\Services\Teams\TeamsAlerts::class)->newOrder($order);
+        \App\Support\Alerts::toModule('orders', 'orders', 'New order '.$order->reference, $order->customer_name.' · '.$order->money($order->total), '/admin/orders');
 
         return response()->json([
             'data'    => $order,
@@ -342,6 +343,7 @@ class OrderController extends Controller
         Mail::to($order->customer_email)->send(new ReservationConfirmation($order, online: $payOnline));
         Mail::to(config('mail.team_address'))->send(new NewOrder($order));
         app(\App\Services\Teams\TeamsAlerts::class)->newOrder($order, reservation: true);
+        \App\Support\Alerts::toModule('orders', 'orders', 'New reservation '.$order->reference, $order->customer_name.' · '.$order->money($order->total), '/admin/orders');
 
         return response()->json([
             'data'    => $order,

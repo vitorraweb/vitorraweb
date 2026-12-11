@@ -86,6 +86,7 @@ class FetBuyersPackController extends Controller
             $route = config('enquiries.routing')['FET'] ?? null;
             Mail::to(($route['email'] ?? null) ?: config('mail.team_address'))->send(new NewEnquiry($enquiry));
             app(\App\Services\Teams\TeamsAlerts::class)->newEnquiry($enquiry);
+            \App\Support\Alerts::toModule('enquiries', 'leads', 'New enquiry from '.$enquiry->name, ($enquiry->product_category ?: 'General').' · '.\Illuminate\Support\Str::limit((string) $enquiry->message, 90), '/admin/enquiries');
         } catch (\Throwable $e) {
             Log::warning('Buyer\'s pack team notice failed', ['enquiry' => $enquiry->id, 'error' => $e->getMessage()]);
         }

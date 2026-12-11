@@ -25,7 +25,7 @@ class CustomerReplied extends Notification
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', \App\Notifications\Channels\WebPushChannel::class];
     }
 
     public function toMail(User $notifiable): CustomerRepliedMail
@@ -39,6 +39,7 @@ class CustomerReplied extends Notification
     public function toArray(object $notifiable): array
     {
         return [
+            'category' => 'sales', 'app' => 'sales',
             'title' => 'New reply from '.$this->communication->email,
             'body'  => Str::limit($this->communication->body, 120),
             'url'   => '/admin/customers?open='.urlencode($this->communication->email),

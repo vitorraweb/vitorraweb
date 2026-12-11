@@ -223,6 +223,9 @@ class AccountingController extends Controller
             'receipt_path'           => $request->hasFile('receipt') ? SecureFile::storeUpload($request->file('receipt'), 'finance/receipts') : null,
         ]);
 
+        // Senior finance signs drafts off: tell them one is waiting (not the person who recorded it).
+        \App\Support\Alerts::toModule('accounting_approve', 'approvals', 'Waiting for approval: '.$tx->type.' of '.$tx->currency.' '.number_format($tx->currency === 'UGX' ? $tx->amount : $tx->amount / 100, $tx->currency === 'UGX' ? 0 : 2), \Illuminate\Support\Str::limit((string) ($tx->description ?: 'A new entry in the books'), 90).' · recorded by '.$request->user()->name, '/admin/accounting?tab=transactions', $request->user()->id);
+
         return response()->json(['data' => $this->shape($tx->fresh(['account', 'toAccount', 'category']))], 201);
     }
 

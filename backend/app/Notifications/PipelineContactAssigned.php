@@ -26,7 +26,7 @@ class PipelineContactAssigned extends Notification
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', \App\Notifications\Channels\WebPushChannel::class];
     }
 
     public function toMail(User $notifiable): PipelineContactAssignedMail
@@ -43,6 +43,7 @@ class PipelineContactAssigned extends Notification
     public function toArray(object $notifiable): array
     {
         return [
+            'category' => 'sales', 'app' => 'sales',
             'title' => 'Pipeline contact assigned to you',
             'body'  => ($this->contactName ?: $this->contactEmail).' — '.($this->stage ? (CustomerNote::STAGE_LABELS[$this->stage] ?? $this->stage) : 'Unstaged'),
             'url'   => '/admin/pipeline',

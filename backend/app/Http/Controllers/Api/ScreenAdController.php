@@ -177,6 +177,7 @@ class ScreenAdController extends Controller
         $this->notify(config('mail.team_address'), new ScreenAdNotice("Payment proof for {$booking->reference}", [
             "{$booking->company} uploaded proof of UGX ".number_format($booking->price_ugx).'. Finance to check the bank and confirm.',
         ]));
+        \App\Support\Alerts::toModule('accounting', 'screen', 'Advert payment to check: '.$booking->reference, $booking->company.' uploaded proof of UGX '.number_format($booking->price_ugx).'.', '/admin/screen-ads');
 
         return response()->json(['data' => $this->present($booking->fresh())]);
     }

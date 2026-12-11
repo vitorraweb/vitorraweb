@@ -23,7 +23,7 @@ class EnquiryAssigned extends Notification
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', \App\Notifications\Channels\WebPushChannel::class];
     }
 
     public function toMail(User $notifiable): EnquiryAssignedMail
@@ -38,6 +38,7 @@ class EnquiryAssigned extends Notification
     public function toArray(object $notifiable): array
     {
         return [
+            'category' => 'sales', 'app' => 'sales',
             'title'       => 'Enquiry assigned to you',
             'body'        => $this->enquiry->name.' — '.($this->enquiry->product_category ?: 'General enquiry'),
             'url'         => '/admin/enquiries',

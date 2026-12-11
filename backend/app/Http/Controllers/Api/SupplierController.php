@@ -67,6 +67,7 @@ class SupplierController extends Controller
         if ($ops = Setting::get('notify_email')) {
             Mail::to($ops)->send(new SupplierOnboarded($supplier->loadCount('documents')));
         }
+        \App\Support\Alerts::toModule('suppliers', 'suppliers', 'New supplier application', (string) ($supplier->company_name ?? $supplier->name ?? 'A supplier').' wants to supply Vitorra.', '/admin/suppliers');
 
         return response()->json(['message' => 'Thank you — your details have been submitted for review.'], 201);
     }

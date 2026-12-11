@@ -445,6 +445,7 @@ class LeaveController extends Controller
                     continue;
                 }
                 Mail::to($approver->email)->send(new LeaveSubmitted($leave, $approver->name));
+                \App\Support\Alerts::toUsers([$approver], 'leave', 'Leave waiting for your signature', ($leave->user?->name ?? 'A colleague').' asked for leave. Sign or decline it.', '/admin/leave');
                 $sent[] = $approver->email;
             }
         }

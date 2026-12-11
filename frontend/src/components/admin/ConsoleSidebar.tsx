@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LayoutGrid, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { APP_AREAS, appFor, visibleApps } from "@/lib/admin-apps";
 import type { AdminUser } from "@/lib/auth";
+import { ALERT_COUNTS_EVENT } from "@/components/admin/NotificationBell";
 
 /* ─── The console's left rail (new look, large screens) ───────────────────────
    Every app the person can open, grouped by area, with the current app open
@@ -16,6 +17,13 @@ const FOLD_KEY = "vitorra_console_sidebar";
 
 export function ConsoleSidebar({ user, pathname }: { user: AdminUser; pathname: string }) {
   const [folded, setFolded] = useState(false);
+  // Unread alerts per app, shared by the bell each time it checks.
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    const on = (e: Event) => setCounts((e as CustomEvent<Record<string, number>>).detail ?? {});
+    window.addEventListener(ALERT_COUNTS_EVENT, on);
+    return () => window.removeEventListener(ALERT_COUNTS_EVENT, on);
+  }, []);
   useEffect(() => {
     try { setFolded(localStorage.getItem(FOLD_KEY) === "folded"); } catch { /* private mode */ }
   }, []);
@@ -60,8 +68,14 @@ export function ConsoleSidebar({ user, pathname }: { user: AdminUser; pathname: 
                         data-open={open || undefined}
                         className="c-rail-link"
                       >
-                        <app.icon className="size-[18px] shrink-0" aria-hidden="true" />
+                        <span className="relative shrink-0">
+                          <app.icon className="size-[18px]" aria-hidden="true" />
+                          {folded && (counts[app.id] ?? 0) > 0 && <span className="absolute -right-1 -top-1 size-2 rounded-full" style={{ background: "var(--o-danger)" }} aria-hidden="true" />}
+                        </span>
                         {!folded && <span className="truncate">{app.name}</span>}
+                        {!folded && (counts[app.id] ?? 0) > 0 && (
+                          <span className="c-rail-count" aria-label={`${counts[app.id]} new`}>{counts[app.id] > 99 ? "99+" : counts[app.id]}</span>
+                        )}
                       </Link>
                       {open && !folded && app.items.length > 1 && (
                         <ul className="c-rail-sub">

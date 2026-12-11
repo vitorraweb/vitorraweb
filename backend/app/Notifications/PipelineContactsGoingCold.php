@@ -24,7 +24,7 @@ class PipelineContactsGoingCold extends Notification
     /** @return array<int, string> */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', \App\Notifications\Channels\WebPushChannel::class];
     }
 
     /** @return array<string, mixed> */
@@ -34,6 +34,7 @@ class PipelineContactsGoingCold extends Notification
         $names = collect($this->items)->pluck('name')->filter()->take(3)->implode(', ');
 
         return [
+            'category' => 'sales', 'app' => 'sales',
             'title' => $count === 1 ? '1 pipeline contact is going cold' : "{$count} pipeline contacts are going cold",
             'body'  => $names !== '' ? $names.($count > 3 ? ', …' : '') : 'Check your pipeline for contacts needing follow-up.',
             'url'   => '/admin/pipeline',

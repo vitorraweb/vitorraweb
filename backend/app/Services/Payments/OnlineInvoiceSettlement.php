@@ -93,6 +93,7 @@ class OnlineInvoiceSettlement
                 'Invoice '.$invoice->number.' settled online ('.$invoice->currency.' '.$amount.')',
                 $invoice,
             );
+            \App\Support\Alerts::toModule('accounting', 'orders', 'Invoice paid online: '.$invoice->number, $invoice->customer_name.' paid '.$invoice->currency.' '.number_format($invoice->currency === 'UGX' ? $amount : $amount / 100, $invoice->currency === 'UGX' ? 0 : 2).'.', '/admin/accounting?tab=invoices');
         });
     }
 }

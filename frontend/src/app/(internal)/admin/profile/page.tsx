@@ -7,6 +7,7 @@ import type { AdminUser } from "@/lib/auth";
 import { PageHeader } from "@/components/admin/admin-ui";
 import { TwoFactorPanel } from "@/components/TwoFactorPanel";
 import { SessionsPanel } from "@/components/SessionsPanel";
+import { AlertsPanel } from "@/components/admin/AlertsPanel";
 import { EmailSignaturePanel } from "@/components/EmailSignaturePanel";
 import { ContactDetailsPanel } from "@/components/people/ContactDetailsPanel";
 
@@ -141,6 +142,7 @@ export default function AdminProfilePage() {
       <EmailSignaturePanel api={apiAdmin} />
 
       {/* Two-factor authentication */}
+      <AlertsPanel />
       <TwoFactorPanel api={apiAdmin} />
 
       {/* Active sessions */}

@@ -136,6 +136,7 @@ class CareersController extends Controller
         if ($hr = Setting::get('notify_email')) {
             Mail::to($hr)->send(new ApplicationReceived($application->load('opening:id,title')));
         }
+        \App\Support\Alerts::toModule('people', 'hiring', 'New job application', $application->name.' · '.($application->opening?->title ?? 'Open application'), '/admin/careers');
 
         return response()->json(['message' => 'Thank you — your application has been received.'], 201);
     }

@@ -21,6 +21,9 @@ class NotificationController extends Controller
         return response()->json([
             'data'         => $user->notifications()->latest()->limit(30)->get(),
             'unread_count' => $user->unreadNotifications()->count(),
+            // Unread alerts per console app, for the counts on the left rail.
+            'by_app'       => $user->unreadNotifications()->get(['data'])
+                ->countBy(fn ($n) => $n->data['app'] ?? 'sales'),
         ]);
     }
 

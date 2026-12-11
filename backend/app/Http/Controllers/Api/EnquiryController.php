@@ -65,6 +65,8 @@ class EnquiryController extends Controller
         Mail::to($inbox)->send(new NewEnquiry($enquiry));
         // And to the team's Teams channel, when configured (never blocks this).
         app(\App\Services\Teams\TeamsAlerts::class)->newEnquiry($enquiry);
+        // And in the console (bell, rail count, browser alert) for whoever handles enquiries.
+        \App\Support\Alerts::toModule('enquiries', 'leads', 'New enquiry from '.$enquiry->name, ($enquiry->product_category ?: 'General').' · '.\Illuminate\Support\Str::limit((string) $enquiry->message, 90), '/admin/enquiries');
 
         return response()->json([
             'data'    => $enquiry,
