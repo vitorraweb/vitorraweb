@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronDown, ExternalLink, LogOut, ShieldCheck, Sun, Moon, Monitor } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { appFor } from "@/lib/admin-apps";
-import { readConsoleTheme, writeConsoleTheme, type ConsoleTheme } from "@/lib/console-theme";
+import { readConsoleTheme, writeConsoleTheme, type ConsoleTheme, readConsoleSkin, writeConsoleSkin, type ConsoleSkin } from "@/lib/console-theme";
 import type { AdminUser } from "@/lib/auth";
 
 export type Paginated<T> = {
@@ -132,9 +132,10 @@ export function initials(name: string): string {
 export function UserMenu({ user, onLogout }: { user: AdminUser; onLogout: () => void }) {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<ConsoleTheme>("system");
+  const [skin, setSkin] = useState<ConsoleSkin>("site");
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { if (open) setTheme(readConsoleTheme()); }, [open]);
+  useEffect(() => { if (open) { setTheme(readConsoleTheme()); setSkin(readConsoleSkin()); } }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -153,6 +154,7 @@ export function UserMenu({ user, onLogout }: { user: AdminUser; onLogout: () => 
   }, [open]);
 
   const choose = (t: ConsoleTheme) => { setTheme(t); writeConsoleTheme(t); };
+  const chooseSkin = (v: ConsoleSkin) => { setSkin(v); writeConsoleSkin(v); };
   const item = "flex items-center gap-2.5 px-4 py-2.5 text-[14px] w-full text-left transition-colors hover:bg-paper-deep";
 
   return (
@@ -161,7 +163,7 @@ export function UserMenu({ user, onLogout }: { user: AdminUser; onLogout: () => 
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-md transition-colors"
+        className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full transition-colors"
         style={{ color: "var(--o-nav-text)" }}
         onMouseEnter={(e) => (e.currentTarget.style.background = "var(--o-nav-hover)")}
         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
@@ -181,7 +183,7 @@ export function UserMenu({ user, onLogout }: { user: AdminUser; onLogout: () => 
 
       {open && (
         <div
-          className="absolute right-0 top-full mt-2 w-72 bg-paper border border-line rounded-md py-1.5 z-50 animate-[vitorra-fade-in_0.15s_ease-out]"
+          className="absolute right-0 top-full mt-2 w-72 bg-paper border border-line rounded-[var(--o-radius)] py-1.5 z-50 animate-[vitorra-fade-in_0.15s_ease-out]"
           style={{ boxShadow: "var(--o-shadow-pop)" }}
           role="menu"
         >
@@ -197,6 +199,15 @@ export function UserMenu({ user, onLogout }: { user: AdminUser; onLogout: () => 
                 <button key={v} type="button" aria-pressed={theme === v} onClick={() => choose(v)} className="flex-1 justify-center">
                   <Icon className="w-3.5 h-3.5" />{label}
                 </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="px-4 py-3 border-b border-line">
+            <p className="text-[13px] text-ink-muted mb-2">Look</p>
+            <div className="o-seg w-full" role="group" aria-label="Look">
+              {([["site", "New"], ["classic", "Classic"]] as const).map(([v, label]) => (
+                <button key={v} type="button" aria-pressed={skin === v} onClick={() => chooseSkin(v)} className="flex-1 justify-center">{label}</button>
               ))}
             </div>
           </div>

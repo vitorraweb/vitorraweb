@@ -197,7 +197,7 @@ Tests: `Tier1SecurityTest`, `TwoFactorTest`, `TokenScopeTest`, `SessionsTest`, `
 
 ### Console (October 2026)
 
-The admin console is styled after Odoo: dark top bar, app grid, breadcrumb control panel, system fonts at 14px, light/dark mode. Colours come only from the `--o-*` tokens in `globals.css` (never a hex in a console component). Charts use `components/admin/reporting.tsx` (`GraphView` graph ⇄ pivot, `KpiTile`).
+The admin console uses the website's design system (December 2026 upgrade, phase 1): the "site" skin (`.admin-console[data-skin="site"]` in `globals.css`) re-points the `--o-*` tokens to the site palette, Hanken Grotesk, pill buttons, 20px cards and a light top bar, light and dark. The earlier Odoo look remains as `data-skin="classic"` (profile menu → Look, `lib/console-theme.ts`). Colours come only from the `--o-*` tokens (never a hex in a console component). Charts use `components/admin/reporting.tsx` (`GraphView` graph ⇄ pivot, `KpiTile`). Upgrade phases still to come: shell and navigation, notifications, busiest screens, quality.
 
 ### Cinematic layer (October 2026)
 

@@ -31,3 +31,28 @@ export function resolveTheme(t: ConsoleTheme): "light" | "dark" {
   if (t !== "system") return t;
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
+
+/* ─── Console look ─────────────────────────────────────────────────────────────
+   "site": the website's design system (default from December 2026).
+   "classic": the earlier Odoo-style look, kept for a while as a fallback.   */
+export type ConsoleSkin = "site" | "classic";
+const SKIN_KEY = "vitorra_console_skin";
+export const CONSOLE_SKIN_EVENT = "vitorra:console-skin";
+
+export function readConsoleSkin(): ConsoleSkin {
+  try {
+    return localStorage.getItem(SKIN_KEY) === "classic" ? "classic" : "site";
+  } catch {
+    return "site";
+  }
+}
+
+export function writeConsoleSkin(s: ConsoleSkin): void {
+  try {
+    if (s === "site") localStorage.removeItem(SKIN_KEY);
+    else localStorage.setItem(SKIN_KEY, s);
+  } catch {
+    /* private mode: the choice still applies to this page */
+  }
+  window.dispatchEvent(new CustomEvent<ConsoleSkin>(CONSOLE_SKIN_EVENT, { detail: s }));
+}

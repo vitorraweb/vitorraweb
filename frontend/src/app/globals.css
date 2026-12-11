@@ -1719,3 +1719,107 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
   .xmas-float, .xmas-swing { animation: none; }
   .xmas-swing { transform: rotate(-4deg); }
 }
+
+/* ═══ Console, "site" skin (December 2026) ══════════════════════════════════
+   The console in the website's own language (Quiet Authority, shop-front
+   update): a soft grey page, white cards with generous corners, ink type in
+   Hanken Grotesk, black pill buttons, gold as an accent and a line, a light
+   top bar like the site header. Everything above still applies; this only
+   re-points the --o-* tokens and undoes the Odoo squaring. The old look
+   stays as data-skin="classic" (profile menu → Look), see lib/console-theme. */
+.admin-console[data-skin="site"] {
+  --o-canvas:       #F5F5F3;
+  --o-surface:      #FFFFFF;
+  --o-surface-2:    #F8F8F6;
+  --o-hover:        #F1F1ED;
+  --o-selected:     #F7F2E3;
+  --o-text:         #121212;
+  --o-text-2:       #46463F;   /* 9.9:1 on canvas */
+  --o-muted:        #6B6B66;   /* 5.0:1 on canvas */
+  --o-faint:        #74746E;   /* 4.6:1 on white — the floor for any text */
+  --o-line:         #E3E3DE;
+  --o-line-strong:  #CFCFC8;
+  --o-accent:       #C5B27A;
+  --o-accent-text:  #7A6020;   /* 5.9:1 on white */
+  --o-accent-bg:    #F7F2E3;
+  --o-brand:        #121212;   /* black pill buttons, as on the site */
+  --o-brand-hover:  #000000;
+  --o-on-brand:     #FFFFFF;
+  --o-inverse:      #121212;
+  --o-on-inverse:   #F3F1EC;
+  --o-nav-bg:       #FFFFFF;
+  --o-nav-text:     #121212;
+  --o-nav-muted:    #5C5C56;
+  --o-nav-hover:    rgba(18,18,18,0.05);
+  --o-shadow:       0 1px 2px rgba(18,18,18,0.04);
+  --o-shadow-pop:   0 18px 44px rgba(18,18,18,0.14);
+  --o-radius:       14px;
+  --o-grid:         #ECECE8;
+  --o-font: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.admin-console[data-skin="site"][data-theme="dark"] {
+  --o-canvas:       #0F0F0E;
+  --o-surface:      #1A1A18;
+  --o-surface-2:    #21211E;
+  --o-hover:        #2A2A26;
+  --o-selected:     #2E2818;
+  --o-text:         #F3F1EC;
+  --o-text-2:       #D9D6CF;
+  --o-muted:        #A8A398;   /* 7.0:1 on surface */
+  --o-faint:        #96928B;
+  --o-line:         #2E2D29;
+  --o-line-strong:  #45433D;
+  --o-accent-text:  #D9C995;
+  --o-accent-bg:    #2E2818;
+  --o-brand:        #C5B27A;   /* gold pill on dark, as on the site's dark bands */
+  --o-brand-hover:  #D4C49A;
+  --o-on-brand:     #121212;
+  --o-inverse:      #2A2A26;
+  --o-nav-bg:       #141413;
+  --o-nav-text:     #F3F1EC;
+  --o-nav-muted:    #A8A398;
+  --o-nav-hover:    rgba(255,255,255,0.07);
+  --o-shadow:       0 1px 2px rgba(0,0,0,0.4);
+  --o-shadow-pop:   0 18px 44px rgba(0,0,0,0.55);
+  --o-grid:         #2C2B27;
+}
+
+/* Type: the site's voice — tighter, bolder headings. */
+.admin-console[data-skin="site"] :is(.c-title, .o-breadcrumb) { font-size: 21px; font-weight: 650; letter-spacing: -0.015em; }
+.admin-console[data-skin="site"] .o-kpi-value { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; }
+.admin-console[data-skin="site"] .c-panel-title { font-size: 15px; font-weight: 650; letter-spacing: -0.005em; }
+
+/* Top bar: light, with a hairline, like the site header. */
+.admin-console[data-skin="site"] .o-navbar { border-bottom: 1px solid var(--o-line); }
+.admin-console[data-skin="site"] .c-search-trigger { border-color: var(--o-line-strong); background: var(--o-surface-2); border-radius: 999px; }
+.admin-console[data-skin="site"] .c-search-trigger:hover { border-color: var(--o-text); }
+.admin-console[data-skin="site"] .o-navbar .c-kbd { border-color: var(--o-line-strong); }
+.admin-console[data-skin="site"] .c-menu-link[aria-current="page"] { background: transparent; box-shadow: inset 0 -2px 0 var(--o-text); font-weight: 600; }
+.admin-console[data-skin="site"] .c-icon-btn { border-radius: 999px; }
+
+/* Shapes: pill buttons and chips, softly rounded fields, cards with real corners. */
+.admin-console[data-skin="site"] :is(.c-btn, .o-seg) { border-radius: 999px; }
+.admin-console[data-skin="site"] .c-btn { height: 2.375rem; padding: 0 1.05rem; font-weight: 600; }
+.admin-console[data-skin="site"] .c-btn-ghost:hover { background: var(--o-hover); }
+.admin-console[data-skin="site"] :is(.c-btn, .c-icon-btn):active { scale: 0.97; }
+.admin-console[data-skin="site"] :is(.c-input, .c-select) { border-radius: 12px; height: 2.375rem; }
+.admin-console[data-skin="site"] :is(.c-panel, .o-kpi, .c-toolbar) { border-radius: 20px; border-color: var(--o-line); }
+.admin-console[data-skin="site"] .c-toolbar { border-radius: 999px; padding: .4rem .5rem; }
+.admin-console[data-skin="site"] .c-table thead th { background: var(--o-surface); font-size: 12.5px; font-weight: 600; color: var(--o-muted); letter-spacing: .02em; text-transform: uppercase; border-bottom-color: var(--o-line); }
+.admin-console[data-skin="site"] .c-tabs { border-bottom: 0; gap: .4rem; }
+.admin-console[data-skin="site"] .c-tab { border: 1px solid transparent; border-radius: 999px; margin-bottom: 0; padding: .45rem .95rem; }
+.admin-console[data-skin="site"] .c-tab[aria-selected="true"] { background: var(--o-text); color: var(--o-surface); border-color: var(--o-text); }
+.admin-console[data-skin="site"] .c-tab:not([aria-selected="true"]):hover { background: var(--o-hover); }
+/* Older screens: their soft cards and pills keep the site's corners instead of being squared. */
+.admin-console[data-skin="site"] main :is(.rounded-\[24px\], .rounded-\[20px\], .rounded-\[18px\], .rounded-3xl, .rounded-2xl, .rounded-\[28px\]) { border-radius: 20px; }
+.admin-console[data-skin="site"] main :is(.rounded-\[16px\], .rounded-\[14px\], .rounded-xl) { border-radius: 14px; }
+.admin-console[data-skin="site"] main :is(button, a).rounded-full:not(.w-8, .w-7, .w-6, .w-9, .w-10) { border-radius: 999px; }
+.admin-console[data-skin="site"] main :is(input, select, textarea).rounded-full { border-radius: 999px; }
+.admin-console[data-skin="site"] :is(input, select, textarea):focus { border-color: var(--o-text) !important; box-shadow: 0 0 0 3px color-mix(in oklab, var(--o-accent) 35%, transparent); }
+@media (prefers-reduced-motion: reduce) { .admin-console[data-skin="site"] :is(.c-btn, .c-icon-btn):active { scale: 1; } }
+/* Hanken runs a little wider than the system font: menu items and the
+   profile name stay on one line, and a long app menu scrolls instead of wrapping. */
+.admin-console[data-skin="site"] .c-menu-link { white-space: nowrap; padding: 0 .75rem; }
+.admin-console[data-skin="site"] .o-navbar nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.admin-console[data-skin="site"] .o-navbar nav::-webkit-scrollbar { display: none; }
+.admin-console[data-skin="site"] .o-navbar :is(button, a) span { white-space: nowrap; }

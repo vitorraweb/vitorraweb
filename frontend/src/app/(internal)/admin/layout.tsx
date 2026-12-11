@@ -11,7 +11,7 @@ import { routeFor, appFor } from "@/lib/admin-apps";
 import { UserMenu } from "@/components/admin/admin-ui";
 import { NotificationBell } from "@/components/admin/NotificationBell";
 import { CommandPalette } from "@/components/admin/CommandPalette";
-import { CONSOLE_THEME_EVENT, readConsoleTheme, resolveTheme, type ConsoleTheme } from "@/lib/console-theme";
+import { CONSOLE_SKIN_EVENT, CONSOLE_THEME_EVENT, readConsoleSkin, readConsoleTheme, resolveTheme, type ConsoleSkin, type ConsoleTheme } from "@/lib/console-theme";
 
 /* Routes reachable without a session — the guard below skips them entirely. */
 const PUBLIC_PATHS = ["/admin/login", "/admin/forgot-password", "/admin/reset-password"];
@@ -31,6 +31,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [skin, setSkin] = useState<ConsoleSkin>("site");
+
+  // Look: the website design system, or the classic look (profile menu).
+  useEffect(() => {
+    setSkin(readConsoleSkin());
+    const onSkin = (e: Event) => setSkin((e as CustomEvent<ConsoleSkin>).detail);
+    window.addEventListener(CONSOLE_SKIN_EVENT, onSkin);
+    return () => window.removeEventListener(CONSOLE_SKIN_EVENT, onSkin);
+  }, []);
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -115,7 +124,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     matches(href) && !(appFor(pathname)?.items ?? []).some((i) => i.href.length > href.length && i.href.startsWith(href) && matches(i.href));
 
   return (
-    <div className="admin-console min-h-screen" data-theme={theme}>
+    <div className="admin-console min-h-screen" data-theme={theme} data-skin={skin}>
       <header className="o-navbar sticky top-0 z-40">
         <div className="flex items-stretch gap-1 h-[46px] px-2 sm:px-3">
           <Link
