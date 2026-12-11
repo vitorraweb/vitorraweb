@@ -10,6 +10,7 @@ import type { AdminUser } from "@/lib/auth";
 import { routeFor, appFor } from "@/lib/admin-apps";
 import { UserMenu } from "@/components/admin/admin-ui";
 import { ConsoleSidebar } from "@/components/admin/ConsoleSidebar";
+import { ReceptionCard } from "@/components/admin/ReceptionCard";
 import { NotificationBell } from "@/components/admin/NotificationBell";
 import { CommandPalette } from "@/components/admin/CommandPalette";
 import { CONSOLE_SKIN_EVENT, CONSOLE_THEME_EVENT, readConsoleSkin, readConsoleTheme, resolveTheme, type ConsoleSkin, type ConsoleTheme } from "@/lib/console-theme";
@@ -72,6 +73,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       return;
     }
     setUser(u);
+    // A front-desk-only account (the reception tablet) goes straight to the Front desk.
+    const mods = (u.permissions ?? []).filter((p) => p !== "dashboard");
+    if (pathname === "/admin" && role !== "admin" && mods.length > 0 && mods.every((p) => p === "reception")) {
+      router.replace("/admin/front-desk");
+      return;
+    }
     // Defense-in-depth: if the current screen maps to a module/role this user
     // lacks, bounce to the launcher (the backend also returns 403 regardless).
     const current = routeFor(pathname);
@@ -126,6 +133,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!mounted) return null;
   if (PUBLIC_PATHS.includes(pathname)) return <>{children}</>;
   if (!user) return null;
+  // The reception tablet: full screen, no console bars, always the light look.
+  if (pathname === "/admin/front-desk" || pathname.startsWith("/admin/front-desk/")) {
+    return <div className="admin-console min-h-screen" data-theme="light" data-skin="site">{children}</div>;
+  }
 
   // The most specific menu item wins, so /admin/people/calendar lights up
   // "Leave calendar" and not also "Overview" (/admin/people).
@@ -208,10 +219,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {skin === "site" ? (
         <div className="flex">
           <ConsoleSidebar user={user} pathname={pathname} />
-          <main className="min-w-0 flex-1 px-4 sm:px-6 lg:px-8 py-6 mx-auto max-w-[1680px]">{children}</main>
+          <main className="min-w-0 flex-1 px-4 sm:px-6 lg:px-8 py-6 mx-auto max-w-[1680px]"><ReceptionCard />{children}</main>
         </div>
       ) : (
-        <main className="min-w-0 px-4 sm:px-6 py-6 mx-auto max-w-[1680px]">{children}</main>
+        <main className="min-w-0 px-4 sm:px-6 py-6 mx-auto max-w-[1680px]"><ReceptionCard />{children}</main>
       )}
 
       <CommandPalette user={user} open={palette} onClose={() => setPalette(false)} onLogout={logout} />

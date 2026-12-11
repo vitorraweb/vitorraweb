@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Bell, Check, X, MessageSquare, Handshake, ShoppingCart, Wallet, CalendarCheck, Briefcase, CheckSquare, Truck, Megaphone, BellRing, PhoneCall,
+  Bell, Check, X, MessageSquare, Handshake, ShoppingCart, Wallet, CalendarCheck, Briefcase, CheckSquare, Truck, Megaphone, BellRing, PhoneCall, DoorOpen,
 } from "lucide-react";
 import { apiAdmin } from "@/lib/auth";
 
@@ -26,7 +26,7 @@ export const ALERT_COUNTS_EVENT = "vitorra:alert-counts";
 
 const KIND = {
   leads: MessageSquare, sales: Handshake, orders: ShoppingCart, approvals: Wallet, leave: CalendarCheck,
-  hiring: Briefcase, tasks: CheckSquare, suppliers: Truck, screen: Megaphone, calls: PhoneCall,
+  hiring: Briefcase, tasks: CheckSquare, suppliers: Truck, screen: Megaphone, calls: PhoneCall, reception: DoorOpen,
 } as const;
 
 function timeAgo(iso: string): string {

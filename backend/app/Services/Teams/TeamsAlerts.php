@@ -4,8 +4,12 @@ namespace App\Services\Teams;
 
 use App\Models\ContactMessage;
 use App\Models\Enquiry;
+use App\Models\GoogleAdsAccount;
+use App\Models\GoogleAdsCampaignDay;
 use App\Models\Order;
+use App\Models\Visit;
 use App\Services\Marketing\EmailDesigner;
+use App\Services\Reception\FrontDesk;
 
 /**
  * The Teams messages for existing business events. Short, no personal
@@ -25,6 +29,14 @@ class TeamsAlerts
             ->fact('Routed to', $e->assigned_to)
             ->fact('Source', $e->lead_source)
             ->link(EmailDesigner::siteUrl('/admin/enquiries'), 'Open enquiries'));
+    }
+
+    public function visitor(Visit $v): void
+    {
+        $this->notifier->notify('visitor', "visit:{$v->id}", TeamsCard::make('Visitor at reception: '.$v->visitor_name.($v->company ? ' · '.$v->company : ''))
+            ->fact('Here for', FrontDesk::reason($v->reason)['label'])
+            ->fact('Note', $v->note ?: '—')
+            ->link(EmailDesigner::siteUrl('/admin'), 'Answer in the console'));
     }
 
     public function newMessage(ContactMessage $m): void
@@ -63,14 +75,14 @@ class TeamsAlerts
             ->fact('New orders', $summary['orders']['current'] ?? null);
 
         [$from, $to] = match ($period) {
-            'week'       => [now()->subDays(6)->startOfDay(), now()],
+            'week' => [now()->subDays(6)->startOfDay(), now()],
             'last_month' => [now()->subMonthNoOverflow()->startOfMonth(), now()->subMonthNoOverflow()->endOfMonth()],
-            default      => [now()->startOfMonth(), now()],
+            default => [now()->startOfMonth(), now()],
         };
-        $ads = \App\Models\GoogleAdsCampaignDay::betweenDates($from->toDateString(), $to->toDateString());
+        $ads = GoogleAdsCampaignDay::betweenDates($from->toDateString(), $to->toDateString());
         if ((clone $ads)->exists()) {
-            $currency = \App\Models\GoogleAdsAccount::current()?->currency_code ?? '';
-            $leads = \App\Models\Enquiry::where('lead_source', 'google / cpc')->whereBetween('created_at', [$from, $to])->count();
+            $currency = GoogleAdsAccount::current()?->currency_code ?? '';
+            $leads = Enquiry::where('lead_source', 'google / cpc')->whereBetween('created_at', [$from, $to])->count();
             $card->fact('Google Ads spend', trim($currency.' '.number_format((clone $ads)->sum('cost_micros') / 1_000_000, 2)))
                 ->fact('Leads from Google Ads', $leads);
         }

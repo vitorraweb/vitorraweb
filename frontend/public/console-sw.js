@@ -15,7 +15,10 @@ self.addEventListener("push", (event) => {
       icon: "/logo.png",
       badge: "/logo.png",
       tag: data.tag || undefined,
-      data: { url },
+      // A visitor at reception: answer from the alert (Android shows these buttons).
+      actions: Array.isArray(data.actions) ? data.actions.slice(0, 2).map((a) => ({ action: a.action, title: a.title })) : undefined,
+      requireInteraction: Array.isArray(data.actions) || undefined,
+      data: { url, posts: Array.isArray(data.actions) ? Object.fromEntries(data.actions.map((a) => [a.action, a.post])) : {} },
     });
     // Let open console tabs refresh their bell straight away.
     const tabs = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
@@ -25,6 +28,19 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
+  const post = event.action && event.notification.data && event.notification.data.posts && event.notification.data.posts[event.action];
+  if (typeof post === "string" && post.startsWith(self.location.protocol)) {
+    // "I'm coming" / "Busy": tell reception straight away, then confirm on this phone.
+    event.waitUntil((async () => {
+      let ok = false;
+      try { ok = (await fetch(post, { method: "POST", headers: { Accept: "application/json" } })).ok; } catch { ok = false; }
+      await self.registration.showNotification(ok ? "Reception has been told" : "Couldn't reach reception", {
+        body: ok ? (event.action === "coming" ? "They will tell the visitor you are on your way." : "They will tell the visitor about 10 minutes.") : "Open the console to answer.",
+        icon: "/logo.png", badge: "/logo.png", tag: "visit-answer", data: { url: "/admin" },
+      });
+    })());
+    return;
+  }
   const url = new URL((event.notification.data && event.notification.data.url) || "/admin", self.location.origin).href;
   event.waitUntil((async () => {
     const tabs = await self.clients.matchAll({ type: "window", includeUncontrolled: true });

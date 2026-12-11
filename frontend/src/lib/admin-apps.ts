@@ -1,5 +1,5 @@
 import {
-  PhoneCall,
+  PhoneCall, DoorOpen, BookUser,
   Handshake, ShoppingCart, Gauge, Wallet, LineChart, Users, ListChecks, Globe, Settings,
   MessageSquare, Workflow, Contact, Target, LayoutTemplate, CreditCard, FlaskConical,
   TrendingUp, LayoutDashboard, CalendarCheck, Hourglass, Briefcase, CalendarDays,
@@ -50,6 +50,7 @@ export const ADMIN_APPS: AdminApp[] = [
     items: [
       { label: "Today",     href: "/admin/sales/today", icon: CalendarClock, module: ["customers", "prospects"], keywords: "follow ups calls my day to do hot leads" },
       { label: "Enquiries", href: "/admin/enquiries", icon: MessageSquare, module: "enquiries", keywords: "leads quote requests inbox" },
+      { label: "Visits",    href: "/admin/visits",    icon: BookUser,      module: ["reception", "enquiries"], keywords: "visitors book walk in reception front desk office" },
       { label: "Calls",     href: "/admin/calls",     icon: PhoneCall,     module: ["enquiries", "customers"], keywords: "phone calls missed call back voicemail africas talking recording" },
       { label: "Pipeline",  href: "/admin/pipeline",  icon: Workflow,      module: "customers", keywords: "deals stages board kanban" },
       { label: "Customers", href: "/admin/customers", icon: Contact,       module: "customers", keywords: "contacts clients crm" },
@@ -103,6 +104,7 @@ export const ADMIN_APPS: AdminApp[] = [
   {
     id: "operations", name: "Operations", blurb: "Team tasks, meetings, the reception screen and suppliers", icon: ListChecks, area: "Run the company",
     items: [
+      { label: "Front desk", href: "/admin/front-desk", icon: DoorOpen, module: "reception", keywords: "reception tablet check in visitors bookings" },
       { label: "Tasks",     href: "/admin/tasks",     icon: CheckSquare, module: "tasks", keywords: "todo assignments" },
       { label: "Suppliers", href: "/admin/suppliers", icon: Truck,       module: "suppliers", keywords: "vendors onboarding" },
       { label: "Meetings",  href: "/admin/meetings",  icon: Video,       keywords: "teams microsoft join call" },

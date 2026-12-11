@@ -125,6 +125,8 @@ Route::post('/newsletter/unsubscribe', [NewsletterController::class, 'unsubscrib
 // Orders — guest checkout + confirmation lookup by reference
 Route::post('/orders', [OrderController::class, 'store']);
 // Africa's Talking voice callback for the Vitorra number (secret in the path; off until configured).
+// Answer buttons on a phone alert for a visitor at reception (a signed link for one person).
+Route::post('/reception/answer/{visit}/{user}/{answer}', [\App\Http\Controllers\Api\ReceptionController::class, 'answerSigned'])->name('reception.answer')->middleware(['signed', 'throttle:30,1']);
 Route::post('/telephony/voice/{secret}', [\App\Http\Controllers\Api\TelephonyController::class, 'voice'])->middleware('throttle:240,1');
 Route::post('/orders/reserve', [OrderController::class, 'reserve']);
 // Varta battery shop: approved prices + guest checkout (ex-works Kampala).
@@ -456,6 +458,30 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('/fet-trials/{trial}/share', [FetTrialController::class, 'revokeShare']);
             Route::post('/fet-trials/{trial}/review-link', [FetTrialController::class, 'reviewLink']);
             Route::delete('/fet-trials/{trial}/review-link', [FetTrialController::class, 'revokeReviewLink']);
+        });
+        // Front desk: the reception tablet, the visitors book, and the Sales side of a visitor.
+        Route::middleware('perm:reception')->prefix('reception')->group(function () {
+            Route::get('/today', [\App\Http\Controllers\Api\ReceptionController::class, 'today']);
+            Route::get('/lookup', [\App\Http\Controllers\Api\ReceptionController::class, 'lookup'])->middleware('throttle:60,1');
+            Route::get('/staff', [\App\Http\Controllers\Api\ReceptionController::class, 'staff']);
+            Route::post('/visits', [\App\Http\Controllers\Api\ReceptionController::class, 'checkIn'])->middleware('throttle:60,1');
+            Route::get('/visits/{visit}', [\App\Http\Controllers\Api\ReceptionController::class, 'show']);
+            Route::patch('/visits/{visit}', [\App\Http\Controllers\Api\ReceptionController::class, 'update']);
+            Route::post('/visits/{visit}/realert', [\App\Http\Controllers\Api\ReceptionController::class, 'realert'])->middleware('throttle:20,1');
+            Route::post('/visits/{visit}/met', [\App\Http\Controllers\Api\ReceptionController::class, 'met']);
+            Route::post('/visits/{visit}/left', [\App\Http\Controllers\Api\ReceptionController::class, 'left']);
+            Route::get('/slots', [\App\Http\Controllers\Api\ReceptionController::class, 'slots']);
+            Route::post('/bookings', [\App\Http\Controllers\Api\ReceptionController::class, 'storeBooking']);
+            Route::post('/bookings/{booking}/cancel', [\App\Http\Controllers\Api\ReceptionController::class, 'cancelBooking']);
+        });
+        Route::middleware('perm:reception,enquiries')->get('/reception/book', [\App\Http\Controllers\Api\ReceptionController::class, 'book']);
+        Route::middleware('perm:reception,enquiries')->get('/reception/bookings', [\App\Http\Controllers\Api\ReceptionController::class, 'bookings']);
+        Route::get('/reception/mine', [\App\Http\Controllers\Api\ReceptionController::class, 'mine']);
+        Route::post('/reception/visits/{visit}/answer', [\App\Http\Controllers\Api\ReceptionController::class, 'answer'])->middleware('throttle:30,1');
+        Route::post('/reception/visits/{visit}/met-by-me', [\App\Http\Controllers\Api\ReceptionController::class, 'metByMe']);
+        Route::middleware('role:admin')->group(function () {
+            Route::get('/reception/settings', [\App\Http\Controllers\Api\ReceptionController::class, 'settings']);
+            Route::put('/reception/settings', [\App\Http\Controllers\Api\ReceptionController::class, 'saveSettings']);
         });
         // Phone line: call log, click to call, settings (admin only for settings).
         Route::middleware('perm:enquiries,customers')->group(function () {

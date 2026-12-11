@@ -21,7 +21,8 @@ class Alerts
     /** category => [label shown in Profile, the console app it counts towards] */
     public const CATEGORIES = [
         'leads' => ['New enquiries and leads', 'sales'],
-        'calls'     => ['Phone calls: incoming, missed and voicemail', 'sales'],
+        'calls' => ['Phone calls: incoming, missed and voicemail', 'sales'],
+        'reception' => ['Visitors at reception and visits booked with you', 'sales'],
         'sales' => ['Enquiries assigned to you and customer replies', 'sales'],
         'orders' => ['Orders and payments', 'orders'],
         'approvals' => ['Money waiting for your approval', 'accounting'],
@@ -43,9 +44,9 @@ class Alerts
     }
 
     /** Alert particular people. @param iterable<User> $users */
-    public static function toUsers(iterable $users, string $category, string $title, string $body, string $url, ?int $exceptUserId = null): void
+    public static function toUsers(iterable $users, string $category, string $title, string $body, string $url, ?int $exceptUserId = null, array $extra = []): void
     {
-        self::send(collect($users)->filter(), $category, $title, $body, $url, $exceptUserId);
+        self::send(collect($users)->filter(), $category, $title, $body, $url, $exceptUserId, $extra);
     }
 
     public static function wantsPush(User $user, string $category): bool
@@ -59,7 +60,7 @@ class Alerts
         return User::whereIn('role', ['admin', 'ops'])->get();
     }
 
-    private static function send(Collection $users, string $category, string $title, string $body, string $url, ?int $exceptUserId): void
+    private static function send(Collection $users, string $category, string $title, string $body, string $url, ?int $exceptUserId, array $extra = []): void
     {
         $users = $users->reject(fn (User $u) => $exceptUserId && $u->id === $exceptUserId)->unique('id')->values();
         if ($users->isEmpty()) {
@@ -67,7 +68,7 @@ class Alerts
         }
         try {
             $app = self::CATEGORIES[$category][1] ?? 'sales';
-            Notification::send($users, new ConsoleAlert($category, $title, Str::limit($body, 160), $url, $app));
+            Notification::send($users, new ConsoleAlert($category, $title, Str::limit($body, 160), $url, $app, $extra));
         } catch (\Throwable $e) {
             Log::warning('Console alert failed', ['category' => $category, 'error' => $e->getMessage()]);
         }

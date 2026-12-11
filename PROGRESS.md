@@ -3001,3 +3001,13 @@ Africa's Talking Voice, ready for the day the account and a Ugandan number exist
 - **Settings → Phone line** (admin): who answers each line, opening hours (Kampala), recording on/off (plays a notice first).
 - Code: `TelephonyController`, `CallController`, `Services/Telephony/{AfricasTalking,CallerMatch}`, `phone_calls` table, `TelephonyTest`.
 - Waiting on: the Africa's Talking reply (number process, rental, per-minute rates, top-up), Finance approval, who answers each line, hours, and a decision on recording.
+
+## Front desk: the reception tablet (11 December 2026) — built, not yet live
+
+Solomon asked for a booking tablet so the receptionist handles walk-ins and Sales stays on its work. Drawn first (9 screens, approved), then built.
+- **Tablet app** `/admin/front-desk` (installs full screen from `public/frontdesk.webmanifest`; two tablets stay in step by refreshing every few seconds): **Today** (who is at reception and whether Sales answered; today's bookings with Arrived), **Check in** (phone first: a known customer fills in with a short history, no prices; then reason, note, consent), the visitor panel ("Tell the visitor: Sarah is coming, in about 2 minutes", alert again, change reason, left unseen), **Bookings** (week view; book a half-hour with a person, free times only; WhatsApp confirmation in one tap) and the **Visitors book**. Covers names after 10 minutes untouched.
+- **Who is told:** Settings → Front desk (admin): alerted first (all together), backup after N minutes (default 3, `reception:escalate` every minute), Operations visits (interviews, suppliers). Meetings go to the person chosen; a booked visitor goes to the person booked. Agreed set-up: Sarah and Thurayya first, Joseph as backup.
+- **Sales side:** a card at the top of every console page while a visitor waits for you (I'm coming / Busy, 10 min / Pass it on, then I've met them); console alert kind `reception`; phone alerts carry the two answer buttons on Android (signed, 30-minute links per person, `reception.answer`); optional Teams event `visitor`. **Sales → Visits** shows the week's bookings and the visitors book. `reception:remind` at 07:30 tells staff of the day's bookings.
+- **Records:** a sales visitor with an email becomes a walk-in enquiry (`lead_source` walk_in) the first time, and a "visit" on their timeline every time.
+- **Access:** module `reception` (Front desk). The receptionist's account has only that ticked and lands straight in the tablet app; it cannot open prices, stock, quotations or finance.
+- Code: `ReceptionController`, `Services/Reception/FrontDesk`, `visits` + `visit_bookings` tables, `config/reception.php`, `components/frontdesk/*`, `ReceptionCard`, `FrontDeskSettings`, `ReceptionTest` (12).

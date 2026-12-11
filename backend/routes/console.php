@@ -96,3 +96,7 @@ Schedule::command('screen:watch')->everyMinute()->withoutOverlapping();
 
 // Website orders left unpaid: one reminder email per order, 1–24 hours later.
 Schedule::command('orders:remind-unpaid')->everyFifteenMinutes()->withoutOverlapping();
+
+// Front desk: pass an unanswered visitor to the backup; remind staff of today's bookings.
+Schedule::command('reception:escalate')->everyMinute()->withoutOverlapping();
+Schedule::command('reception:remind')->timezone('Africa/Kampala')->dailyAt('07:30');

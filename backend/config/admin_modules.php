@@ -41,6 +41,7 @@ return [
         'quotations'         => 'Quotations',
         'google_ads'         => 'Google Ads',
         'screen_ads'         => 'Street screen bookings',
+        'reception'          => 'Front desk (reception tablet)',
     ],
 
     // department key => human label

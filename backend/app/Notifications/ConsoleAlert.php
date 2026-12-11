@@ -21,6 +21,7 @@ class ConsoleAlert extends Notification
         private readonly string $body,
         private readonly string $url,
         private readonly string $app,
+        private readonly array $extra = [],
     ) {}
 
     /** @return array<int, string> */
@@ -32,6 +33,6 @@ class ConsoleAlert extends Notification
     /** @return array<string, mixed> */
     public function toArray(object $notifiable): array
     {
-        return ['category' => $this->category, 'app' => $this->app, 'title' => $this->title, 'body' => $this->body, 'url' => $this->url];
+        return ['category' => $this->category, 'app' => $this->app, 'title' => $this->title, 'body' => $this->body, 'url' => $this->url, ...$this->extra];
     }
 }

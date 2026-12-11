@@ -27,6 +27,7 @@ return [
         'new_message'      => 'New contact-form message',
         'new_order'        => 'New order or FET reservation',
         'executive_report' => 'Executive report sent',
+        'visitor'          => 'Visitor waiting at reception',
     ],
 
     // Teams tab single sign-on (Microsoft Entra ID, single tenant).

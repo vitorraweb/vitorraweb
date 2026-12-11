@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Alerts\PushSender;
 use App\Support\Alerts;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\URL;
 
 /**
  * Delivers any console notification to the person's browsers as well, unless
@@ -37,6 +38,13 @@ class WebPushChannel
             'url' => (string) ($data['url'] ?? '/admin'),
             'tag' => $category.'-'.($notification->id ?? uniqid()),
         ];
+        // A visitor at reception: answer straight from the alert (Android shows the buttons).
+        // Each button is a short-lived signed link for this person only; the service worker posts it.
+        if ($category === 'reception' && ! empty($data['visit_id'])) {
+            $link = fn (string $answer) => URL::temporarySignedRoute('reception.answer', now()->addMinutes(30), ['visit' => (int) $data['visit_id'], 'user' => $notifiable->id, 'answer' => $answer]);
+            $payload['tag'] = 'visit-'.(int) $data['visit_id'];
+            $payload['actions'] = [['action' => 'coming', 'title' => "I'm coming", 'post' => $link('coming')], ['action' => 'busy', 'title' => 'Busy, 10 min', 'post' => $link('busy')]];
+        }
 
         $sender = $this->sender;
         defer(function () use ($sender, $subs, $payload) {
