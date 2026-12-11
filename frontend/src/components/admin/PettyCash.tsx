@@ -62,7 +62,7 @@ export function PettyCash() {
         <input className="c-input w-64" placeholder="Search number, paid to or purpose…" value={q} onChange={(e) => setQ(e.target.value)} />
         <button type="button" className="c-btn c-btn-primary ml-auto" onClick={() => { setMsg(""); setEditing("new"); }}><Plus className="w-4 h-4" />New petty cash voucher</button>
       </div>
-      {msg && <p className="text-sm mb-3" style={{ color: /voided|Saved|saved/.test(msg) ? "#16A34A" : "#C0392B" }}>{msg}</p>}
+      {msg && <p className="text-sm mb-3" style={{ color: /voided|Saved|saved/.test(msg) ? "var(--o-success)" : "var(--o-danger)" }}>{msg}</p>}
 
       {editing && <VoucherForm voucher={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={(v, text) => { setEditing(null); setMsg(text); void load(); void v; }} />}
 
@@ -182,7 +182,7 @@ function VoucherForm({ voucher, onClose, onSaved }: { voucher: Voucher | null; o
             <label className="block">Received by<input className="c-input w-full mt-1" maxLength={120} value={receivedBy} onChange={(e) => setReceivedBy(e.target.value)} placeholder={paidTo || "Name of the person receiving"} /></label>
           </div>
           <p className="text-[12px] text-ink-muted">The voucher is numbered when you save it. Signatures and dates are written on the printed copy.</p>
-          {error && <p className="text-[13px]" style={{ color: "#C0392B" }}>{error}</p>}
+          {error && <p className="text-[13px]" style={{ color: "var(--o-danger)" }}>{error}</p>}
         </div>
 
         <div className="flex flex-wrap justify-end gap-2 px-5 py-3 border-t border-line">

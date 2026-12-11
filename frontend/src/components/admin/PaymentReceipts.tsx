@@ -85,7 +85,7 @@ export function RecordPaymentDialog({ invoice, accounts, onClose, onDone, kind =
             <input type="number" min={0} step={invoice.currency === "UGX" ? 1 : 0.01} className="c-input w-full mt-1" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </label>
           {minor > 0 && minor <= invoice.balance && (
-            <p className="text-[12px]" style={{ color: part ? "#9c6416" : "#16A34A" }}>
+            <p className="text-[12px]" style={{ color: part ? "#9c6416" : "var(--o-success)" }}>
               {part ? `Part payment — ${money(invoice.currency, invoice.balance - minor)} will remain.` : `Pays the ${isOrder ? "order" : "invoice"} in full.`}
             </p>
           )}
@@ -108,7 +108,7 @@ export function RecordPaymentDialog({ invoice, accounts, onClose, onDone, kind =
               {usable.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
             </select>
           </label>
-          {error && <p className="text-[12.5px]" style={{ color: "#C0392B" }}>{error}</p>}
+          {error && <p className="text-[12.5px]" style={{ color: "var(--o-danger)" }}>{error}</p>}
         </div>
         <div className="flex justify-end gap-2 px-4 py-3 border-t border-line">
           <button onClick={onClose} className="c-btn">Cancel</button>
@@ -130,7 +130,7 @@ function ReceiptLine({ r, showInvoice, onSend }: { r: ReceiptRow; showInvoice?: 
           <span className="text-[13px] font-semibold text-ink" style={void_ ? { textDecoration: "line-through" } : undefined}>{r.number}</span>
           <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style={
             void_ ? { background: "rgba(192,57,43,0.1)", color: "var(--o-danger)" }
-              : r.fully_settled ? { background: "rgba(22,163,74,0.12)", color: "#16A34A" } : { background: "rgba(156,100,22,0.12)", color: "#9c6416" }
+              : r.fully_settled ? { background: "rgba(22,163,74,0.12)", color: "var(--o-success)" } : { background: "rgba(156,100,22,0.12)", color: "#9c6416" }
           }>{void_ ? "void" : r.fully_settled ? "paid in full" : r.document_type === "order" && r.paid_before === 0 ? "deposit" : "part payment"}</span>
           {r.emailed_at && <span className="text-[11px] text-ink-muted">emailed {day(r.emailed_at)}</span>}
         </div>
@@ -188,7 +188,7 @@ function DocReceipts({ url, empty, showInvoice }: { url: string; empty: string; 
       {rows.length === 0
         ? <p className="text-[12px] text-ink-muted px-1">{empty}</p>
         : rows.map((r) => <ReceiptLine key={r.id} r={r} showInvoice={showInvoice} onSend={setSending} />)}
-      {msg && <p className="text-[12px] px-1" style={{ color: "#16A34A" }}>{msg}</p>}
+      {msg && <p className="text-[12px] px-1" style={{ color: "var(--o-success)" }}>{msg}</p>}
       {sending && <SendReceipt r={sending} onClose={() => setSending(null)} onSent={(s) => { setSending(null); setMsg(s); load(); }} />}
     </div>
   );
@@ -235,7 +235,7 @@ export function PaymentReceiptsRegister() {
           {rows.filter((r) => r.status === "issued").length} receipts · received {Object.entries(totals).map(([c, a]) => money(c, a)).join(" + ")}
         </p>
       )}
-      {msg && <p className="text-sm mb-3" style={{ color: "#16A34A" }}>{msg}</p>}
+      {msg && <p className="text-sm mb-3" style={{ color: "var(--o-success)" }}>{msg}</p>}
 
       {loading ? <div className="flex items-center gap-2 text-sm text-ink-muted"><Loader2 className="w-4 h-4 animate-spin" />Loading…</div>
         : rows.length === 0 ? <Empty label="No receipts in this view. A receipt is issued for every payment recorded on an order or approved on an invoice." />

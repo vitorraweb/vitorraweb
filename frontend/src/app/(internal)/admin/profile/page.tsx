@@ -61,7 +61,7 @@ export default function AdminProfilePage() {
       {user && (
         <div className="bg-white rounded-[20px] border border-black/[0.06] p-6 mb-5">
           <div className="flex items-center gap-4">
-            <span className="flex items-center justify-center w-12 h-12 rounded-full text-sm font-bold shrink-0" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+            <span className="flex items-center justify-center w-12 h-12 rounded-full text-sm font-bold shrink-0" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
               {initials(user.name)}
             </span>
             <div className="min-w-0">
@@ -166,7 +166,7 @@ function PwInput({ value, onChange, show, placeholder, autoComplete }: {
         className="w-full text-sm rounded-xl px-3.5 py-2.5 pr-10 border outline-none focus:border-[var(--o-accent)]"
         style={{ borderColor: "rgba(0,0,0,0.12)", background: "var(--o-surface)" }}
       />
-      <button type="button" onClick={() => setReveal((r) => !r)} className="absolute right-3 top-1/2 -translate-y-1/2" style={{ color: "var(--o-faint)" }} tabIndex={-1}>
+      <button type="button" onClick={() => setReveal((r) => !r)} className="absolute right-3 top-1/2 -translate-y-1/2" style={{ color: "var(--o-faint)" }} tabIndex={-1} aria-label={show || reveal ? "Hide password" : "Show password"}>
         {show || reveal ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
       </button>
     </div>
@@ -175,11 +175,11 @@ function PwInput({ value, onChange, show, placeholder, autoComplete }: {
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
-    <div>
-      <label className="text-[11px] font-bold uppercase tracking-[0.1em] block mb-1.5" style={{ color: "var(--o-faint)" }}>{label}</label>
+    <label className="block">
+      <span className="text-[11px] font-bold uppercase tracking-[0.1em] block mb-1.5" style={{ color: "var(--o-faint)" }}>{label}</span>
       {children}
-      {hint && <p className="mt-1.5 text-xs" style={{ color: "var(--o-faint)" }}>{hint}</p>}
-    </div>
+      {hint && <span className="mt-1.5 block text-xs" style={{ color: "var(--o-faint)" }}>{hint}</span>}
+    </label>
   );
 }
 

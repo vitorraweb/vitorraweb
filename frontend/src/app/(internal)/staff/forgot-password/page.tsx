@@ -63,7 +63,7 @@ export default function StaffForgotPasswordPage() {
                 <Label className="mb-2" style={{ color: "#1E1E1E" }}>Email</Label>
                 <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@vitorra.org" className="h-11 rounded-xl px-3.5 focus-visible:ring-[#C5B27A]/30 focus-visible:border-[#C5B27A]" required autoFocus />
               </div>
-              {error && <p className="text-sm" style={{ color: "#C0392B" }}>{error}</p>}
+              {error && <p className="text-sm" style={{ color: "var(--o-danger)" }}>{error}</p>}
               <button type="submit" disabled={loading} className="btn-primary w-full" style={{ justifyContent: "center", opacity: loading ? 0.7 : 1 }}>
                 {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Sending…</> : "Send reset link"}
               </button>

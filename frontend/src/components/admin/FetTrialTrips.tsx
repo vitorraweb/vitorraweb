@@ -168,13 +168,13 @@ export default function FetTrialTrips({
           <p className="text-[11px] mt-2.5" style={{ color: "var(--o-faint)" }}>
             Fuel used is worked out for you: fuel at departure + issued + top-up − fuel on return.
           </p>
-          <button onClick={createTrip} disabled={busy} className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: busy ? 0.7 : 1 }}>
+          <button onClick={createTrip} disabled={busy} className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: busy ? 0.7 : 1 }}>
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}Add trip
           </button>
         </div>
       )}
 
-      {msg && <p className="text-sm mb-3" style={{ color: /save/i.test(msg) ? "#16A34A" : "#C0392B" }}>{msg}</p>}
+      {msg && <p className="text-sm mb-3" style={{ color: /save/i.test(msg) ? "var(--o-success)" : "var(--o-danger)" }}>{msg}</p>}
 
       {trial.trips.length === 0 ? (
         <p className="text-sm py-8 text-center" style={{ color: "var(--o-faint)" }}>
@@ -265,7 +265,7 @@ export default function FetTrialTrips({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 mt-4">
-                      <button onClick={saveTrip} disabled={busy} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+                      <button onClick={saveTrip} disabled={busy} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
                         <Save className="w-3.5 h-3.5" />Save
                       </button>
                       {t.status === "excluded" ? (

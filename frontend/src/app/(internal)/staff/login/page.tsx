@@ -94,7 +94,7 @@ export default function StaffLoginPage() {
               <p className="mt-2 text-xs" style={{ color: "#999" }}>Open your authenticator app and enter the current code. Lost your device? Use a recovery code.</p>
             </div>
           )}
-          {error && <p className="text-sm" style={{ color: "#C0392B" }}>{error}</p>}
+          {error && <p className="text-sm" style={{ color: "var(--o-danger)" }}>{error}</p>}
           <button type="submit" disabled={loading} className="btn-primary w-full" style={{ justifyContent: "center", opacity: loading ? 0.7 : 1 }}>
             {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Signing in…</> : twoFactor ? "Verify & sign in" : "Sign in"}
           </button>

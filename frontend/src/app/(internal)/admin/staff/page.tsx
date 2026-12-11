@@ -212,7 +212,7 @@ export default function StaffPage() {
           </div>
           <p className="text-xs mt-3" style={{ color: "var(--o-faint)" }}>Access defaults to the department&apos;s screens. You can fine-tune it after creating the account.</p>
           {addMsg && <p className="text-sm mt-2" style={{ color: "var(--o-danger)" }}>{addMsg}</p>}
-          <button onClick={createStaff} disabled={adding} className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: adding ? 0.7 : 1 }}>
+          <button onClick={createStaff} disabled={adding} className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: adding ? 0.7 : 1 }}>
             {adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}Create account
           </button>
         </div>
@@ -382,7 +382,7 @@ export default function StaffPage() {
 
                     {/* Actions */}
                     <div className="flex flex-wrap items-center gap-2 mt-4">
-                      <button onClick={saveStaff} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}><Save className="w-3.5 h-3.5" />Save</button>
+                      <button onClick={saveStaff} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><Save className="w-3.5 h-3.5" />Save</button>
                       <button onClick={() => removeStaff(d.id)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "rgba(192,57,43,0.08)", color: "var(--o-danger)" }}><Trash2 className="w-3.5 h-3.5" />Remove</button>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t" style={{ borderColor: "rgba(0,0,0,0.06)" }}>
@@ -390,7 +390,7 @@ export default function StaffPage() {
                       <input value={pw} onChange={(e) => setPw(e.target.value)} type="text" placeholder="New password (8+)" className="text-sm rounded-xl px-3 py-1.5 border" style={inputStyle} />
                       <button onClick={() => resetPassword(d.id)} className="text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-surface-2)", color: "var(--o-text-2)" }}>Set</button>
                     </div>
-                    {rowMsg && <p className="text-sm mt-3" style={{ color: /fail|cannot|must|invalid/i.test(rowMsg) ? "#C0392B" : "#16A34A" }}>{rowMsg}</p>}
+                    {rowMsg && <p className="text-sm mt-3" style={{ color: /fail|cannot|must|invalid/i.test(rowMsg) ? "var(--o-danger)" : "var(--o-success)" }}>{rowMsg}</p>}
                   </div>
                 )}
               </div>

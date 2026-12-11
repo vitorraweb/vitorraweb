@@ -1328,6 +1328,7 @@ a[aria-label$="home"]::after { content: ""; position: absolute; inset: -6px -4px
   --o-brand:        #7A6020;   /* primary buttons — white text 5.9:1 */
   --o-brand-hover:  #634E1A;
   --o-on-brand:     #FFFFFF;
+  --o-on-accent:    #1E1E1E;   /* text on a gold fill, light and dark alike (8.6:1) */
   --o-inverse:      #1E1E1E;
   --o-on-inverse:   #F3F1EC;
   --o-nav-bg:       #1E1E1E;
@@ -1736,7 +1737,7 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
   --o-text:         #121212;
   --o-text-2:       #46463F;   /* 9.9:1 on canvas */
   --o-muted:        #6B6B66;   /* 5.0:1 on canvas */
-  --o-faint:        #74746E;   /* 4.6:1 on white — the floor for any text */
+  --o-faint:        #6E6E68;   /* 4.5:1+ on every light surface — the floor for any text */
   --o-line:         #E3E3DE;
   --o-line-strong:  #CFCFC8;
   --o-accent:       #C5B27A;
@@ -1852,3 +1853,9 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
   transition: background-color .15s, border-color .15s;
 }
 .admin-console[data-skin="site"] input[type="file"]::file-selector-button:hover { background: var(--o-hover); border-color: var(--o-text); }
+
+/* Keyboard focus: one clear ring on everything you can press (WCAG 2.4.7 / 1.4.11).
+   Dark gold reads 5.9:1 on white, light gold-ink 9:1+ in dark mode. */
+.admin-console[data-skin="site"] :is(a, button, summary, [role="tab"], [role="switch"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--o-accent-text); outline-offset: 2px;
+}

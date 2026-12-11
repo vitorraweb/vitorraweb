@@ -210,7 +210,7 @@ export default function TasksPage() {
             </div>
           </div>
           {addMsg && <p className="text-sm mt-3" style={{ color: "var(--o-danger)" }}>{addMsg}</p>}
-          <button onClick={createTask} disabled={adding} className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: adding ? 0.7 : 1 }}>
+          <button onClick={createTask} disabled={adding} className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: adding ? 0.7 : 1 }}>
             {adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}Create task
           </button>
         </div>
@@ -223,7 +223,7 @@ export default function TasksPage() {
             {label}
           </button>
         ))}
-        <button onClick={() => setMine((m) => !m)} className="ml-1 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors" style={mine ? { background: "var(--o-accent)", color: "var(--o-text)" } : { background: "var(--o-surface)", color: "var(--o-muted)", border: "1px solid rgba(0,0,0,0.08)" }}>
+        <button onClick={() => setMine((m) => !m)} className="ml-1 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors" style={mine ? { background: "var(--o-accent)", color: "var(--o-on-accent)" } : { background: "var(--o-surface)", color: "var(--o-muted)", border: "1px solid rgba(0,0,0,0.08)" }}>
           Assigned to me
         </button>
       </div>
@@ -248,7 +248,7 @@ export default function TasksPage() {
                     <p className="font-semibold text-sm truncate" style={{ color: t.status === "done" ? "#999" : "#1E1E1E", textDecoration: t.status === "done" ? "line-through" : "none" }}>{t.title}</p>
                     <div className="flex items-center gap-3 mt-0.5 text-xs" style={{ color: "var(--o-faint)" }}>
                       <span className="inline-flex items-center gap-1"><UserIcon className="w-3 h-3" />{t.assignee?.name ?? "Unassigned"}</span>
-                      {t.due_date && <span className="inline-flex items-center gap-1" style={{ color: overdue ? "#C0392B" : "#999" }}><CalendarClock className="w-3 h-3" />{fmt(t.due_date)}</span>}
+                      {t.due_date && <span className="inline-flex items-center gap-1" style={{ color: overdue ? "var(--o-danger)" : "#999" }}><CalendarClock className="w-3 h-3" />{fmt(t.due_date)}</span>}
                     </div>
                   </button>
                   <span className="text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full shrink-0 hidden sm:inline" style={PRIORITY_STYLE[t.priority] ?? PRIORITY_STYLE.normal}>{t.priority}</span>
@@ -278,10 +278,10 @@ export default function TasksPage() {
                       {t.creator?.name ? `Created by ${t.creator.name}` : ""}{t.creator?.name && me?.id ? " · " : ""}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
-                      <button onClick={saveTask} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}><Save className="w-3.5 h-3.5" />Save</button>
+                      <button onClick={saveTask} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><Save className="w-3.5 h-3.5" />Save</button>
                       <button onClick={() => removeTask(d.id)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "rgba(192,57,43,0.08)", color: "var(--o-danger)" }}><Trash2 className="w-3.5 h-3.5" />Delete</button>
                     </div>
-                    {rowMsg && <p className="text-sm mt-3" style={{ color: /fail|only|cannot/i.test(rowMsg) ? "#C0392B" : "#16A34A" }}>{rowMsg}</p>}
+                    {rowMsg && <p className="text-sm mt-3" style={{ color: /fail|only|cannot/i.test(rowMsg) ? "var(--o-danger)" : "var(--o-success)" }}>{rowMsg}</p>}
                   </div>
                 )}
               </div>
@@ -296,7 +296,7 @@ export default function TasksPage() {
 function MiniStat({ label, value, alert }: { label: string; value: string | number; alert?: boolean }) {
   return (
     <div className="bg-white rounded-[18px] p-4 border border-black/[0.05]">
-      <p style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontSize: "28px", fontWeight: 700, lineHeight: 1, color: alert ? "#C0392B" : "#1E1E1E" }}>{value}</p>
+      <p style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontSize: "28px", fontWeight: 700, lineHeight: 1, color: alert ? "var(--o-danger)" : "#1E1E1E" }}>{value}</p>
       <p className="mt-1 text-xs font-semibold" style={{ color: "var(--o-faint)" }}>{label}</p>
     </div>
   );

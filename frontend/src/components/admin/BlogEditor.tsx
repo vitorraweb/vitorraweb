@@ -196,7 +196,7 @@ export default function BlogEditor({ postId }: { postId?: number }) {
         {notice && <p className="text-sm" style={{ color: "var(--o-success)" }}>{notice}</p>}
 
         <div className="flex items-center gap-3 pt-4 border-t" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
-          <button onClick={() => save("published")} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: saving ? 0.7 : 1 }}>
+          <button onClick={() => save("published")} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: saving ? 0.7 : 1 }}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {form.status === "published" ? "Save & keep published" : "Publish"}
           </button>

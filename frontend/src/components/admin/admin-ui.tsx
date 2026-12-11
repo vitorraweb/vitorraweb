@@ -114,8 +114,8 @@ export function formatRelativeTime(iso: string, now: number): string {
 export function LiveDot() {
   return (
     <span className="relative inline-flex w-2 h-2">
-      <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: "#16A34A" }} />
-      <span className="relative inline-flex rounded-full w-2 h-2" style={{ background: "#16A34A" }} />
+      <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style={{ background: "var(--o-success)" }} />
+      <span className="relative inline-flex rounded-full w-2 h-2" style={{ background: "var(--o-success)" }} />
     </span>
   );
 }

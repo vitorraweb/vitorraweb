@@ -227,7 +227,7 @@ export default function ConsoleHome() {
                     <app.icon className="w-8 h-8" aria-hidden="true" />
                   </span>
                   {n > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center text-[12px] font-semibold" style={{ background: "var(--o-danger)", color: "#fff", boxShadow: "0 0 0 2px var(--o-canvas)" }}>
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center text-[12px] font-semibold" style={{ background: "var(--o-danger)", color: "var(--o-surface)", boxShadow: "0 0 0 2px var(--o-canvas)" }}>
                       {n > 99 ? "99+" : n}
                     </span>
                   )}

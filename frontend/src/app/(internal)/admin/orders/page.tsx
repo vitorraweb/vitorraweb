@@ -229,7 +229,7 @@ function Detail({ label, value }: { label: string; value: string }) {
 
 function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} className="text-xs font-semibold px-3.5 py-2 rounded-full capitalize transition-colors" style={{ background: active ? "#1E1E1E" : "#FFFFFF", color: active ? "#FFFFFF" : "#777777", border: "1px solid rgba(0,0,0,0.06)" }}>
+    <button onClick={onClick} className="text-xs font-semibold px-3.5 py-2 rounded-full capitalize transition-colors" style={{ background: active ? "var(--o-text)" : "var(--o-surface)", color: active ? "var(--o-surface)" : "var(--o-muted)", border: "1px solid var(--o-line)" }}>
       {children}
     </button>
   );
@@ -320,7 +320,7 @@ function Installments({ orderId, total, currency, onPaymentStatus }: { orderId: 
                     <button onClick={() => mark(p.id, "unpay")} className="text-[11px] font-semibold px-2 py-0.5 rounded-full" style={{ background: "var(--o-surface-2)", color: "var(--o-muted)" }}>Undo</button>
                   </>
                 ) : (
-                  <button onClick={() => mark(p.id, "pay")} className="text-[11px] font-semibold px-2.5 py-1 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>Record payment</button>
+                  <button onClick={() => mark(p.id, "pay")} className="text-[11px] font-semibold px-2.5 py-1 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>Record payment</button>
                 )}
               </div>
             ))}
@@ -349,7 +349,7 @@ function Installments({ orderId, total, currency, onPaymentStatus }: { orderId: 
           <span className="text-xs" style={{ color: "var(--o-faint)" }}>Split {money(total, currency)} into</span>
           <input type="number" min={1} max={24} value={parts} onChange={(e) => setParts(Number(e.target.value))} className="rounded-lg px-2 py-1 border w-16 text-xs" style={{ borderColor: "rgba(0,0,0,0.12)", background: "var(--o-surface)" }} />
           <span className="text-xs" style={{ color: "var(--o-faint)" }}>parts (monthly)</span>
-          <button onClick={generate} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}><Plus className="w-3.5 h-3.5" />Set up plan</button>
+          <button onClick={generate} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><Plus className="w-3.5 h-3.5" />Set up plan</button>
         </div>
       )}
     </div>

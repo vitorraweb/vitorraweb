@@ -158,7 +158,7 @@ export default function SettingsPage() {
         {error && <p className="text-sm" style={{ color: "var(--o-danger)" }}>{error}</p>}
 
         <div className="flex items-center gap-3 pt-2">
-          <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: saving ? 0.7 : 1 }}>
+          <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: saving ? 0.7 : 1 }}>
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}Save settings
           </button>
           {saved && <span className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--o-success)" }}><Check className="w-4 h-4" />Saved</span>}
@@ -182,13 +182,13 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-[0.9fr_1.1fr] sm:items-center gap-2 sm:gap-4">
-      <div>
+    <label className="grid grid-cols-1 sm:grid-cols-[0.9fr_1.1fr] sm:items-center gap-2 sm:gap-4">
+      <span>
         <span className="block text-sm font-medium" style={{ color: "var(--o-text)" }}>{label}</span>
         {hint && <span className="block text-xs" style={{ color: "var(--o-faint)" }}>{hint}</span>}
-      </div>
+      </span>
       {children}
-    </div>
+    </label>
   );
 }
 
@@ -200,6 +200,7 @@ function Toggle({ label, value, onChange }: { label: string; value: boolean; onC
         type="button"
         role="switch"
         aria-checked={value}
+        aria-label={label}
         onClick={() => onChange(!value)}
         className="relative w-11 h-6 rounded-full transition-colors shrink-0"
         style={{ background: value ? "#C5B27A" : "#D8D8D8" }}

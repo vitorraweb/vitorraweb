@@ -207,7 +207,7 @@ function ContactCard({
         <div className="flex items-center gap-2 mb-1">
           <span
             className="flex items-center justify-center w-7 h-7 rounded-full text-[10px] font-bold shrink-0"
-            style={{ background: contact.owner ? "#C5B27A" : "#F2F2F2", color: contact.owner ? "#1E1E1E" : "#BBB" }}
+            style={{ background: contact.owner ? "var(--o-accent)" : "var(--o-surface-2)", color: contact.owner ? "var(--o-on-accent)" : "var(--o-muted)" }}
             title={contact.owner ? `Owner: ${contact.owner.name}` : "Unassigned"}
           >
             {contact.owner ? initials(contact.owner.name) : "—"}
@@ -247,6 +247,7 @@ function ContactCard({
 
       <div className="px-3 pb-3 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
         <select
+          aria-label={`Stage for ${contact.name || contact.email}`}
           value={contact.stage}
           onChange={(e) => onStageChange(e.target.value)}
           className={selectCls}
@@ -255,6 +256,7 @@ function ContactCard({
           {stages.map((s) => <option key={s} value={s}>{stageLabels[s] ?? s}</option>)}
         </select>
         <select
+          aria-label={`Owner for ${contact.name || contact.email}`}
           value={contact.owner?.id ?? ""}
           onChange={(e) => onOwnerChange(e.target.value ? Number(e.target.value) : null)}
           className={`${selectCls} flex-1 min-w-0`}

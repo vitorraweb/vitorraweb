@@ -184,7 +184,7 @@ export default function FetTrialFindings({
                         onClick={() => resolve(f)}
                         disabled={busy === f.id}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full"
-                        style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: busy === f.id ? 0.7 : 1 }}
+                        style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: busy === f.id ? 0.7 : 1 }}
                       >
                         {busy === f.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}Record it
                       </button>

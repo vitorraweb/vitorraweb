@@ -41,7 +41,7 @@ export default function TrialError({ error, reset }: { error: Error & { digest?:
         <button
           onClick={reset}
           className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full"
-          style={{ background: "var(--o-accent)", color: "var(--o-text)" }}
+          style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}
         >
           <RotateCcw className="w-3.5 h-3.5" />Try again
         </button>

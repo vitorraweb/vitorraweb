@@ -479,7 +479,7 @@ function ConvertForm({
           onClick={onSubmit}
           disabled={status === "submitting"}
           className="text-[11px] font-semibold px-3.5 py-1.5 rounded-full transition-opacity"
-          style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: status === "submitting" ? 0.7 : 1 }}
+          style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: status === "submitting" ? 0.7 : 1 }}
         >
           {status === "submitting" ? "Converting…" : "Create order"}
         </button>

@@ -176,10 +176,10 @@ export default function FetTrialSetup({
 
         <Field label="Internal notes"><textarea value={d.notes ?? ""} onChange={(e) => set("notes", e.target.value)} rows={3} className={`${inputCls} mt-3`} style={inputStyle} /></Field>
 
-        {msg && <p className="text-sm mt-3" style={{ color: /saved/i.test(msg) ? "#16A34A" : "#C0392B" }}>{msg}</p>}
+        {msg && <p className="text-sm mt-3" style={{ color: /saved/i.test(msg) ? "var(--o-success)" : "var(--o-danger)" }}>{msg}</p>}
 
         <div className="flex flex-wrap items-center gap-2 mt-4">
-          <button onClick={save} disabled={busy} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: busy ? 0.7 : 1 }}>
+          <button onClick={save} disabled={busy} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: busy ? 0.7 : 1 }}>
             {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}Save
           </button>
           <button onClick={onDelete} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full ml-auto" style={{ background: "rgba(192,57,43,0.08)", color: "var(--o-danger)" }}>
@@ -341,7 +341,7 @@ function OutcomePanel({ trial, onChange }: { trial: Trial; onChange: (t: Trial) 
 
       {closed ? (
         <div className="rounded-2xl p-4" style={{ background: trial.status === "won" ? "rgba(34,197,94,0.08)" : "#F7F7F5" }}>
-          <p className="text-sm font-semibold mb-1" style={{ color: trial.status === "won" ? "#16A34A" : "#777" }}>
+          <p className="text-sm font-semibold mb-1" style={{ color: trial.status === "won" ? "var(--o-success)" : "#777" }}>
             {trial.status === "won" ? "Won" : "Lost"}
             {trial.decided_on && <span className="font-normal" style={{ color: "var(--o-faint)" }}> · {fmtDate(trial.decided_on)}</span>}
           </p>
@@ -383,7 +383,7 @@ function OutcomePanel({ trial, onChange }: { trial: Trial; onChange: (t: Trial) 
             style={inputStyle}
           />
           <div className="flex items-center gap-2 mt-3">
-            <button onClick={() => submit(open)} disabled={busy} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: open === "won" ? "#16A34A" : "#1E1E1E", color: "#fff", opacity: busy ? 0.7 : 1 }}>
+            <button onClick={() => submit(open)} disabled={busy} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: open === "won" ? "var(--o-success)" : "#1E1E1E", color: "#fff", opacity: busy ? 0.7 : 1 }}>
               {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}Record it
             </button>
             <button onClick={() => setOpen(null)} className="text-sm font-medium px-3 py-1.5" style={{ color: "var(--o-faint)" }}>Cancel</button>

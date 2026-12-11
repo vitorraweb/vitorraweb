@@ -202,7 +202,7 @@ function NoResultYet({
           <button
             onClick={() => onGoToTab("import")}
             className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full"
-            style={{ background: "var(--o-accent)", color: "var(--o-text)" }}
+            style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}
           >
             Upload the client&rsquo;s file<ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -252,7 +252,7 @@ function RouteLine({ row }: { row: RouteRow }) {
         {change === null ? (
           <span style={{ color: "var(--o-faint)" }}>—</span>
         ) : (
-          <span style={{ color: row.matched ? (change > 0 ? "#16A34A" : "#9E3B33") : "#BBB" }}>
+          <span style={{ color: row.matched ? (change > 0 ? "var(--o-success)" : "#9E3B33") : "#BBB" }}>
             {change > 0 ? "−" : "+"}{Math.abs(change)}%
           </span>
         )}

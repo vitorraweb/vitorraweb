@@ -32,7 +32,7 @@ export default function ProbationPage() {
           {rows.map((r) => {
             const urgent = r.days_remaining <= 14;
             return (
-              <div key={r.id} className="bg-white rounded-[16px] border p-4 flex items-center gap-4 flex-wrap" style={{ borderColor: urgent ? "#C0392B" : "rgba(0,0,0,0.06)" }}>
+              <div key={r.id} className="bg-white rounded-[16px] border p-4 flex items-center gap-4 flex-wrap" style={{ borderColor: urgent ? "var(--o-danger)" : "rgba(0,0,0,0.06)" }}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-semibold" style={{ color: "var(--o-text)" }}>{r.name}</span>
@@ -46,7 +46,7 @@ export default function ProbationPage() {
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="inline-flex items-center gap-1.5 text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: urgent ? "rgba(192,57,43,0.1)" : "rgba(197,178,122,0.16)", color: urgent ? "#C0392B" : "#7A6020" }}>
+                  <div className="inline-flex items-center gap-1.5 text-sm font-bold px-3 py-1.5 rounded-full" style={{ background: urgent ? "rgba(192,57,43,0.1)" : "rgba(197,178,122,0.16)", color: urgent ? "var(--o-danger)" : "#7A6020" }}>
                     <Hourglass className="w-3.5 h-3.5" />{r.days_remaining} day{r.days_remaining === 1 ? "" : "s"} left
                   </div>
                   <p className="text-[11px] mt-1" style={{ color: "var(--o-faint)" }}>ends {fmt(r.probation_ends)}</p>

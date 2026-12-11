@@ -157,7 +157,7 @@ function Overview() {
           {r.by_sector.length === 0 ? <p className="text-sm" style={{ color: "var(--o-faint)" }}>No sector-tagged activity yet.</p> : (
             <div className="space-y-1 text-sm">
               {r.by_sector.map((s, i) => (
-                <div key={i} className="flex justify-between"><span style={{ color: "var(--o-text-2)" }}>{s.sector} · {s.currency}</span><span className="tabular-nums" style={{ color: s.net >= 0 ? "#16A34A" : "#C0392B" }}>{money(s.currency, s.net)}</span></div>
+                <div key={i} className="flex justify-between"><span style={{ color: "var(--o-text-2)" }}>{s.sector} · {s.currency}</span><span className="tabular-nums" style={{ color: s.net >= 0 ? "var(--o-success)" : "var(--o-danger)" }}>{money(s.currency, s.net)}</span></div>
               ))}
             </div>
           )}
@@ -172,7 +172,7 @@ function Overview() {
             {vatRows.map(([c, v]) => (
               <div key={c} className="flex justify-between">
                 <span style={{ color: "var(--o-text-2)" }}>{c}: charged {money(c, v.output)} − paid {money(c, v.input)}</span>
-                <span className="tabular-nums font-semibold" style={{ color: v.payable >= 0 ? "#C0392B" : "#16A34A" }}>{v.payable >= 0 ? "Payable " : "Reclaim "}{money(c, Math.abs(v.payable))}</span>
+                <span className="tabular-nums font-semibold" style={{ color: v.payable >= 0 ? "var(--o-danger)" : "var(--o-success)" }}>{v.payable >= 0 ? "Payable " : "Reclaim "}{money(c, Math.abs(v.payable))}</span>
               </div>
             ))}
           </div>
@@ -312,14 +312,14 @@ function Transactions({ canApprove }: { canApprove: boolean }) {
           )}
           <button onClick={submit} disabled={adding} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full ml-auto" style={{ background: "var(--o-inverse)", color: "#fff", opacity: adding ? 0.6 : 1 }}>{adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}Record (draft)</button>
         </div>
-        {msg && <p className="text-sm mt-2" style={{ color: /Filled|recorded/.test(msg) ? "#16A34A" : "#C0392B" }}>{msg}</p>}
+        {msg && <p className="text-sm mt-2" style={{ color: /Filled|recorded/.test(msg) ? "var(--o-success)" : "var(--o-danger)" }}>{msg}</p>}
         <p className="text-[11px] mt-2" style={{ color: "var(--o-faint)" }}>Amounts are whole shillings for UGX, or cents for USD/EUR. Recorded as draft until a senior officer approves. Attach a receipt and tap “Auto-fill” to read it automatically.</p>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
         {[["", "All"], ["draft", "Waiting for approval"], ["approved", "Approved"], ["void", "Void"]].map(([v, l]) => (
           <button key={v} onClick={() => setStatus(v)} className="text-xs font-semibold px-3 py-1.5 rounded-full" style={status === v ? { background: "var(--o-inverse)", color: "#fff" } : { background: "var(--o-surface)", color: "var(--o-muted)", border: "1px solid rgba(0,0,0,0.06)" }}>
-            {l}{v === "draft" && waiting > 0 && <span className="ml-1.5 inline-flex min-w-5 justify-center rounded-full px-1.5 text-[11px] tabular-nums" style={{ background: "var(--o-danger)", color: "#fff" }}>{waiting}</span>}
+            {l}{v === "draft" && waiting > 0 && <span className="ml-1.5 inline-flex min-w-5 justify-center rounded-full px-1.5 text-[11px] tabular-nums" style={{ background: "var(--o-danger)", color: "var(--o-surface)" }}>{waiting}</span>}
           </button>
         ))}
       </div>
@@ -340,7 +340,7 @@ function Transactions({ canApprove }: { canApprove: boolean }) {
                   </div>
                   <p className="text-xs truncate" style={{ color: "var(--o-faint)" }}>{t.account}{t.type !== "transfer" ? "" : ""} · {new Date(t.occurred_on).toLocaleDateString("en-GB")}{t.description ? ` · ${t.description}` : ""}</p>
                 </div>
-                <span className="tabular-nums font-semibold text-sm shrink-0" style={{ color: out ? "#C0392B" : "#16A34A" }}>{out ? "−" : "+"}{money(t.currency, t.amount)}</span>
+                <span className="tabular-nums font-semibold text-sm shrink-0" style={{ color: out ? "var(--o-danger)" : "var(--o-success)" }}>{out ? "−" : "+"}{money(t.currency, t.amount)}</span>
                 {t.has_receipt && <button onClick={() => downloadFile(`/admin/accounting/transactions/${t.id}/receipt`, `receipt-${t.id}`)} className="p-1.5 rounded-lg shrink-0" style={{ background: "var(--o-surface-2)", color: "var(--o-muted)" }}><Download className="w-3.5 h-3.5" /></button>}
                 {canApprove && t.status === "draft" && (
                   <span className="flex items-center gap-1 shrink-0">
@@ -462,7 +462,7 @@ function Bills({ canApprove }: { canApprove: boolean }) {
           <input type="date" value={form.due_date} onChange={(e) => setForm({ ...form, due_date: e.target.value })} className={cls} style={st} />
           <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" className={`${cls} sm:col-span-2`} style={st} />
         </div>
-        {msg && <p className="text-sm mt-2" style={{ color: /recorded/.test(msg) ? "#16A34A" : "#C0392B" }}>{msg}</p>}
+        {msg && <p className="text-sm mt-2" style={{ color: /recorded/.test(msg) ? "var(--o-success)" : "var(--o-danger)" }}>{msg}</p>}
         <button onClick={add} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full mt-3" style={{ background: "var(--o-inverse)", color: "#fff" }}><Plus className="w-4 h-4" />Add bill</button>
       </div>
 
@@ -478,7 +478,7 @@ function Bills({ canApprove }: { canApprove: boolean }) {
                 <p className="text-xs" style={{ color: "var(--o-faint)" }}>{b.category ?? "—"}{b.due_date ? ` · due ${new Date(b.due_date).toLocaleDateString("en-GB")}` : ""}{b.description ? ` · ${b.description}` : ""}</p>
               </div>
               <span className="tabular-nums font-semibold text-sm shrink-0" style={{ color: "var(--o-text)" }}>{money(b.currency, b.amount)}</span>
-              {b.status === "unpaid" && <button onClick={() => pay(b)} className="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>Pay</button>}
+              {b.status === "unpaid" && <button onClick={() => pay(b)} className="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>Pay</button>}
               {canApprove && b.status === "unpaid" && <button onClick={async () => { await apiAdmin(`/admin/accounting/bills/${b.id}/void`, { method: "POST" }); load(); }} className="text-[11px] font-semibold px-2 py-1 rounded-full shrink-0" style={{ background: "var(--o-surface-2)", color: "var(--o-muted)" }}>Void</button>}
             </div>
           ))}
@@ -525,8 +525,8 @@ function Budgets({ canApprove }: { canApprove: boolean }) {
           {rows.length === 0 && <Empty label="No budgets set for this month." />}
           {rows.map((b) => (
             <div key={b.id} className="bg-white rounded-[14px] border border-black/[0.05] p-4">
-              <div className="flex items-center justify-between mb-2"><span className="text-sm font-semibold" style={{ color: "var(--o-text)" }}>{b.category}</span><span className="text-xs" style={{ color: b.over ? "#C0392B" : "#16A34A" }}>{money(b.currency, b.actual)} of {money(b.currency, b.budget)}{b.over ? " · over" : ""}</span></div>
-              <div className="h-2 rounded-full" style={{ background: "var(--o-surface-2)" }}><div className="h-2 rounded-full" style={{ width: `${Math.min(100, b.budget ? (b.actual / b.budget) * 100 : 0)}%`, background: b.over ? "#C0392B" : "#C5B27A" }} /></div>
+              <div className="flex items-center justify-between mb-2"><span className="text-sm font-semibold" style={{ color: "var(--o-text)" }}>{b.category}</span><span className="text-xs" style={{ color: b.over ? "var(--o-danger)" : "var(--o-success)" }}>{money(b.currency, b.actual)} of {money(b.currency, b.budget)}{b.over ? " · over" : ""}</span></div>
+              <div className="h-2 rounded-full" style={{ background: "var(--o-surface-2)" }}><div className="h-2 rounded-full" style={{ width: `${Math.min(100, b.budget ? (b.actual / b.budget) * 100 : 0)}%`, background: b.over ? "var(--o-danger)" : "#C5B27A" }} /></div>
             </div>
           ))}
         </div>
@@ -660,7 +660,7 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
           <input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Notes (optional)" className={cls} style={st} />
           <div className="flex items-center justify-between mt-3">
             <span className="text-sm" style={{ color: "var(--o-muted)" }}>Subtotal {money(form.currency, sub)} · VAT {money(form.currency, vat)} · <strong style={{ color: "var(--o-text)" }}>Total {money(form.currency, sub + vat)}</strong></span>
-            <button onClick={create} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}><FileText className="w-4 h-4" />Create draft</button>
+            <button onClick={create} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><FileText className="w-4 h-4" />Create draft</button>
           </div>
         </div>
       )}
@@ -683,7 +683,7 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
           onDone={(m) => { setPaying(null); setMsg(m); load(); }}
         />
       )}
-      {msg && <p className="text-sm mb-3" style={{ color: /sent|emailed|recorded/.test(msg) ? "#16A34A" : "#C0392B" }}>{msg}</p>}
+      {msg && <p className="text-sm mb-3" style={{ color: /sent|emailed|recorded/.test(msg) ? "var(--o-success)" : "var(--o-danger)" }}>{msg}</p>}
 
       {list.length === 0 ? <Empty label="No invoices in this view." /> : (
         <div className="space-y-2">
@@ -706,8 +706,8 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button onClick={() => downloadFile(`/admin/accounting/invoices/${i.id}/pdf`, `${i.number}.pdf`)} className="p-1.5 rounded-lg" style={{ background: "var(--o-surface-2)", color: "var(--o-text-2)" }} title="PDF"><Download className="w-4 h-4" /></button>
                   {i.status !== "void" && i.status !== "paid" && <button onClick={() => send(i)} className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-full" style={{ background: "rgba(59,130,246,0.12)", color: "var(--o-info)" }}><Send className="w-3.5 h-3.5" />Send…</button>}
-                  {(i.status === "sent" || i.status === "partial") && i.kind !== "proforma" && <button onClick={() => pay(i)} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>Record payment</button>}
-                  {i.amount_paid > 0 && <button onClick={() => setOpenReceipts(openReceipts === i.id ? null : i.id)} aria-expanded={openReceipts === i.id} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-full" style={{ background: "rgba(22,163,74,0.1)", color: "#16A34A" }}>Receipts</button>}
+                  {(i.status === "sent" || i.status === "partial") && i.kind !== "proforma" && <button onClick={() => pay(i)} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>Record payment</button>}
+                  {i.amount_paid > 0 && <button onClick={() => setOpenReceipts(openReceipts === i.id ? null : i.id)} aria-expanded={openReceipts === i.id} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-full" style={{ background: "rgba(22,163,74,0.1)", color: "var(--o-success)" }}>Receipts</button>}
                   {canApprove && i.status !== "void" && i.status !== "paid" && <button onClick={() => voidInv(i)} className="text-[11px] font-semibold px-2 py-1 rounded-full" style={{ background: "var(--o-surface-2)", color: "var(--o-muted)" }}>Void</button>}
                 </div>
               </div>

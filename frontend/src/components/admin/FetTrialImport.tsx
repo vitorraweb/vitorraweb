@@ -310,7 +310,7 @@ export default function FetTrialImport({
             onClick={commit}
             disabled={busy || res.preview.row_count === 0}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold"
-            style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: busy || res.preview.row_count === 0 ? 0.5 : 1 }}
+            style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: busy || res.preview.row_count === 0 ? 0.5 : 1 }}
           >
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
             Import {res.preview.row_count} trips

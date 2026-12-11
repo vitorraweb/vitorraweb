@@ -28,7 +28,7 @@ const INK = "#1E1E1E";
 const MUTED = "#9A968E";
 const GRID = "#ECEAE4";
 const SURFACE = "#FFFFFF";
-const GOOD = "#16A34A";
+const GOOD = "var(--o-success)";
 const BAD = "#9E3B33";
 
 type Tip = { x: number; y: number; lines: string[] } | null;

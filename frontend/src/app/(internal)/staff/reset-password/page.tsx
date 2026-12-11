@@ -65,7 +65,7 @@ export default function StaffResetPasswordPage() {
         <div className="bg-white rounded-[24px] p-7 shadow-2xl" style={{ border: "1px solid rgba(197,178,122,0.18)" }}>
           {!email || !token ? (
             <div className="text-center py-2">
-              <p className="text-sm" style={{ color: "#C0392B" }}>This reset link is missing information. Please request a new one.</p>
+              <p className="text-sm" style={{ color: "var(--o-danger)" }}>This reset link is missing information. Please request a new one.</p>
               <Link href="/staff/forgot-password" className="inline-block mt-6 text-sm font-semibold" style={{ color: "#7A6020" }}>Request a new link</Link>
             </div>
           ) : done ? (
@@ -89,7 +89,7 @@ export default function StaffResetPasswordPage() {
                 <Input type={show ? "text" : "password"} value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="••••••••" className="h-11 rounded-xl px-3.5 focus-visible:ring-[#C5B27A]/30 focus-visible:border-[#C5B27A]" required />
               </div>
               <p className="text-xs" style={{ color: "#999999" }}>At least 12 characters.</p>
-              {error && <p className="text-sm" style={{ color: "#C0392B" }}>{error}</p>}
+              {error && <p className="text-sm" style={{ color: "var(--o-danger)" }}>{error}</p>}
               <button type="submit" disabled={loading} className="btn-primary w-full" style={{ justifyContent: "center", opacity: loading ? 0.7 : 1 }}>
                 {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Resetting…</> : "Reset password"}
               </button>

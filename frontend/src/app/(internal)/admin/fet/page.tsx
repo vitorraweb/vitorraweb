@@ -204,7 +204,7 @@ export default function FetPage() {
           </div>
           <p className="text-xs mt-3" style={{ color: "var(--o-faint)" }}>Leave baseline blank to use the typical figure for the vehicle class, or record &ldquo;before&rdquo; fuel readings later for a measured baseline.</p>
           {addMsg && <p className="text-sm mt-2" style={{ color: "var(--o-danger)" }}>{addMsg}</p>}
-          <button onClick={createInstall} disabled={adding} className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: adding ? 0.7 : 1 }}>
+          <button onClick={createInstall} disabled={adding} className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full text-sm font-semibold" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: adding ? 0.7 : 1 }}>
             {adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}Create
           </button>
         </div>
@@ -314,11 +314,11 @@ export default function FetPage() {
 
                     {/* Actions */}
                     <div className="flex flex-wrap items-center gap-2 mt-4">
-                      <button onClick={saveInstall} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}><Save className="w-3.5 h-3.5" />Save</button>
+                      <button onClick={saveInstall} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><Save className="w-3.5 h-3.5" />Save</button>
                       <button onClick={() => downloadCert(i)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-surface-2)", color: "var(--o-text-2)" }}><FileDown className="w-3.5 h-3.5" />Savings certificate</button>
                       <button onClick={() => removeInstall(d.id)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full ml-auto" style={{ background: "rgba(192,57,43,0.08)", color: "var(--o-danger)" }}><Trash2 className="w-3.5 h-3.5" />Remove</button>
                     </div>
-                    {rowMsg && <p className="text-sm mt-3" style={{ color: /fail|cannot|require|invalid|could/i.test(rowMsg) ? "#C0392B" : "#16A34A" }}>{rowMsg}</p>}
+                    {rowMsg && <p className="text-sm mt-3" style={{ color: /fail|cannot|require|invalid|could/i.test(rowMsg) ? "var(--o-danger)" : "var(--o-success)" }}>{rowMsg}</p>}
                   </div>
                 )}
               </div>

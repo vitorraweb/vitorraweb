@@ -121,7 +121,7 @@ export function NotificationBell() {
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className="c-icon-btn relative">
         <Bell className="h-[18px] w-[18px]" />
         {unread > 0 && (
-          <span className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums" style={{ background: "var(--o-danger)", color: "#fff" }}>
+          <span className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums" style={{ background: "var(--o-danger)", color: "var(--o-surface)" }}>
             {unread > 9 ? "9+" : unread}
           </span>
         )}

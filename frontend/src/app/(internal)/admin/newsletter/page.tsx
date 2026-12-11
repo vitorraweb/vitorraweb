@@ -261,7 +261,7 @@ function ComposeBroadcast({ onSent }: { onSent: () => void }) {
 
         <button onClick={send} disabled={sending || !subject.trim() || !body.trim()}
           className="inline-flex items-center gap-2 font-semibold px-5 py-2.5 rounded-full disabled:opacity-50"
-          style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+          style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
           {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           {sending ? "Sending…" : "Send broadcast"}
         </button>

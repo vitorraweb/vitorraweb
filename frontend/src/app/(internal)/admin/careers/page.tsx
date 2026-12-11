@@ -93,7 +93,7 @@ function Openings() {
           <textarea value={add.description} onChange={(e) => setAdd({ ...add, description: e.target.value })} rows={4} placeholder="Role description" className={inputCls} style={inputStyle} />
           <div className="flex flex-wrap items-center gap-3">
             <label className="text-xs" style={{ color: "var(--o-muted)" }}>Closes: <input type="date" value={add.closes_at} onChange={(e) => setAdd({ ...add, closes_at: e.target.value })} className="text-sm rounded-lg px-2 py-1 border ml-1" style={inputStyle} /></label>
-            <button onClick={create} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>Publish</button>
+            <button onClick={create} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>Publish</button>
           </div>
         </div>
       )}
@@ -123,7 +123,7 @@ function Openings() {
                   </div>
                   <textarea value={o.description ?? ""} onChange={(e) => setField(o.id, { description: e.target.value })} rows={4} className={inputCls} style={inputStyle} />
                   <div className="flex items-center gap-2">
-                    <button onClick={() => save(o)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-text)" }}><Save className="w-3.5 h-3.5" />Save</button>
+                    <button onClick={() => save(o)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><Save className="w-3.5 h-3.5" />Save</button>
                     <button onClick={() => remove(o.id)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full" style={{ background: "rgba(192,57,43,0.08)", color: "var(--o-danger)" }}><Trash2 className="w-3.5 h-3.5" />Delete</button>
                     <a href={`/careers/${o.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold ml-auto" style={{ color: "var(--o-accent-text)" }}>View public page →</a>
                   </div>

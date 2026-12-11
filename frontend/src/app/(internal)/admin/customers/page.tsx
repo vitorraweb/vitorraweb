@@ -362,7 +362,7 @@ export default function CustomersPage() {
                           <div className="sm:col-span-2 flex items-center gap-2 mt-1">
                             <button onClick={() => saveInfo(c.email)} disabled={savingInfo}
                               className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full disabled:opacity-50"
-                              style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+                              style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
                               {savingInfo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}Save
                             </button>
                             <button onClick={() => setEditingInfo(false)} className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full"
@@ -404,7 +404,7 @@ export default function CustomersPage() {
                             style={{ borderColor: "rgba(0,0,0,0.1)", background: "var(--o-surface)" }} />
                           <button onClick={() => addTag(c.email)} disabled={!tagInput.trim() || savingTags}
                             className="p-1 rounded-full disabled:opacity-40"
-                            style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+                            style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
                             {savingTags ? <Loader2 className="w-3 h-3 animate-spin" /> : <Plus className="w-3 h-3" />}
                           </button>
                         </div>
@@ -454,7 +454,7 @@ export default function CustomersPage() {
                             {me && (
                               <div className="flex items-center gap-2 mb-2.5">
                                 <span className="flex items-center justify-center w-5 h-5 rounded-full text-[9px] font-bold shrink-0"
-                                  style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+                                  style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
                                   {me.name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
                                 </span>
                                 <span className="text-[11px]" style={{ color: "var(--o-faint)" }}>Sending as <strong style={{ color: "var(--o-text-2)" }}>{me.name}</strong></span>
@@ -570,7 +570,7 @@ export default function CustomersPage() {
                               </button>
                               <button onClick={() => sendReply(c.email, c.name)} disabled={sendingReply || !replyBody.trim()}
                                 className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-full disabled:opacity-50"
-                                style={{ background: "var(--o-accent)", color: "var(--o-text)" }}>
+                                style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}>
                                 {sendingReply ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}Send reply
                               </button>
                             </div>
@@ -586,7 +586,7 @@ export default function CustomersPage() {
                             style={{ borderColor: "rgba(0,0,0,0.12)", background: "var(--o-surface)" }} />
                           <button onClick={() => saveNote(c.email)} disabled={savingNote}
                             className="inline-flex items-center gap-1.5 mt-2 text-sm font-semibold px-3.5 py-1.5 rounded-full"
-                            style={{ background: "var(--o-accent)", color: "var(--o-text)", opacity: savingNote ? 0.7 : 1 }}>
+                            style={{ background: "var(--o-accent)", color: "var(--o-on-accent)", opacity: savingNote ? 0.7 : 1 }}>
                             {savingNote ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}Save note
                           </button>
                         </div>

@@ -71,7 +71,7 @@ export default function FetTrialLenses({ trial }: { trial: Trial }) {
                     <td className="py-2 tabular-nums">{r.mass_dependent_pct}%</td>
                     <td className="text-right px-3 tabular-nums">{fmtNumber(r.litres, 1)} L</td>
                     <td className="text-right px-3 tabular-nums">{r.km_per_l} km/L</td>
-                    <td className="text-right tabular-nums font-semibold" style={{ color: r.change_pct > 0 ? "#16A34A" : "#9E3B33" }}>
+                    <td className="text-right tabular-nums font-semibold" style={{ color: r.change_pct > 0 ? "var(--o-success)" : "#9E3B33" }}>
                       {r.change_pct > 0 ? "+" : ""}{r.change_pct}%
                     </td>
                   </tr>
@@ -143,7 +143,7 @@ function Panel({ icon, title, subtitle, children }: { icon: React.ReactNode; tit
 }
 
 function Figure({ label, value, unit, hint, tone }: { label: string; value: string; unit?: string; hint?: string; tone?: "good" | "bad" }) {
-  const colour = tone === "good" ? "#16A34A" : tone === "bad" ? "#9E3B33" : "#1E1E1E";
+  const colour = tone === "good" ? "var(--o-success)" : tone === "bad" ? "#9E3B33" : "#1E1E1E";
   return (
     <div className="rounded-2xl p-3.5" style={{ background: "var(--o-surface-2)" }}>
       <p className="text-[10px] font-bold uppercase tracking-wide mb-1" style={{ color: "var(--o-faint)" }}>{label}</p>
