@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\Auth\PasskeyFailed;
+use App\Services\Auth\Passkeys;
 use App\Services\TwoFactorService;
 use Carbon\CarbonInterface;
 use Illuminate\Http\JsonResponse;
@@ -222,6 +224,7 @@ class AuthController extends Controller
         }
 
         $user->update(['password' => $data['password']]);
+        $user->passkeys()->delete(); // a new password starts Face ID afresh
 
         // Keep this session alive; sign out every other Bearer-token session.
         $current = $user->currentAccessToken();
@@ -268,6 +271,7 @@ class AuthController extends Controller
             function (User $user, string $password) {
                 $user->forceFill(['password' => $password])->save();
                 $user->tokens()->delete();
+                $user->passkeys()->delete(); // and every Face ID device
             }
         );
 
@@ -371,6 +375,45 @@ class AuthController extends Controller
         \App\Support\Audit::log('auth.teams_sso', 'Signed in from the Microsoft Teams tab', $user);
 
         return response()->json(['data' => $this->issueToken($user, 'admin')]);
+    }
+
+    /** Face ID sign-in, step 1: a one-time challenge for this device. */
+    public function passkeyOptions(Passkeys $passkeys): JsonResponse
+    {
+        return response()->json(['data' => $passkeys->loginOptions()]);
+    }
+
+    /**
+     * Face ID sign-in, step 2: the phone's signed answer. A passkey needs the
+     * device and Face ID (or its fingerprint or code), so it stands in for both
+     * the password and the 6-digit code. Staff only.
+     */
+    public function passkeyLogin(Request $request, Passkeys $passkeys): JsonResponse
+    {
+        $data = $request->validate([
+            'ticket'     => ['required', 'string', 'max:64'],
+            'credential' => ['required', 'array'],
+            'scope'      => ['nullable', Rule::in(['admin', 'staff'])],
+        ]);
+        try {
+            $user = $passkeys->verifyLogin($data['ticket'], $data['credential'])->user;
+        } catch (PasskeyFailed $e) {
+            return response()->json(['message' => $e->getMessage(), 'code' => 'passkey_failed'], 422);
+        }
+        if (! in_array($user->role, ['admin', 'ops', 'employee'], true) || $user->staff_status === 'left') {
+            return response()->json(['message' => 'This account is no longer active. Please contact your administrator.', 'code' => 'inactive'], 403);
+        }
+        \App\Support\Audit::log('auth.passkey_login', 'Signed in with Face ID or a passkey', $user);
+
+        // Cookie mode: the session cookie is the credential, as for password sign-in.
+        if ($this->wantsSessionAuth($request)) {
+            Auth::login($user);
+            $request->session()->regenerate();
+
+            return response()->json(['data' => ['user' => $user->toAuthArray(), 'token' => null, 'expires_at' => null]]);
+        }
+
+        return response()->json(['data' => $this->issueToken($user, $data['scope'] ?? 'admin')]);
     }
 
     private function issueToken(User $user, ?string $scope = null): array

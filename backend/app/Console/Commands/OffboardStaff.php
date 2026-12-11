@@ -67,6 +67,7 @@ class OffboardStaff extends Command
         // password is randomised rather than blanked so the column stays a
         // valid hash and nothing downstream has to special-case an empty one.
         $user->tokens()->delete();
+        $user->passkeys()->delete(); // Face ID devices go too
 
         $user->forceFill([
             'password'                  => Str::password(32),

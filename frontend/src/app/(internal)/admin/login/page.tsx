@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Loader2, ScanFace } from "lucide-react";
+import { faceIdAvailable, faceIdHint, signInWithFaceId } from "@/lib/passkeys";
 import { ConsoleAuthShell, AuthField, AuthLink, AuthNotice, PasswordInput } from "@/components/admin/ConsoleAuthShell";
 import { auth, apiAdmin } from "@/lib/auth";
 import { authFetch } from "@/lib/http";
@@ -18,10 +19,34 @@ export default function AdminLoginPage() {
   const [twoFactor, setTwoFactor] = useState(false); // second step: code entry
   const [code, setCode]       = useState("");
 
+  const [faceId, setFaceId] = useState<"no" | "offer" | "set">("no"); // can this device use Face ID, and is it set up here
+  const [faceBusy, setFaceBusy] = useState(false);
+
   // Surface "your session expired" when bounced here after a timeout.
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("expired") === "1") setExpired(true);
+    void faceIdAvailable().then((ok) => setFaceId(ok ? (faceIdHint.get() ? "set" : "offer") : "no"));
   }, []);
+
+  const withFaceId = async () => {
+    setError(""); setExpired(false); setFaceBusy(true);
+    try {
+      const res = await signInWithFaceId();
+      const role = res.user.role?.toLowerCase();
+      if (role !== "admin" && role !== "ops") {
+        authFetch(API_BASE_URL, "/auth/logout", res.token, { method: "POST" }).catch(() => {});
+        setError("This account doesn't have admin panel access.");
+        return;
+      }
+      faceIdHint.set(true);
+      auth.save(res.token, res.user, res.expires_at);
+      router.push("/admin");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Face ID sign-in did not work.");
+    } finally {
+      setFaceBusy(false);
+    }
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,6 +85,14 @@ export default function AdminLoginPage() {
       title={twoFactor ? "Two-step verification" : "Sign in"}
       subtitle={twoFactor ? "Enter the code from your authenticator app." : "Use your Vitorra staff account to open the console."}
     >
+      {faceId === "set" && !twoFactor && (
+        <div className="mb-5 space-y-3">
+          <button type="button" onClick={() => void withFaceId()} disabled={faceBusy} className="c-btn c-btn-primary w-full !h-12 !text-[15px]">
+            {faceBusy ? <Loader2 className="w-5 h-5 animate-spin" /> : <ScanFace className="w-5 h-5" />}Sign in with Face ID
+          </button>
+          <p className="text-center text-[12.5px] text-ink-muted">or with your password</p>
+        </div>
+      )}
       <form onSubmit={submit} className="space-y-4" noValidate>
         {expired && <AuthNotice>Your session expired for security. Please sign in again.</AuthNotice>}
         {!twoFactor ? (
@@ -85,9 +118,14 @@ export default function AdminLoginPage() {
           </>
         )}
         {error && <AuthNotice tone="error">{error}</AuthNotice>}
-        <button type="submit" disabled={loading} className="c-btn c-btn-primary w-full !h-10">
+        <button type="submit" disabled={loading} className={`c-btn ${faceId === "set" && !twoFactor ? "" : "c-btn-primary"} w-full !h-10`}>
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Signing in…</> : twoFactor ? "Verify and sign in" : "Sign in"}
         </button>
+        {faceId === "offer" && !twoFactor && (
+          <button type="button" onClick={() => void withFaceId()} disabled={faceBusy} className="c-btn c-btn-ghost w-full text-ink-muted">
+            <ScanFace className="w-4 h-4" />Sign in with Face ID
+          </button>
+        )}
         {twoFactor && (
           <button type="button" onClick={() => { setTwoFactor(false); setCode(""); setError(""); }} className="c-btn c-btn-ghost w-full text-ink-muted">
             Use a different account

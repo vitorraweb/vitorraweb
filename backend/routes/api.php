@@ -215,6 +215,12 @@ Route::prefix('screen-ads')->controller(\App\Http\Controllers\Api\ScreenAdContro
 | Auth
 |--------------------------------------------------------------------------
 */
+// Face ID / passkey sign-in (staff): its own per-IP limit, so an office sharing one
+// internet address isn't held up by password sign-ins (and the reverse).
+Route::middleware('throttle:passkey-login')->group(function () {
+    Route::post('/auth/passkey/options', [AuthController::class, 'passkeyOptions']);
+    Route::post('/auth/passkey/login', [AuthController::class, 'passkeyLogin']);
+});
 // Throttled to blunt password-guessing / credential-stuffing (per IP).
 Route::middleware('throttle:8,1')->group(function () {
     Route::post('/auth/login', [AuthController::class, 'login']);
@@ -244,6 +250,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/2fa/disable', [TwoFactorController::class, 'disable']);
 
     // Active sessions (signed-in devices) — list + revoke.
+    // Face ID devices (Profile).
+    Route::middleware(['role:admin,ops', 'ability:admin'])->group(function () { // console sign-ins only
+        Route::get('/auth/passkeys', [\App\Http\Controllers\Api\PasskeyController::class, 'index']);
+        Route::post('/auth/passkeys/options', [\App\Http\Controllers\Api\PasskeyController::class, 'options'])->middleware('throttle:passkey-setup');
+        Route::post('/auth/passkeys', [\App\Http\Controllers\Api\PasskeyController::class, 'store'])->middleware('throttle:passkey-setup');
+        Route::delete('/auth/passkeys/{id}', [\App\Http\Controllers\Api\PasskeyController::class, 'destroy']);
+    });
     Route::get('/auth/sessions', [AuthController::class, 'sessions']);
     Route::delete('/auth/sessions/{id}', [AuthController::class, 'revokeSession']);
     Route::post('/auth/sessions/revoke-others', [AuthController::class, 'revokeOtherSessions']);

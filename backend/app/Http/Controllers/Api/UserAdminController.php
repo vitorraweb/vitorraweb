@@ -103,6 +103,7 @@ class UserAdminController extends Controller
         $user->update(['password' => $data['password']]);
         // Force the affected user to re-authenticate everywhere with the new password.
         $user->tokens()->delete();
+        $user->passkeys()->delete(); // Face ID devices go too
 
         Audit::log('user.password_reset', 'Reset the password for '.$user->name, $user);
 

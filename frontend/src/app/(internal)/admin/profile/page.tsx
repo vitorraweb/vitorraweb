@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/admin/admin-ui";
 import { TwoFactorPanel } from "@/components/TwoFactorPanel";
 import { SessionsPanel } from "@/components/SessionsPanel";
 import { AlertsPanel } from "@/components/admin/AlertsPanel";
+import { PhoneAppPanel } from "@/components/admin/PhoneAppPanel";
 import { EmailSignaturePanel } from "@/components/EmailSignaturePanel";
 import { ContactDetailsPanel } from "@/components/people/ContactDetailsPanel";
 
@@ -94,6 +95,9 @@ export default function AdminProfilePage() {
           </div>
         </div>
       )}
+
+      {/* Phone app + Face ID: first thing a phone user needs */}
+      <PhoneAppPanel />
 
       {/* Change password */}
       <form onSubmit={submit} className="bg-white rounded-[20px] border border-black/[0.06] p-6">

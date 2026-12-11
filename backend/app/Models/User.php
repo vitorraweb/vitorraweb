@@ -161,6 +161,11 @@ class User extends Authenticatable
 
     /** Whether this user can access a given operational module. */
     /** Browsers this person switched console alerts on in. */
+    public function passkeys()
+    {
+        return $this->hasMany(Passkey::class);
+    }
+
     public function pushSubscriptions(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PushSubscription::class);

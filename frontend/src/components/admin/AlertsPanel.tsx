@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { BellRing, Loader2, Send } from "lucide-react";
 import { apiAdmin } from "@/lib/auth";
+import { isIOS, isInstalled } from "@/components/admin/PhoneAppPanel";
 import { alertsSupported, currentSubscription, disableAlerts, enableAlerts, type AlertSettings } from "@/lib/console-alerts";
 
 /* Profile → Alerts: switch browser alerts on in this browser, pick which
@@ -61,7 +62,7 @@ export function AlertsPanel() {
               <div className="min-w-0 flex-1">
                 <p className="text-[14.5px] font-semibold text-ink">Browser alerts {onHere ? "are on" : "are off"} in this browser</p>
                 <p className="text-[13px] text-ink-muted">
-                  {!alertsSupported() ? "This browser can't show alerts." : !settings.available ? "Browser alerts aren't set up on the server yet. Everything still shows in the bell." : "New enquiries, payments, approvals and more pop up even when the console isn't open."}
+                  {!alertsSupported() ? (isIOS() && !isInstalled() ? "On iPhone, alerts work from the home-screen app: add the console to your home screen first (see above)." : "This browser can't show alerts.") : !settings.available ? "Browser alerts aren't set up on the server yet. Everything still shows in the bell." : "New enquiries, payments, approvals and more pop up even when the console isn't open."}
                 </p>
               </div>
               {alertsSupported() && settings.available && (

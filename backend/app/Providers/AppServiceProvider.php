@@ -6,6 +6,9 @@ use App\Contracts\InboundEmailProvider;
 use App\Contracts\PaymentGateway;
 use App\Services\Email\ResendInboundProvider;
 use App\Services\Payments\ManualGateway;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -39,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Face ID sign-in and set-up: named limits, so they don't share a counter with other limits.
+        RateLimiter::for('passkey-login', fn (Request $r) => Limit::perMinute(20)->by('passkey-login|'.$r->ip()));
+        RateLimiter::for('passkey-setup', fn (Request $r) => Limit::perMinute(10)->by('passkey-setup|'.($r->user()?->id ?: $r->ip())));
+
         // Baseline password policy (used wherever Password::defaults() is the
         // rule): at least 12 characters with letters and numbers. In production
         // we also reject passwords found in known breach corpora (HaveIBeenPwned
