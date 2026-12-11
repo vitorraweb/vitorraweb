@@ -1,6 +1,6 @@
 # Vitorra Holdings — Progress Snapshot
 
-**Last updated:** 25 November 2026
+**Last updated:** 11 December 2026
 **Live site:** [vitorra.org](https://vitorra.org) · **API:** api.vitorra.org · **Branch:** `master` (production)
 
 > High-level "what's done / what's live / what's left." The week-by-week build
@@ -2940,3 +2940,54 @@ Operations gave four tasks: website content, phone layout and speed; screen sche
 - A fresh backup was taken by hand on 27 November (16.4 MB, database included) and a copy saved off the server at `~/Backups/vitorra-server/` on John's Mac.
 - **Still to do (John, on the server):** change that crontab line to `/opt/alt/php83/usr/bin/php artisan schedule:run`. Checked first: nothing customer-facing is waiting to send (0 overdue invoices, no queued campaigns, no enquiries to chase), so switching it on only restores the staff/team emails.
 - Backups still live only on the same server; an off-site copy (S3 or similar) is the next step.
+
+---
+
+## Receipts, the Christmas campaign and a festive shop front (10 December 2026) — live
+
+**Finance: general receipts in the console** (`/admin/accounting?tab=general`, `accounting` module)
+- Finance types in who paid, how much, what for, business, type, method, reference, invoice/order no. and balance. The system numbers it **VHL-0001, VHL-0002…**, stamps the **date and time (Kampala)**, writes the amount in words, and prints an A4 with a **customer copy and an office copy** to sign and stamp (no stamp box). Correct (number and time kept) or void (kept on file); audited.
+- Header uses the website phone (+256 740 026 294) and TIN 1055502376. `GeneralReceiptController`, `GeneralReceipt`, `documents/general-receipt.blade.php`, table `general_receipts` (migrated on prod). Tests: `GeneralReceiptTest` (3).
+- A 500-page printed set (VHL-0001–0500) was made first and is now superseded: don't use both, they share numbers.
+
+**Battery wording: imported to order, not distributed**
+- Site, finder, checkout, home page, FAQ, order-confirmation email and campaign now say Varta batteries are **imported to order, usually ready in 1–2 weeks**; "from the distributor" removed. Payment online upfront unchanged.
+
+**Christmas email campaign ("Going upcountry for Christmas")** — drafts only, nothing sent
+- The plan and the email previews are PDFs on John's Desktop (`Vitorra-Christmas-Email-Campaign.pdf`, `Vitorra-Christmas-Emails-Preview.pdf`).
+- Console drafts **#42–49** (Marketing → Campaigns): battery, fuel, last date, pay in parts, referral, fleet letters 1–3. Designed layouts with tap-to-choose tiles (vehicle, monthly fuel spend → calculator prefilled, per-vehicle instalment plans), WhatsApp + call buttons, one-tap fleet replies, festive banners (Ssekukkulu Ennungi / Webale nnyo), Ugandan wording, signed "The Vitorra team" (no staff signature). UTM `utm_campaign=xmas-upcountry` on every link.
+- Drafts endpoint (`POST /drafts/campaign`) now accepts a full designer `design`, cleaned by `EmailDesigner::normalise`. Sources: `marketing/campaigns/2026-xmas-upcountry/` (build.py, icons.mjs, banners.sh, festive.mjs), images in `frontend/public/email/xmas/`, drafts JSON `marketing/drafts/2026-12-10-xmas-upcountry-v2.json`. Next push must `replaces` 42–49.
+- **Open before sending:** draft #44 needs the two [DATE]s from Operations; choose the FET audience in Markets; referral (#46) needs a past-FET-buyers list; recommended timing: battery email first (1–2 week import), fleet letter 1 a day later; Finance/Director confirm no holiday discount.
+
+**Christmas on the website** (`lib/season.ts`: on 1 Dec – 6 Jan Kampala time, then off by itself; `NEXT_PUBLIC_SEASON=off|xmas`)
+- Slim ink **season bar** under the header (one short offer at a time, crossfade, dots), festive hero headline and badge, **"From the taxi park to jjajja's gate"** — an interactive road (tap a stop, the car drives there, one large panel changes), **gift referral card** (FET device with gold tag, TiltCard) and a fleet card. On home, FET buy page and Varta page. Components in `components/season/`.
+- Road photos from Wikimedia Commons (one CC0, three CC BY-SA, credited in a fold-out "Photo credits"); see `public/season/xmas/README.md`. Unsplash/Pexels block automated downloads.
+
+**Other**
+- 2FA turned off for john@vitorra.org (`staff:disable-2fa`, audited) — **turn it back on in Profile & security**.
+- Server deploy note: after adding routes, run `artisan route:cache` (the server keeps a cached route list).
+
+**Next (pick up here): call-centre integration** — options discussed, nothing built:
+Africa's Talking Voice (recommended, Ugandan numbers + API), Microsoft Teams Phone (needs a local SIP line), local hosted phone systems (MTN/Airtel Business, Roke, Liquid), 3CX + SIP trunk, Twilio (limited in Uganda); plus WhatsApp Business Cloud API. Proposed scope: click-to-call from Sales → Today, caller pop-up, automatic call logging to the customer timeline, missed calls → enquiry + Teams alert, a product menu. Needs: provider choice, recording decision (DPPA notice), a paid account approved by Finance, approval to build.
+
+
+## Payments audit: card not active on Flutterwave (11 December 2026) — live
+
+- **Finding:** our integration asks for card correctly, but the live Flutterwave account doesn't offer it. Unpaid test links with live keys: UGX "card + mobile money" and UGX "card only" both showed only the mobile-money phone screen; USD "card only" showed "No Payment method available". Flutterwave's Uganda mobile-money page asks only for the number (MTN or Airtel is detected), which is normal.
+- **Done:** one card switch on each side, both off: `PAYMENT_CARD_ENABLED` (server, `config/payments.php`) and `NEXT_PUBLIC_CARD_PAYMENTS=on` (Vercel, `lib/config.ts` `PAY_METHODS`). While off: UGX asks Flutterwave for mobile money only; USD payables are never sent to Flutterwave and USD invoices show "contact us" (`Invoice::onlinePayableCurrencies()`); site, order/reservation/reminder emails, EN/SW notices and campaign drafts (now **#50–57**, next push `replaces` 50–57) say "MTN MoMo or Airtel Money". The admin payment health check now says it can't see which methods Flutterwave shows. Tests: `FlutterwaveGatewayTest` (+3); full suite 704 passing.
+- **To do (John):** ask Flutterwave support to activate card collections for UGX and USD on the live account. When a real payment page shows card: set both switches on, `config:cache` on the server, redeploy Vercel, and add "or card" back to the four `messages/*.json` payment notices (`reserveSubPay`, `payOnlineNotice`, `payNotice` ×2).
+
+## Console upgrade, five phases (11 December 2026) — live
+
+1. **The website's design system** across the console (light and dark): `.admin-console[data-skin="site"]` re-points the `--o-*` tokens (soft grey page, white 20px cards, Hanken Grotesk, black pill buttons, light top bar). The Odoo look stays as **Profile → Look → Classic**.
+2. **Navigation:** left rail on large screens (`ConsoleSidebar`: apps by area, the current app's menu, folds to icons); home of app cards by area with waiting counts; tablets and phones keep the top-bar menu.
+3. **Alerts:** `App\Support\Alerts` → `ConsoleAlert` (database + browser push) for new enquiries/leads (incl. Varta), orders and reservations, payments (order, instalment, invoice), leave awaiting a signature, tasks assigned, job and supplier applications, draft entries awaiting finance approval, advert payment proof; never to the person who caused it. Bell with Unread/All and a pop-up card; unread counts on the rail. Browser alerts via `minishlink/web-push` (service worker `public/console-sw.js`); keys created on the server with `php artisan webpush:keys` (done). **Each person turns them on in Profile → Alerts** and chooses which kinds.
+4. **Busy screens:** Products, Orders, Messages, Blog, Media and Reviews silently stopped at their first page; all reachable now. Products: compact table, Varta filter, counts, search. Orders: search (number/name/email/phone), "Awaiting payment", correct description. Accounting: "Waiting for approval" with a count, Attach receipt button. `/` focuses a screen's search.
+5. **Accessibility (WCAG AA):** every control named and labelled, contrast passing in light and dark (`--o-faint` #6E6E68, `--o-on-accent` for text on gold, theme danger/success instead of hex), visible focus ring. 15 screens checked in light, dark, tablet and phone: 0 findings, no sideways scroll; ~0.7 s usable on simulated 3G.
+- Also: battery quote requests are filed under **Varta** in Enquiries (filter and Overview report). Tests: `ConsoleAlertTest`, `PushSenderTest`, `ProductAdminListTest`.
+
+## Security update of server packages (11 December 2026) — live
+
+- `composer audit` had flagged 13 packages (Laravel 34 advisories incl. critical, Guzzle, dompdf, league/commonmark, PhpSpreadsheet, Symfony HTTP/mailer/routing, Carbon, Flysystem, psr7). Updated within the existing version rules (Laravel 13.12 → 13.46, Guzzle 7.12 → 7.18, dompdf 3.1.5 → 3.1.6, …); `brick/math` 0.14 → 1.0 and `guzzlehttp/uri-template` 1 → 2 came along as dependencies. Audit now: **0 advisories**. Full suite 713 passing.
+- `composer.json` now pins `config.platform.php` 8.3.0 so updates always resolve for the server's PHP 8.3.
+
