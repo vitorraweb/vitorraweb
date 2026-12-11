@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useCallback } from "react";
-import { Loader2, Check, X, Plus, Download, Wallet, Landmark, Banknote, Sparkles, Send, FileText, Repeat, Trash2 } from "lucide-react";
+import { Loader2, Check, X, Plus, Download, Wallet, Landmark, Banknote, Sparkles, Send, FileText, Repeat, Trash2, Paperclip } from "lucide-react";
 import { apiAdmin, uploadAdmin, downloadFile, auth, canAccess } from "@/lib/auth";
 import { PageHeader, Empty } from "@/components/admin/admin-ui";
 import { GraphView, KpiTile } from "@/components/admin/reporting";
@@ -204,17 +204,20 @@ function Transactions({ canApprove }: { canApprove: boolean }) {
   const [msg, setMsg] = useState("");
   const [form, setForm] = useState({ type: "expense", finance_account_id: "", transfer_to_account_id: "", finance_category_id: "", sector: "", amount: "", vat_rate: "", occurred_on: new Date().toISOString().slice(0, 10), description: "" });
   const [receipt, setReceipt] = useState<File | null>(null);
+  const [waiting, setWaiting] = useState(0); // drafts awaiting a senior officer's approval
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams(); if (status) params.set("status", status);
-      const [tx, ac, ca] = await Promise.all([
+      const [tx, ac, ca, drafts] = await Promise.all([
         apiAdmin<{ data: Tx[]; sectors: string[] }>(`/admin/accounting/transactions?${params}`),
         apiAdmin<{ data: Acct[] }>("/admin/accounting/accounts"),
         apiAdmin<{ data: Cat[] }>("/admin/accounting/categories"),
+        status === "draft" ? Promise.resolve(null) : apiAdmin<{ data: Tx[] }>("/admin/accounting/transactions?status=draft").catch(() => null),
       ]);
       setList(tx.data); setSectors(tx.sectors); setAccounts(ac.data); setCats(ca.data);
+      setWaiting(status === "draft" ? tx.data.length : drafts?.data.length ?? 0);
     } catch { setList([]); } finally { setLoading(false); }
   }, [status]);
   useEffect(() => { load(); }, [load]);
@@ -299,7 +302,11 @@ function Transactions({ canApprove }: { canApprove: boolean }) {
           <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Description" className={`${cls} sm:col-span-2`} style={st} />
         </div>
         <div className="flex items-center gap-3 mt-3 flex-wrap">
-          <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className="text-xs" />
+          <label className="c-btn cursor-pointer max-w-full">
+            <Paperclip className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{receipt ? receipt.name : "Attach receipt"}</span>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className="sr-only" />
+          </label>
           {receipt && form.type !== "transfer" && (
             <button onClick={autofill} disabled={extracting} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full" style={{ background: "rgba(197,178,122,0.16)", color: "var(--o-accent-text)" }}>{extracting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}Auto-fill from receipt</button>
           )}
@@ -310,8 +317,10 @@ function Transactions({ canApprove }: { canApprove: boolean }) {
       </div>
 
       <div className="flex flex-wrap gap-2 mb-4">
-        {[["", "All"], ["draft", "Draft"], ["approved", "Approved"], ["void", "Void"]].map(([v, l]) => (
-          <button key={v} onClick={() => setStatus(v)} className="text-xs font-semibold px-3 py-1.5 rounded-full" style={status === v ? { background: "var(--o-inverse)", color: "#fff" } : { background: "var(--o-surface)", color: "var(--o-muted)", border: "1px solid rgba(0,0,0,0.06)" }}>{l}</button>
+        {[["", "All"], ["draft", "Waiting for approval"], ["approved", "Approved"], ["void", "Void"]].map(([v, l]) => (
+          <button key={v} onClick={() => setStatus(v)} className="text-xs font-semibold px-3 py-1.5 rounded-full" style={status === v ? { background: "var(--o-inverse)", color: "#fff" } : { background: "var(--o-surface)", color: "var(--o-muted)", border: "1px solid rgba(0,0,0,0.06)" }}>
+            {l}{v === "draft" && waiting > 0 && <span className="ml-1.5 inline-flex min-w-5 justify-center rounded-full px-1.5 text-[11px] tabular-nums" style={{ background: "var(--o-danger)", color: "#fff" }}>{waiting}</span>}
+          </button>
         ))}
       </div>
 

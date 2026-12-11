@@ -26,7 +26,7 @@ class BlogAdminController extends Controller
             $query->where('status', $request->status);
         }
 
-        return response()->json($query->paginate(20));
+        return response()->json($query->paginate(min(200, max(1, (int) $request->query('per_page', 20)))));
     }
 
     /** Single post with raw markdown content + translations, for the editor. */

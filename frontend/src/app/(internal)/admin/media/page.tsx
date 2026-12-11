@@ -30,7 +30,7 @@ export default function MediaPage() {
   const load = useCallback(async () => {
     try {
       const q = type ? `?type=${type}` : "";
-      const res = await apiAdmin<Paginated<MediaItem>>(`/admin/media${q}`);
+      const res = await apiAdmin<Paginated<MediaItem>>(`/admin/media${q}${q ? "&" : "?"}per_page=200`);
       setList(res.data);
     } catch { setList([]); }
     finally { setLoading(false); }

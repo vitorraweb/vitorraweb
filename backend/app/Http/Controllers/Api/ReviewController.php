@@ -85,7 +85,7 @@ class ReviewController extends Controller
             $q->where('status', $request->query('status'));
         }
 
-        return response()->json($q->paginate(30));
+        return response()->json($q->paginate(min(200, max(1, (int) $request->query('per_page', 30)))));
     }
 
     /** Staff: approve or reject. */

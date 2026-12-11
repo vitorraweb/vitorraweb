@@ -478,7 +478,7 @@ class AdminController extends Controller
             $query->where('status', $request->status);
         }
 
-        return response()->json($query->paginate(25));
+        return response()->json($query->paginate(min(200, max(1, (int) $request->query('per_page', 25)))));
     }
 
     /** Mark a contact message as read */
@@ -497,8 +497,16 @@ class AdminController extends Controller
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
+        if ($request->filled('payment')) {
+            $query->where('payment_status', $request->payment);
+        }
+        // Find an order by its number or the customer's name, email or phone.
+        if ($t = trim((string) $request->query('q'))) {
+            $query->where(fn ($w) => $w->where('reference', 'like', "%{$t}%")->orWhere('customer_name', 'like', "%{$t}%")
+                ->orWhere('customer_email', 'like', "%{$t}%")->orWhere('customer_phone', 'like', "%{$t}%"));
+        }
 
-        $page = $query->paginate(25);
+        $page = $query->paginate(min(100, max(1, (int) $request->query('per_page', 25))));
 
         // Where each order came from, so Operations sees which ads and channels
         // actually produce paying customers. Website orders carry their lead.

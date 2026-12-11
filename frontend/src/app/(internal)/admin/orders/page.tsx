@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Loader2, ChevronDown, FileText, CreditCard, Check, Trash2, Plus } from "lucide-react";
+import { Loader2, ChevronDown, FileText, CreditCard, Check, Trash2, Plus, Search } from "lucide-react";
 import { apiAdmin } from "@/lib/auth";
 import { StatusBadge, PageHeader, formatDate, Empty, type Paginated } from "@/components/admin/admin-ui";
 
@@ -65,18 +65,29 @@ export default function OrdersPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter]   = useState("");
   const [open, setOpen]       = useState<number | null>(null);
+  const [q, setQ]             = useState("");
+  const [page, setPage]       = useState(1);
+  const [more, setMore]       = useState(false);
+  const [total, setTotal]     = useState(0);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  // "unpaid" is a payment filter; the others are fulfilment statuses.
+  const load = useCallback(async (next = 1) => {
+    if (next === 1) setLoading(true);
     try {
-      const q = filter ? `?status=${filter}` : "";
-      const res = await apiAdmin<Paginated<Order>>(`/admin/orders${q}`);
-      setList(res.data);
-    } catch { setList([]); }
+      const params = new URLSearchParams({ per_page: "50", page: String(next) });
+      if (filter === "unpaid") params.set("payment", "pending");
+      else if (filter) params.set("status", filter);
+      if (q.trim()) params.set("q", q.trim());
+      const res = await apiAdmin<Paginated<Order> & { current_page?: number; last_page?: number; total?: number }>(`/admin/orders?${params}`);
+      setList((prev) => (next === 1 ? res.data : [...prev, ...res.data]));
+      setPage(res.current_page ?? next);
+      setMore((res.current_page ?? next) < (res.last_page ?? 1));
+      setTotal(res.total ?? res.data.length);
+    } catch { if (next === 1) setList([]); }
     finally { setLoading(false); }
-  }, [filter]);
+  }, [filter, q]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { const t = setTimeout(() => void load(1), q ? 250 : 0); return () => clearTimeout(t); }, [load, q]);
 
   const updateStatus = async (id: number, status: string) => {
     setList((l) => l.map((o) => (o.id === id ? { ...o, status } : o)));
@@ -96,17 +107,23 @@ export default function OrdersPage() {
 
   return (
     <div>
-      <PageHeader title="Orders" subtitle="Coffee Shop orders and fulfilment." />
+      <PageHeader title="Orders" subtitle="Website orders and reservations: Fuel Eco Tech and Varta batteries, payment and fulfilment." />
 
-      <div className="flex flex-wrap gap-2 mb-5">
+      <div className="flex flex-wrap items-center gap-2 mb-5">
         <FilterChip active={filter === ""} onClick={() => setFilter("")}>All</FilterChip>
+        <FilterChip active={filter === "unpaid"} onClick={() => setFilter("unpaid")}>Awaiting payment</FilterChip>
         {STATUSES.map((s) => <FilterChip key={s} active={filter === s} onClick={() => setFilter(s)}>{s}</FilterChip>)}
+        <label className="relative ml-auto min-w-[14rem] flex-1 sm:max-w-xs">
+          <span className="sr-only">Search orders</span>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Order number, name, email or phone…" className="c-input w-full !pl-9" />
+        </label>
       </div>
 
       {loading ? (
         <div className="flex items-center gap-2 text-sm" style={{ color: "var(--o-muted)" }}><Loader2 className="w-4 h-4 animate-spin" />Loading…</div>
       ) : list.length === 0 ? (
-        <Empty label="No orders yet — they'll appear here once the Coffee Shop is live." />
+        <Empty label={q ? `No order matches “${q}”.` : filter ? "No orders in this view." : "No orders yet. Website orders and reservations appear here."} />
       ) : (
         <div className="space-y-3">
           {list.map((o) => (
@@ -191,6 +208,10 @@ export default function OrdersPage() {
               )}
             </div>
           ))}
+          <div className="flex items-center justify-between gap-3 pt-1 text-[13px] text-ink-muted">
+            <span>Showing {list.length} of {total}</span>
+            {more && <button type="button" onClick={() => void load(page + 1)} className="c-btn !h-8">Show more</button>}
+          </div>
         </div>
       )}
     </div>

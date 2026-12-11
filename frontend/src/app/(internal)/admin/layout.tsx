@@ -96,6 +96,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPalette((p) => !p);
+        return;
+      }
+      // "/" jumps to this screen's search box (not while typing somewhere).
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const t = e.target as HTMLElement | null;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        const box = [...document.querySelectorAll<HTMLInputElement>('main input[type="search"], main input[placeholder^="Search" i]')]
+          .find((el) => el.offsetParent !== null && !el.disabled);
+        if (box) { e.preventDefault(); box.focus(); box.select(); }
       }
     };
     window.addEventListener("keydown", onKey);

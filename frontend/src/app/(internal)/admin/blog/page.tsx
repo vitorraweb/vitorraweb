@@ -22,7 +22,7 @@ export default function BlogAdminPage() {
   const load = useCallback(async () => {
     try {
       const q = filter ? `?status=${filter}` : "";
-      const res = await apiAdmin<Paginated<Post>>(`/admin/blog/posts${q}`);
+      const res = await apiAdmin<Paginated<Post>>(`/admin/blog/posts${q}${q ? "&" : "?"}per_page=200`);
       setList(res.data);
     } catch { setList([]); }
     finally { setLoading(false); }

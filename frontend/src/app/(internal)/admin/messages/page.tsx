@@ -18,7 +18,7 @@ export default function MessagesPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await apiAdmin<Paginated<Message>>("/admin/messages");
+      const res = await apiAdmin<Paginated<Message>>("/admin/messages?per_page=200");
       setList(res.data);
     } catch { setList([]); }
     finally { setLoading(false); }

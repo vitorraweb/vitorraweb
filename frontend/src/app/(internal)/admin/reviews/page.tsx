@@ -22,7 +22,7 @@ export default function ReviewsPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await apiAdmin<Paginated<Review>>(`/admin/reviews${filter ? `?status=${filter}` : ""}`);
+      const res = await apiAdmin<Paginated<Review>>(`/admin/reviews?per_page=200${filter ? `&status=${filter}` : ""}`);
       setList(res.data);
     } finally {
       setLoading(false);

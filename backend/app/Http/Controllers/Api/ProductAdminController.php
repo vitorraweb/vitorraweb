@@ -14,13 +14,21 @@ class ProductAdminController extends Controller
     /** All products (published + drafts), newest first, filterable by category. */
     public function index(Request $request): JsonResponse
     {
-        $query = Product::latest();
+        $f = $request->validate([
+            'category' => ['nullable', 'string', 'max:20'],
+            'q'        => ['nullable', 'string', 'max:100'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:200'],
+        ]);
 
-        if ($request->filled('category')) {
-            $query->where('category', strtoupper($request->category));
-        }
+        $query = Product::query()
+            ->when($f['category'] ?? null, fn ($q, $c) => $q->where('category', strtoupper($c)))
+            ->when($f['q'] ?? null, fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('slug', 'like', "%{$t}%")))
+            ->orderBy('category')->orderBy('name');
 
-        return response()->json($query->paginate(30));
+        // How many products each business has, for the filter chips.
+        $counts = Product::query()->selectRaw('category, COUNT(*) AS c')->groupBy('category')->pluck('c', 'category');
+
+        return response()->json($query->paginate((int) ($f['per_page'] ?? 30))->toArray() + ['counts' => $counts]);
     }
 
     public function show(Product $product): JsonResponse

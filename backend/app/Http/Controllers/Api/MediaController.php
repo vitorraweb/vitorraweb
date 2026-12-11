@@ -20,7 +20,7 @@ class MediaController extends Controller
             $query->where('type', $request->type);
         }
 
-        return response()->json($query->paginate(40));
+        return response()->json($query->paginate(min(200, max(1, (int) $request->query('per_page', 40)))));
     }
 
     /**
