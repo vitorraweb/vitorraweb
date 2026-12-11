@@ -2991,3 +2991,13 @@ Africa's Talking Voice (recommended, Ugandan numbers + API), Microsoft Teams Pho
 - `composer audit` had flagged 13 packages (Laravel 34 advisories incl. critical, Guzzle, dompdf, league/commonmark, PhpSpreadsheet, Symfony HTTP/mailer/routing, Carbon, Flysystem, psr7). Updated within the existing version rules (Laravel 13.12 → 13.46, Guzzle 7.12 → 7.18, dompdf 3.1.5 → 3.1.6, …); `brick/math` 0.14 → 1.0 and `guzzlehttp/uri-template` 1 → 2 came along as dependencies. Audit now: **0 advisories**. Full suite 713 passing.
 - `composer.json` now pins `config.platform.php` 8.3.0 so updates always resolve for the server's PHP 8.3.
 
+
+## Call centre groundwork: the Vitorra phone line (11 December 2026) — built, switched off
+
+Africa's Talking Voice, ready for the day the account and a Ugandan number exist (`TELEPHONY_ENABLED`, `AT_USERNAME`, `AT_API_KEY`, `AT_VOICE_NUMBER`, `TELEPHONY_CALLBACK_SECRET` in the backend `.env`; callback `https://api.vitorra.org/api/telephony/voice/<secret>`).
+- Callers hear a menu (1 Fuel Eco Tech, 2 Varta batteries, 3 anything else; no choice = General). The ticked staff ring one after another, each seeing a console alert with the caller's name when the number is known. Closed, or nobody set up: voicemail.
+- Missed calls and voicemails alert the team (alert kind `calls`) and go on **Sales → Calls → To call back**; a known customer's missed call also becomes an enquiry. Answered calls go on the customer's timeline.
+- Call buttons (Sales → Today, customer panel, Calls) ring the staff member's own phone first, then connect the customer showing the Vitorra number; without the line they stay plain phone links.
+- **Settings → Phone line** (admin): who answers each line, opening hours (Kampala), recording on/off (plays a notice first).
+- Code: `TelephonyController`, `CallController`, `Services/Telephony/{AfricasTalking,CallerMatch}`, `phone_calls` table, `TelephonyTest`.
+- Waiting on: the Africa's Talking reply (number process, rental, per-minute rates, top-up), Finance approval, who answers each line, hours, and a decision on recording.

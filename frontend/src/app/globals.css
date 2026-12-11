@@ -1637,7 +1637,7 @@ a[aria-label$="home"]::after { content: ""; position: absolute; inset: -6px -4px
 .c-tabs { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid var(--o-line); scrollbar-width: none; }
 .c-tab { flex-shrink: 0; padding: .6rem .9rem; font-size: 14px; color: var(--o-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
 .c-tab:hover { color: var(--o-text); }
-.c-tab[aria-selected="true"] { color: var(--o-text); font-weight: 600; border-bottom-color: var(--o-accent); }
+.c-tab:is([aria-selected="true"], [aria-pressed="true"]) { color: var(--o-text); font-weight: 600; border-bottom-color: var(--o-accent); }
 
 /* ── Reception / street screen (/display) ────────────────────────────────────
    Always animated: a TV in a lobby has no reduced-motion preference to honour,
@@ -1809,8 +1809,8 @@ html[data-consent] [data-cookie-banner]:not([data-open]) { display: none; }
 .admin-console[data-skin="site"] .c-table thead th { background: var(--o-surface); font-size: 12.5px; font-weight: 600; color: var(--o-muted); letter-spacing: .02em; text-transform: uppercase; border-bottom-color: var(--o-line); }
 .admin-console[data-skin="site"] .c-tabs { border-bottom: 0; gap: .4rem; }
 .admin-console[data-skin="site"] .c-tab { border: 1px solid transparent; border-radius: 999px; margin-bottom: 0; padding: .45rem .95rem; }
-.admin-console[data-skin="site"] .c-tab[aria-selected="true"] { background: var(--o-text); color: var(--o-surface); border-color: var(--o-text); }
-.admin-console[data-skin="site"] .c-tab:not([aria-selected="true"]):hover { background: var(--o-hover); }
+.admin-console[data-skin="site"] .c-tab:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--o-text); color: var(--o-surface); border-color: var(--o-text); }
+.admin-console[data-skin="site"] .c-tab:not([aria-selected="true"], [aria-pressed="true"]):hover { background: var(--o-hover); }
 /* Older screens: their soft cards and pills keep the site's corners instead of being squared. */
 .admin-console[data-skin="site"] main :is(.rounded-\[24px\], .rounded-\[20px\], .rounded-\[18px\], .rounded-3xl, .rounded-2xl, .rounded-\[28px\]) { border-radius: 20px; }
 .admin-console[data-skin="site"] main :is(.rounded-\[16px\], .rounded-\[14px\], .rounded-xl) { border-radius: 14px; }

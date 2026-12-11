@@ -21,6 +21,7 @@ class Alerts
     /** category => [label shown in Profile, the console app it counts towards] */
     public const CATEGORIES = [
         'leads' => ['New enquiries and leads', 'sales'],
+        'calls'     => ['Phone calls: incoming, missed and voicemail', 'sales'],
         'sales' => ['Enquiries assigned to you and customer replies', 'sales'],
         'orders' => ['Orders and payments', 'orders'],
         'approvals' => ['Money waiting for your approval', 'accounting'],

@@ -1,5 +1,6 @@
 "use client";
 
+import { CallButton } from "@/components/crm/CallButton";
 import { useEffect, useState } from "react";
 import { X, Phone, Mail, Loader2, Save, Check, MessageSquare, ShoppingCart, Megaphone, Inbox, Send, Handshake, StickyNote, MapPin, Users, Trash2 } from "lucide-react";
 import { apiAdmin, auth } from "@/lib/auth";
@@ -59,7 +60,6 @@ export function CustomerDrawer({ email, prospectId, name, phone, company, onClos
 
   const first = name.split(/\s+/)[0] || "there";
   const wa = whatsappUrl(phone, `Hello ${first}, this is ${me?.name?.split(/\s+/)[0] ?? "the team"} from Vitorra Holdings. `);
-  const tel = telUrl(phone);
 
   const log = async () => {
     setSaving(true); setError(""); setLogged(false);
@@ -93,10 +93,10 @@ export function CustomerDrawer({ email, prospectId, name, phone, company, onClos
             <button className="c-btn c-btn-ghost" onClick={onClose} aria-label="Close"><X className="w-4 h-4" /></button>
           </div>
           <div className="flex flex-wrap gap-2 mt-3">
-            {tel && <a href={tel} className="c-btn" onClick={() => setKind("call")}><Phone className="w-4 h-4" />Call</a>}
+            <CallButton phone={phone ?? null} name={name} className="c-btn" label="Call" onStart={() => setKind("call")} />
             {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="c-btn" onClick={() => setKind("whatsapp")}><WhatsAppIcon className="w-4 h-4" />WhatsApp</a>}
             {email && <a href={`mailto:${email}`} className="c-btn" onClick={() => setKind("email")}><Mail className="w-4 h-4" />Email</a>}
-            {!tel && !wa && <span className="text-[12.5px] text-ink-muted self-center">No phone number on file.</span>}
+            {!telUrl(phone) && !wa && <span className="text-[12.5px] text-ink-muted self-center">No phone number on file.</span>}
           </div>
         </div>
 

@@ -1,13 +1,14 @@
 "use client";
 
+import { CallButton } from "@/components/crm/CallButton";
 import { useCallback, useEffect, useState } from "react";
-import { Loader2, Phone, Flame, CalendarClock, MessageSquare, Target, Handshake } from "lucide-react";
+import { Loader2, Flame, CalendarClock, MessageSquare, Target, Handshake } from "lucide-react";
 import { apiAdmin, auth } from "@/lib/auth";
 import { PageHeader } from "@/components/admin/admin-ui";
 import { KpiTile } from "@/components/admin/reporting";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { CustomerDrawer } from "@/components/crm/CustomerDrawer";
-import { isoDay, money, telUrl, whatsappUrl } from "@/components/crm/crm";
+import { isoDay, money, whatsappUrl } from "@/components/crm/crm";
 
 /* ─── Sales → Today ───────────────────────────────────────────────────────────
    One list to start the day from: follow-ups due (overdue first), new
@@ -136,7 +137,6 @@ function Panel({ icon: Icon, title, note, children }: { icon: typeof Target; tit
 }
 
 function Row({ name, phone, sub, right, onOpen }: { name: string; phone: string | null; sub: string; right?: React.ReactNode; onOpen: () => void }) {
-  const tel = telUrl(phone);
   const wa = whatsappUrl(phone);
   return (
     <li className="flex items-center gap-3 px-4 py-2.5">
@@ -146,7 +146,7 @@ function Row({ name, phone, sub, right, onOpen }: { name: string; phone: string 
       </button>
       {right}
       <span className="flex gap-1 shrink-0">
-        {tel ? <a href={tel} className="c-btn c-btn-ghost" title={`Call ${phone}`} aria-label={`Call ${name}`}><Phone className="w-4 h-4" /></a> : null}
+        <CallButton phone={phone} name={name} />
         {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="c-btn c-btn-ghost" title="WhatsApp" aria-label={`WhatsApp ${name}`}><WhatsAppIcon className="w-4 h-4" /></a> : null}
       </span>
     </li>

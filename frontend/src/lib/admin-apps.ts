@@ -1,4 +1,5 @@
 import {
+  PhoneCall,
   Handshake, ShoppingCart, Gauge, Wallet, LineChart, Users, ListChecks, Globe, Settings,
   MessageSquare, Workflow, Contact, Target, LayoutTemplate, CreditCard, FlaskConical,
   TrendingUp, LayoutDashboard, CalendarCheck, Hourglass, Briefcase, CalendarDays,
@@ -49,6 +50,7 @@ export const ADMIN_APPS: AdminApp[] = [
     items: [
       { label: "Today",     href: "/admin/sales/today", icon: CalendarClock, module: ["customers", "prospects"], keywords: "follow ups calls my day to do hot leads" },
       { label: "Enquiries", href: "/admin/enquiries", icon: MessageSquare, module: "enquiries", keywords: "leads quote requests inbox" },
+      { label: "Calls",     href: "/admin/calls",     icon: PhoneCall,     module: ["enquiries", "customers"], keywords: "phone calls missed call back voicemail africas talking recording" },
       { label: "Pipeline",  href: "/admin/pipeline",  icon: Workflow,      module: "customers", keywords: "deals stages board kanban" },
       { label: "Customers", href: "/admin/customers", icon: Contact,       module: "customers", keywords: "contacts clients crm" },
       { label: "Prospects", href: "/admin/prospects", icon: Target,        module: "prospects", keywords: "outreach campaign leads list" },

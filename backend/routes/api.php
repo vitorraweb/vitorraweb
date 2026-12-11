@@ -124,6 +124,8 @@ Route::post('/newsletter/unsubscribe', [NewsletterController::class, 'unsubscrib
 
 // Orders — guest checkout + confirmation lookup by reference
 Route::post('/orders', [OrderController::class, 'store']);
+// Africa's Talking voice callback for the Vitorra number (secret in the path; off until configured).
+Route::post('/telephony/voice/{secret}', [\App\Http\Controllers\Api\TelephonyController::class, 'voice'])->middleware('throttle:240,1');
 Route::post('/orders/reserve', [OrderController::class, 'reserve']);
 // Varta battery shop: approved prices + guest checkout (ex-works Kampala).
 Route::get('/varta/prices', [\App\Http\Controllers\Api\VartaShopController::class, 'prices'])->middleware('throttle:120,1');
@@ -454,6 +456,17 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('/fet-trials/{trial}/share', [FetTrialController::class, 'revokeShare']);
             Route::post('/fet-trials/{trial}/review-link', [FetTrialController::class, 'reviewLink']);
             Route::delete('/fet-trials/{trial}/review-link', [FetTrialController::class, 'revokeReviewLink']);
+        });
+        // Phone line: call log, click to call, settings (admin only for settings).
+        Route::middleware('perm:enquiries,customers')->group(function () {
+            Route::get('/calls', [\App\Http\Controllers\Api\CallController::class, 'index']);
+            Route::get('/calls/line', [\App\Http\Controllers\Api\CallController::class, 'line']);
+            Route::post('/calls/dial', [\App\Http\Controllers\Api\CallController::class, 'dial'])->middleware('throttle:20,1');
+            Route::post('/calls/{call}/done', [\App\Http\Controllers\Api\CallController::class, 'done']);
+        });
+        Route::middleware('role:admin')->group(function () {
+            Route::get('/telephony/settings', [\App\Http\Controllers\Api\CallController::class, 'settings']);
+            Route::put('/telephony/settings', [\App\Http\Controllers\Api\CallController::class, 'saveSettings']);
         });
         Route::middleware('perm:prospects')->group(function () {
             Route::get('/prospects', [ProspectController::class, 'index']);
