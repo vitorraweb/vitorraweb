@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Loader2, TrendingUp, TrendingDown, AlertTriangle, Lightbulb } from "lucide-react";
 import { apiAdmin, auth, canAccess, type AdminUser } from "@/lib/auth";
 import { APP_AREAS, visibleApps } from "@/lib/admin-apps";
+import { useConsoleSkin } from "@/lib/console-theme";
 
 /* Odoo gives every app its own coloured tile; these are ours. White icons
    on each clear 4.5:1. */
@@ -101,6 +102,7 @@ export default function ConsoleHome() {
   }, [user]);
 
   const apps = useMemo(() => visibleApps(user), [user]);
+  const skin = useConsoleSkin();
   const badge = (appId: string) => (items ?? []).filter((i) => i.app === appId).reduce((n, i) => n + i.count, 0);
 
   if (!user) return null;
@@ -170,7 +172,46 @@ export default function ConsoleHome() {
       </section>
       )}
 
-      {/* ══ Apps (Odoo's home menu) ═══════════════════════════════════════ */}
+      {/* ══ Apps, new look: cards grouped by area ════════════════════════════ */}
+      {skin === "site" ? (
+        <section aria-label="Apps" className="space-y-8">
+          {APP_AREAS.map((area) => {
+            const list = apps.filter((a) => a.area === area);
+            if (!list.length) return null;
+            return (
+              <div key={area}>
+                <h2 className="c-rail-area !px-0 mb-3">{area}</h2>
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {list.map((app) => {
+                    const n = badge(app.id);
+                    return (
+                      <li key={app.id}>
+                        <Link href={app.items[0].href} className="group flex h-full items-start gap-4 rounded-[20px] border border-line bg-paper p-4 transition-colors hover:border-line-strong">
+                          <span className="grid size-11 shrink-0 place-items-center rounded-full" style={{ background: "var(--o-accent-bg)", color: "var(--o-accent-text)" }}>
+                            <app.icon className="size-5" aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-center gap-2">
+                              <span className="text-[15px] font-semibold text-ink">{app.name}</span>
+                              {n > 0 && (
+                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11.5px] font-semibold tabular-nums" style={{ background: "var(--o-text)", color: "var(--o-surface)" }}>
+                                  {n > 99 ? "99+" : n}<span className="sr-only"> waiting</span>
+                                </span>
+                              )}
+                            </span>
+                            <span className="mt-0.5 block text-[13px] leading-snug text-ink-muted">{app.blurb}</span>
+                          </span>
+                          <ArrowRight className="mt-1 size-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </section>
+      ) : (
       <section aria-label="Apps">
         <h2 className="c-panel-title mb-4">Apps</h2>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-4 gap-y-7">
@@ -197,6 +238,7 @@ export default function ConsoleHome() {
           })}
         </div>
       </section>
+      )}
     </div>
   );
 }

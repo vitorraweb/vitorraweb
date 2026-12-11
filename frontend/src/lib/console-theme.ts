@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 /* ─── Console appearance ──────────────────────────────────────────────────────
    Light, dark, or follow the computer. Stored per browser (a viewer's
    preference, not shared state); the layout resolves "system" through
@@ -55,4 +57,16 @@ export function writeConsoleSkin(s: ConsoleSkin): void {
     /* private mode: the choice still applies to this page */
   }
   window.dispatchEvent(new CustomEvent<ConsoleSkin>(CONSOLE_SKIN_EVENT, { detail: s }));
+}
+
+/** The current look, kept in step with the profile-menu choice. */
+export function useConsoleSkin(): ConsoleSkin {
+  const [skin, setSkin] = useState<ConsoleSkin>("site");
+  useEffect(() => {
+    setSkin(readConsoleSkin());
+    const on = (e: Event) => setSkin((e as CustomEvent<ConsoleSkin>).detail);
+    window.addEventListener(CONSOLE_SKIN_EVENT, on);
+    return () => window.removeEventListener(CONSOLE_SKIN_EVENT, on);
+  }, []);
+  return skin;
 }

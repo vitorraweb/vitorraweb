@@ -9,6 +9,7 @@ import { auth, apiAdmin, canAccess } from "@/lib/auth";
 import type { AdminUser } from "@/lib/auth";
 import { routeFor, appFor } from "@/lib/admin-apps";
 import { UserMenu } from "@/components/admin/admin-ui";
+import { ConsoleSidebar } from "@/components/admin/ConsoleSidebar";
 import { NotificationBell } from "@/components/admin/NotificationBell";
 import { CommandPalette } from "@/components/admin/CommandPalette";
 import { CONSOLE_SKIN_EVENT, CONSOLE_THEME_EVENT, readConsoleSkin, readConsoleTheme, resolveTheme, type ConsoleSkin, type ConsoleTheme } from "@/lib/console-theme";
@@ -144,7 +145,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <span className="o-brand-name">{app.name}</span>
               </Link>
               {/* App menu: inline on desktop, a dropdown on small screens. */}
-              <nav aria-label={`${app.name} menu`} className="hidden md:flex items-stretch self-stretch">
+              <nav aria-label={`${app.name} menu`} className={`hidden md:flex items-stretch self-stretch ${skin === "site" ? "lg:hidden" : ""}`}>
                 {menu.map((item) => (
                   <Link
                     key={item.href}
@@ -195,7 +196,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* min-w-0 lets wide children (the Pipeline board) scroll inside
           themselves instead of stretching the page. */}
-      <main className="min-w-0 px-4 sm:px-6 py-6 mx-auto max-w-[1680px]">{children}</main>
+      {skin === "site" ? (
+        <div className="flex">
+          <ConsoleSidebar user={user} pathname={pathname} />
+          <main className="min-w-0 flex-1 px-4 sm:px-6 lg:px-8 py-6 mx-auto max-w-[1680px]">{children}</main>
+        </div>
+      ) : (
+        <main className="min-w-0 px-4 sm:px-6 py-6 mx-auto max-w-[1680px]">{children}</main>
+      )}
 
       <CommandPalette user={user} open={palette} onClose={() => setPalette(false)} onLogout={logout} />
     </div>
