@@ -47,8 +47,11 @@ export default function EnquiryForm({
   initialSector = "",
   initialMessage = "",
   initialAnswers = {},
+  tag,
 }: {
   initialSector?: string;
+  /** Files the enquiry under a business the form has no tile for (VARTA from the battery pages). */
+  tag?: "VARTA";
   initialMessage?: string;
   /** Pre-filled schema answers (e.g. vehicle_type / fleet_size from the FET calculator). */
   initialAnswers?: Answers;
@@ -126,7 +129,7 @@ export default function EnquiryForm({
     const requirements = buildRequirements(categoryFields, answers);
     const payload: EnquiryFormData = {
       ...form,
-      product_category: category === "GENERAL" ? "" : (category as ProductCategory),
+      product_category: tag ?? (category === "GENERAL" ? "" : (category as ProductCategory)),
       ...(requirements.length ? { requirements } : {}),
     };
     try {

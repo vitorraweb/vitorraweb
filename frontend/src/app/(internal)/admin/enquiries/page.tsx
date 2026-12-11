@@ -23,7 +23,7 @@ type Enquiry = {
 type AssignableUser = { id: number; name: string };
 
 const STATUSES = ["new", "in_progress", "quoted", "converted", "closed"];
-const CATEGORIES = ["FET", "SEAL", "COFFEE", "LOGISTICS", "WEB"];
+const CATEGORIES = ["FET", "VARTA", "SEAL", "COFFEE", "LOGISTICS", "WEB"];
 /* Where a lead came from, grouped (backend LeadSource::CHANNELS). "Meta ads"
    counts tagged, paid Facebook/Instagram clicks; "Facebook / Instagram
    (unpaid)" is a post, a profile link or an untagged click. */

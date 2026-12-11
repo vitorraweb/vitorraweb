@@ -161,7 +161,7 @@ export function VartaFinder({ prices }: { prices: Record<string, number> }) {
       {buy && prices[keyOf(buy)] && (
         <VartaCheckout
           lines={[{ code: buy.code, ah: buy.ah, qty: 1, unit: prices[keyOf(buy)] }]}
-          quoteHref={`/enquire?sector=GENERAL&message=${encodeURIComponent(`Varta battery quote request:\n- ${seriesName(buy.series)} ${buy.code} (${buy.ah} Ah), quantity 1\n\nDelivery to: `)}`}
+          quoteHref={`/enquire?sector=VARTA&message=${encodeURIComponent(`Varta battery quote request:\n- ${seriesName(buy.series)} ${buy.code} (${buy.ah} Ah), quantity 1\n\nDelivery to: `)}`}
           onClose={() => setBuy(null)}
         />
       )}

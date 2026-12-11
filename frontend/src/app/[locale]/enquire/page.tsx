@@ -39,6 +39,9 @@ export default async function EnquirePage({
   const params = await searchParams;
 
   let sector = params.sector?.toUpperCase() ?? "";
+  // Battery quote requests use the general form but are filed under VARTA.
+  const tag = sector === "VARTA" ? ("VARTA" as const) : undefined;
+  if (tag) sector = "GENERAL";
   const initialMessage = params.message?.trim() ?? "";
   const initialAnswers: Record<string, string> = {};
   if (params.vehicle && FET_TIERS.some((tier) => tier.id === params.vehicle)) {
@@ -79,7 +82,7 @@ export default async function EnquirePage({
         <Section tone="deep" className="!pt-12 lg:!pt-16" aria-label={t(`${key}Title`)}>
           <Container className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-7 lg:order-2">
-              <EnquiryForm initialSector={sector} initialMessage={initialMessage} initialAnswers={initialAnswers} />
+              <EnquiryForm initialSector={sector} initialMessage={initialMessage} initialAnswers={initialAnswers} tag={tag} />
             </div>
 
             <aside className="lg:col-span-4 lg:order-1 lg:sticky lg:top-28">

@@ -212,4 +212,17 @@ class LeadCaptureTest extends TestCase
         $this->withHeader('Authorization', 'Bearer '.$rep->createToken('t', ['admin', 'staff'])->plainTextToken)
             ->getJson('/api/admin/crm/today')->assertOk()->assertJsonCount(0, 'data.new_messages');
     }
+
+    public function test_battery_quote_requests_are_filed_under_varta(): void
+    {
+        $this->postJson('/api/enquiries', [
+            'product_category' => 'VARTA', 'name' => 'Okello Garage', 'email' => 'garage@example.com', 'country' => 'Uganda',
+            'message' => "Varta battery quote request:\n- Blue Dynamic E11 (74 Ah), quantity 4\n\nDelivery to: Ntinda",
+        ])->assertCreated();
+
+        $this->assertSame('VARTA', Enquiry::where('email', 'garage@example.com')->value('product_category'));
+        $this->withHeaders($this->admin())->getJson('/api/admin/enquiries?category=VARTA')
+            ->assertOk()->assertJsonPath('total', 1)->assertJsonPath('data.0.email', 'garage@example.com');
+    }
 }
+

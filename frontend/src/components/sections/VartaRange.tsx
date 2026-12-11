@@ -68,7 +68,7 @@ export function VartaRange({ prices = {} }: { prices?: Record<string, number> })
     });
     return `Varta battery quote request:\n${out.join("\n")}\n\nDelivery to: `;
   }, [list]);
-  const href = `/enquire?sector=GENERAL&message=${encodeURIComponent(message)}`;
+  const href = `/enquire?sector=VARTA&message=${encodeURIComponent(message)}`;
 
   const visible = rows.slice(0, shown);
 

@@ -18,7 +18,7 @@ import { OperationsGlance, TodayRow, WebsiteGlance, operationsAttention, useOper
 type Money = { UGX: number; USD: number };
 
 /** Product columns in the channel table (enquiries with no product show as General). */
-const CHANNEL_PRODUCTS = ["FET", "SEAL", "COFFEE", "LOGISTICS", "WEB", "GENERAL"];
+const CHANNEL_PRODUCTS = ["FET", "VARTA", "SEAL", "COFFEE", "LOGISTICS", "WEB", "GENERAL"];
 
 type ActivityItem = { type: "enquiry" | "order" | "message"; title: string; meta: string; created_at: string; href: string };
 
@@ -69,7 +69,7 @@ const ADS_POLL_MS = 5 * 60_000;
 const ACTIVITY_ICON: Record<ActivityItem["type"], typeof Mail> = { enquiry: MessageSquare, order: ShoppingCart, message: Mail };
 
 const PRODUCTS: [string, string][] = [
-  ["FET", "Fuel Eco Tech"], ["SEAL", "SEAL Wound Spray"], ["COFFEE", "Coffee"], ["LOGISTICS", "Logistics"], ["WEB", "Websites"], ["GENERAL", "General"],
+  ["FET", "Fuel Eco Tech"], ["VARTA", "Varta Batteries"], ["SEAL", "SEAL Wound Spray"], ["COFFEE", "Coffee"], ["LOGISTICS", "Logistics"], ["WEB", "Websites"], ["GENERAL", "General"],
 ];
 const PIPELINE: [string, string][] = [
   ["new", "New"], ["in_progress", "In progress"], ["quoted", "Quoted"], ["converted", "Converted"], ["closed", "Closed"],

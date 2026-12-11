@@ -114,7 +114,7 @@ export interface Enquiry {
 }
 
 export interface EnquiryFormData {
-  product_category: ProductCategory | "";
+  product_category: ProductCategory | "VARTA" | "";
   name: string;
   email: string;
   company: string;
