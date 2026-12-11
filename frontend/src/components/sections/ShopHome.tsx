@@ -12,7 +12,7 @@ import type { FetAvailability } from "@/lib/fet-availability";
 import type { PublicReviews } from "@/lib/api";
 import { Faq } from "@/components/ui/faq";
 import { isChristmas } from "@/lib/season";
-import { ChristmasRoad, FestiveOffers, FestiveRibbon } from "@/components/season/Festive";
+import { ChristmasRoad, FestiveOffers } from "@/components/season/Festive";
 
 /* ─── The home page as a shop front ───────────────────────────────────────────
    Shown when NEXT_PUBLIC_DIGITAL_SALES is on (planning/11–12). Product-commerce
@@ -50,21 +50,16 @@ export function ShopHome({
   return (
     <div className="q-scope bg-paper-deep">
       {/* ══ 1 · Promise left, the shop counter right ═══════════════════════ */}
-      {xmas && (
-        <div className="pt-16 lg:pt-[6.25rem]">
-          <FestiveRibbon deposit={deposit} months={months} varta={VARTA_ENABLED} />
-        </div>
-      )}
       <section aria-labelledby="shop-hero" className="relative isolate">
-        <Container className={`grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 items-center pb-10 lg:pb-14 ${xmas ? "pt-10 sm:pt-12 lg:pt-16" : "pt-28 sm:pt-32 lg:pt-40"}`}>
+        <Container className={`grid grid-cols-1 lg:grid-cols-12 gap-x-14 gap-y-8 items-center pb-10 lg:pb-14 pt-28 sm:pt-32 lg:pt-40`}>
           <div className="lg:col-span-7 q-rise">
+            {xmas && (
+              <p className="mb-5 flex items-center gap-3 t-label text-gold-ink">
+                <span aria-hidden="true" className="h-px w-8 bg-gold" />
+                Ssekukkulu Ennungi
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
-              {xmas && (
-                <p className="inline-flex items-center gap-2 rounded-full border border-berry/25 bg-paper px-3.5 py-1.5 t-small font-semibold text-berry">
-                  <Star aria-hidden="true" className="size-3.5 fill-current" />
-                  Ssekukkulu Ennungi · Merry Christmas
-                </p>
-              )}
               {anyInStock && (
                 <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 t-small text-ink-soft">
                   <span aria-hidden="true" className="size-2 rounded-full bg-ok-ink" />

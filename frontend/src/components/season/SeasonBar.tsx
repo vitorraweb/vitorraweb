@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Sparkle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/system";
 
@@ -33,9 +33,9 @@ export function SeasonBar({ offers }: { offers: SeasonOffer[] }) {
       onBlur={() => setPaused(false)}
     >
       <Container className="flex h-12 items-center gap-4 sm:gap-6">
-        <p className="flex shrink-0 items-center gap-2 font-serif text-[0.95rem] tracking-[0.14em] text-gold uppercase">
-          <Sparkle aria-hidden="true" className="size-3.5 fill-current" />
-          <span className="hidden sm:inline">Ssekukkulu Ennungi</span>
+        <p className="hidden shrink-0 items-center gap-3 t-label text-gold sm:flex">
+          <span aria-hidden="true" className="h-px w-6 bg-gold" />
+          Ssekukkulu Ennungi
         </p>
         <span aria-hidden="true" className="hidden h-4 w-px bg-ink-line sm:block" />
         <div className="relative h-full min-w-0 flex-1">
