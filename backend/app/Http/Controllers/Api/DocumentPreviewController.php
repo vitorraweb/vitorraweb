@@ -29,7 +29,6 @@ class DocumentPreviewController extends Controller
             'valid_until' => ['nullable', 'date'],
             'due_date'    => ['nullable', 'date'],
             'terms'       => ['nullable', 'string', 'max:2000'],
-            'discount_percent' => ['nullable', 'numeric', 'min:0', 'max:100', 'decimal:0,2'],
         ];
         // A preview of a half-typed form should still render.
         $rules['customer_name'] = ['nullable', 'string', 'max:255'];

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\FinanceAccount;
 use App\Models\Invoice;
+use App\Models\Quotation;
 use App\Models\User;
 use App\Support\BrandedDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -116,5 +117,31 @@ class InvoiceDiscountTest extends TestCase
 
         $this->assertSame('paid', Invoice::find($id)->status);
         $this->assertSame(2124, FinanceAccount::find($account->id)->balance());
+    }
+
+    public function test_quotation_discount_carries_to_the_invoice(): void
+    {
+        $h = $this->h();
+        $q = [
+            'business' => 'fet', 'customer_name' => 'Fleet Co', 'currency' => 'UGX', 'tax_rate' => 18, 'discount_percent' => 12.5,
+            'items' => [['name' => 'FET – PRO II', 'quantity' => 2, 'unit_price' => 1000000]],
+        ];
+        // 2,000,000 less 12.5% = 1,750,000; VAT 18% = 315,000; total 2,065,000.
+        $res = $this->withHeaders($h)->postJson('/api/admin/accounting/quotations', $q)->assertCreated()
+            ->assertJsonPath('data.subtotal', 1750000)->assertJsonPath('data.tax_total', 315000)
+            ->assertJsonPath('data.total', 2065000)->assertJsonPath('data.discount_amount', 250000);
+        $id = $res->json('data.id');
+        $this->assertSame('DISCOUNT (12.5%)', BrandedDocument::data(Quotation::with('items')->find($id))['discount'][1][0]);
+        $this->withHeaders($h)->get("/api/admin/accounting/quotations/{$id}/pdf")->assertOk();
+
+        // The invoice made from it keeps the discount and the same total.
+        $inv = $this->withHeaders($h)->postJson("/api/admin/accounting/quotations/{$id}/convert", ['kind' => 'standard'])->assertCreated();
+        $invoice = Invoice::find($inv->json('data.id'));
+        $this->assertSame(12.5, $invoice->discount_percent);
+        $this->assertSame(2065000, $invoice->total);
+
+        // Removing it on the quotation puts the full price back.
+        $this->withHeaders($h)->putJson("/api/admin/accounting/quotations/{$id}", ['discount_percent' => null] + $q)
+            ->assertOk()->assertJsonPath('data.total', 2360000)->assertJsonPath('data.discount_amount', 0);
     }
 }

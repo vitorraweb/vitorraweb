@@ -21,7 +21,7 @@ class Quotation extends Model
         'issue_date', 'valid_until', 'business', 'customer_attention', 'customer_tax_id', 'customer_phone',
         'sales_contact', 'reference', 'incoterms', 'port_of_loading', 'payment_terms', 'payment_schedule',
         'inspection', 'shipment_schedule', 'deposit_percent', 'tax_rate', 'tax_inclusive', 'tax_label', 'total_label',
-        'subtotal', 'tax_total', 'total', 'notes', 'sent_at', 'created_by',
+        'subtotal', 'tax_total', 'total', 'notes', 'sent_at', 'created_by', 'discount_percent', 'discount_amount',
     ];
 
     protected $casts = [
@@ -33,6 +33,8 @@ class Quotation extends Model
         'tax_rate'        => 'integer',
         'tax_inclusive'   => 'boolean',
         'deposit_percent' => 'integer',
+        'discount_percent' => 'float',
+        'discount_amount' => 'integer',
         'sent_at'         => 'datetime',
     ];
 
@@ -74,9 +76,13 @@ class Quotation extends Model
             && $this->status === 'sent' && $this->valid_until !== null && $this->valid_until->endOfDay()->isPast();
     }
 
+    /** Totals at the document's tax rate; a discount comes off each line before tax (as on invoices). */
     public function recalcTotals(): void
     {
-        [$this->subtotal, $this->tax_total, $this->total] = $this->splitTax((int) $this->items()->sum('line_total'));
+        $lines = $this->items()->pluck('line_total');
+        $net = (int) $lines->sum(fn ($t) => $this->discounted((int) $t));
+        [$this->subtotal, $this->tax_total, $this->total] = $this->splitTax($net);
+        $this->discount_amount = $this->splitTax((int) $lines->sum())[0] - $this->subtotal;
         $this->save();
     }
 

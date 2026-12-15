@@ -41,7 +41,7 @@ export type DocForm = {
   deposit_percent: string;
   tax_rate: string;
   tax_inclusive: boolean; // line prices already include the tax (catalogue prices)
-  discount_percent: string; // invoices only: % off the prices, before tax
+  discount_percent: string; // % off the prices for this customer, before tax
   tax_label: string;
   total_label: string;
   notes: string;
@@ -144,7 +144,7 @@ export function toPayload(f: DocForm, type: DocType) {
   const nul = (s: string) => (s.trim() === "" ? null : s);
   return {
     business: f.business,
-    ...(type === "invoice" ? { kind: f.kind, due_date: nul(f.second_date), terms: nul(f.terms), discount_percent: f.discount_percent.trim() ? Number(f.discount_percent) : null } : { heading: f.heading, valid_until: nul(f.second_date) }),
+    ...(type === "invoice" ? { kind: f.kind, due_date: nul(f.second_date), terms: nul(f.terms) } : { heading: f.heading, valid_until: nul(f.second_date) }),
     currency: f.currency,
     issue_date: f.issue_date || null,
     customer_name: f.customer_name,
@@ -164,6 +164,7 @@ export function toPayload(f: DocForm, type: DocType) {
     deposit_percent: f.deposit_percent ? Number(f.deposit_percent) : null,
     tax_rate: Number(f.tax_rate || 0),
     tax_inclusive: f.tax_inclusive,
+    discount_percent: f.discount_percent.trim() ? Number(f.discount_percent) : null,
     tax_label: nul(f.tax_label),
     total_label: nul(f.total_label),
     notes: nul(f.notes),

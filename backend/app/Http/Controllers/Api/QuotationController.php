@@ -316,6 +316,7 @@ class QuotationController extends Controller
         $out['tax_rate'] = $data['tax_rate'] ?? 0;
         $out['tax_inclusive'] = (bool) ($data['tax_inclusive'] ?? false);
         $out['heading'] = $data['heading'] ?? 'quotation';
+        $out['discount_percent'] = isset($data['discount_percent']) && (float) $data['discount_percent'] > 0 ? round((float) $data['discount_percent'], 2) : null;
 
         return $out;
     }
@@ -353,6 +354,7 @@ class QuotationController extends Controller
             'subtotal'      => $x->subtotal,
             'tax_total'     => $x->tax_total,
             'total'         => $x->total,
+            'discount_amount' => (int) $x->discount_amount,
             'paid'          => $paid = (int) ($x->paid_sum ?? $x->receipts()->where('status', 'issued')->sum('amount')),
             'balance'       => max(0, (int) $x->total - $paid),
             'invoices'      => $x->invoices->map(fn (Invoice $i) => ['id' => $i->id, 'number' => $i->number, 'kind' => $i->kind, 'status' => $i->status])->all(),

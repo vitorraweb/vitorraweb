@@ -30,6 +30,7 @@ trait ValidatesBrandedDocument
             'deposit_percent'    => ['nullable', 'integer', 'min:1', 'max:100'],
             'tax_rate'           => ['nullable', 'integer', 'min:0', 'max:100'],
             'tax_inclusive'      => ['nullable', 'boolean'],
+            'discount_percent'   => ['nullable', 'numeric', 'min:0', 'max:100', 'decimal:0,2'],
             'tax_label'          => ['nullable', 'string', 'max:60'],
             'total_label'        => ['nullable', 'string', 'max:60'],
             'issue_date'         => ['nullable', 'date'],

@@ -184,7 +184,6 @@ class InvoiceController extends Controller
             'due_date'             => ['nullable', 'date'],
             'terms'                => ['nullable', 'string', 'max:2000'],
             'items.*.vat_rate'     => ['nullable', 'integer', 'min:0', 'max:100'],
-            'discount_percent'     => ['nullable', 'numeric', 'min:0', 'max:100', 'decimal:0,2'],
         ]);
     }
 

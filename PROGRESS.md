@@ -3024,7 +3024,7 @@ Solomon asked for a booking tablet so the receptionist handles walk-ins and Sale
 
 ## Invoice discount (15 December 2026) — live
 Finance asked to give any customer a discount on an invoice.
-- **Discount %** on every invoice: the Coffee/FET editor (Invoice details, live preview) and the general invoice form. Any percentage 0–100 with up to two decimals (e.g. 7.5); empty = none. Quotations unchanged.
+- **Discount %** on every invoice and quotation: the Coffee/FET editor (details card, live preview) and the general invoice form. Any percentage 0–100 with up to two decimals (e.g. 7.5); empty = none. A quotation's discount carries to the invoice made from it, and to contracts and deposits through its total (`quotations.discount_percent` + `discount_amount`).
 - **Before VAT:** each line's price is reduced, then VAT is worked out on the reduced amount, so the subtotal, VAT, total, balance, pay-online amount, books and VAT report all use the discounted figures. Lines keep their full prices. Integer maths (`HasBrandedFields::discounted`, basis points); `invoices.discount_percent` + `discount_amount` (amount off, before VAT).
 - **Printed:** branded PDFs add "Amount before discount" and "Discount (x%)" above the totals panel, in the line prices' own terms (VAT included when the prices include it); the plain invoice adds Subtotal / Discount / Subtotal after discount; the customer's pay page shows it (EN/SW). Receipts are unchanged.
-- Tests: `InvoiceDiscountTest` (5). Full suite 748 passing.
+- Tests: `InvoiceDiscountTest` (6). Full suite 749 passing.

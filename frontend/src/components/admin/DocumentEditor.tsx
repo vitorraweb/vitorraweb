@@ -191,8 +191,8 @@ export default function DocumentEditor({
   const docName = isQuote ? HEADING_LABEL[form.heading] : KIND_LABEL[form.kind];
   const isOrder = isQuote && form.heading === "order_confirmation";
   // Same split as the server: inclusive prices have the tax taken out, otherwise it is added on top.
-  // A discount (invoices) comes off each line before tax, as on the server.
-  const pct = isQuote ? "" : form.discount_percent;
+  // A discount comes off each line before tax, as on the server.
+  const pct = form.discount_percent;
   const amounts = form.lines.map((l) => (l.quantity || 0) * toMinor(form.currency, l.price));
   const lineSum = amounts.reduce((n, a) => n + a, 0);
   const netSum = amounts.reduce((n, a) => n + a - discountOff(a, pct), 0);
@@ -338,11 +338,9 @@ export default function DocumentEditor({
                   Prices include VAT
                 </label>
               </Field>
-              {!isQuote && (
-                <Field label="Discount %" hint="For this customer. Comes off the prices before tax; leave empty for none.">
-                  <input type="number" inputMode="decimal" min={0} max={100} step="0.01" className="c-input w-full" value={form.discount_percent} onChange={(e) => set("discount_percent", e.target.value)} placeholder="0" />
-                </Field>
-              )}
+              <Field label="Discount %" hint={isQuote ? "For this customer. Comes off the prices before tax and carries to the invoice." : "For this customer. Comes off the prices before tax; leave empty for none."}>
+                <input type="number" inputMode="decimal" min={0} max={100} step="0.01" className="c-input w-full" value={form.discount_percent} onChange={(e) => set("discount_percent", e.target.value)} placeholder="0" />
+              </Field>
             </Grid>
           </Card>
 
