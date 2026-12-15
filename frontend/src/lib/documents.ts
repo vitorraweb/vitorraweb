@@ -41,6 +41,7 @@ export type DocForm = {
   deposit_percent: string;
   tax_rate: string;
   tax_inclusive: boolean; // line prices already include the tax (catalogue prices)
+  discount_percent: string; // invoices only: % off the prices, before tax
   tax_label: string;
   total_label: string;
   notes: string;
@@ -105,7 +106,7 @@ export function blankForm(business: Business, type: DocType, kind: InvoiceKind =
   const base = {
     business, kind, heading: "quotation" as QuoteHeading, issue_date: today(), second_date: addDays(today(), 30),
     customer_name: "", customer_address: "", customer_attention: "", customer_tax_id: "", customer_phone: "", customer_email: "",
-    sales_contact: salesContact, tax_rate: "0", tax_inclusive: false, tax_label: "", total_label: "", notes: "", terms: "",
+    sales_contact: salesContact, tax_rate: "0", tax_inclusive: false, discount_percent: "", tax_label: "", total_label: "", notes: "", terms: "",
   };
   if (business === "coffee") {
     return {
@@ -143,7 +144,7 @@ export function toPayload(f: DocForm, type: DocType) {
   const nul = (s: string) => (s.trim() === "" ? null : s);
   return {
     business: f.business,
-    ...(type === "invoice" ? { kind: f.kind, due_date: nul(f.second_date), terms: nul(f.terms) } : { heading: f.heading, valid_until: nul(f.second_date) }),
+    ...(type === "invoice" ? { kind: f.kind, due_date: nul(f.second_date), terms: nul(f.terms), discount_percent: f.discount_percent.trim() ? Number(f.discount_percent) : null } : { heading: f.heading, valid_until: nul(f.second_date) }),
     currency: f.currency,
     issue_date: f.issue_date || null,
     customer_name: f.customer_name,
@@ -195,6 +196,7 @@ export function fromRecord(r: any, type: DocType): DocForm {
     sales_contact: s(r.sales_contact), reference: s(r.reference), incoterms: s(r.incoterms), port_of_loading: s(r.port_of_loading),
     payment_terms: s(r.payment_terms), payment_schedule: s(r.payment_schedule), inspection: s(r.inspection),
     shipment_schedule: s(r.shipment_schedule), deposit_percent: s(r.deposit_percent), tax_rate: s(r.tax_rate ?? 0), tax_inclusive: !!r.tax_inclusive,
+    discount_percent: r.discount_percent ? String(Number(r.discount_percent)) : "",
     tax_label: s(r.tax_label), total_label: s(r.total_label), notes: s(r.notes), terms: s(r.terms),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     lines: (r.items ?? []).map((it: any) => ({
@@ -203,3 +205,9 @@ export function fromRecord(r: any, type: DocType): DocForm {
     })),
   };
 }
+
+/** Same rounding as the server: the discount off an amount, in minor units (percent may have 2 decimals). */
+export const discountOff = (amount: number, percent: string | number) => {
+  const bp = Math.max(0, Math.min(10000, Math.round(Number(percent || 0) * 100)));
+  return bp === 0 ? 0 : Math.floor((amount * bp + 5000) / 10000);
+};

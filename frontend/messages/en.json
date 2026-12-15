@@ -1229,6 +1229,8 @@
     "colQty": "Qty",
     "colAmount": "Amount",
     "subtotal": "Subtotal",
+    "discount": "Discount ({percent}%)",
+    "afterDiscount": "Subtotal after discount",
     "vat": "VAT",
     "total": "Total",
     "paid": "Paid",

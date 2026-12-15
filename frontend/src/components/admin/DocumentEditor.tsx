@@ -10,7 +10,7 @@ import { ClientFinder, SendDocumentDialog, type Client } from "@/components/admi
 import { OrderReceipts, RecordPaymentDialog } from "@/components/admin/PaymentReceipts";
 import {
   BUSINESS_LABEL, CURRENCIES, FET_DETAILS, FET_LINES, HEADING_LABEL, INCOTERMS, KIND_LABEL, blankForm, formatMoney, fromRecord, joinIncoterm,
-  splitIncoterm, toMinor, toPayload,
+  discountOff, splitIncoterm, toMinor, toPayload,
   type Business, type DocForm, type DocType, type InvoiceKind, type QuoteHeading,
 } from "@/lib/documents";
 
@@ -191,10 +191,18 @@ export default function DocumentEditor({
   const docName = isQuote ? HEADING_LABEL[form.heading] : KIND_LABEL[form.kind];
   const isOrder = isQuote && form.heading === "order_confirmation";
   // Same split as the server: inclusive prices have the tax taken out, otherwise it is added on top.
-  const lineSum = form.lines.reduce((n, l) => n + (l.quantity || 0) * toMinor(form.currency, l.price), 0);
+  // A discount (invoices) comes off each line before tax, as on the server.
+  const pct = isQuote ? "" : form.discount_percent;
+  const amounts = form.lines.map((l) => (l.quantity || 0) * toMinor(form.currency, l.price));
+  const lineSum = amounts.reduce((n, a) => n + a, 0);
+  const netSum = amounts.reduce((n, a) => n + a - discountOff(a, pct), 0);
   const rate = Number(form.tax_rate || 0);
-  const tax = form.tax_inclusive ? Math.round((lineSum * rate) / (100 + rate)) : Math.round((lineSum * rate) / 100);
-  const sub = form.tax_inclusive ? lineSum - tax : lineSum;
+  const split = (amt: number) => {
+    const t = form.tax_inclusive ? Math.round((amt * rate) / (100 + rate)) : Math.round((amt * rate) / 100);
+    return { sub: form.tax_inclusive ? amt - t : amt, tax: t };
+  };
+  const { sub, tax } = split(netSum);
+  const discount = split(lineSum).sub - sub;
 
   return (
     <div className="pb-10">
@@ -330,6 +338,11 @@ export default function DocumentEditor({
                   Prices include VAT
                 </label>
               </Field>
+              {!isQuote && (
+                <Field label="Discount %" hint="For this customer. Comes off the prices before tax; leave empty for none.">
+                  <input type="number" inputMode="decimal" min={0} max={100} step="0.01" className="c-input w-full" value={form.discount_percent} onChange={(e) => set("discount_percent", e.target.value)} placeholder="0" />
+                </Field>
+              )}
             </Grid>
           </Card>
 
@@ -346,7 +359,7 @@ export default function DocumentEditor({
             </Grid>
           </Card>
 
-          <Card title="Lines" aside={<span className="text-[12px] text-ink-muted">Subtotal {formatMoney(form.currency, sub)} · Tax {formatMoney(form.currency, tax)} · <b className="text-ink">Total {formatMoney(form.currency, sub + tax)}</b></span>}>
+          <Card title="Lines" aside={<span className="text-[12px] text-ink-muted">{discount > 0 && <>Discount {pct}% −{formatMoney(form.currency, discount)} · </>}Subtotal {formatMoney(form.currency, sub)} · Tax {formatMoney(form.currency, tax)} · <b className="text-ink">Total {formatMoney(form.currency, sub + tax)}</b></span>}>
             <div className="space-y-2">
               {form.lines.map((l, i) => (
                 <div key={i} className="border border-line rounded-edge p-2 bg-paper">

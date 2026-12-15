@@ -38,6 +38,7 @@ class Invoice extends Model implements Payable
         'kind', 'quotation_id', 'business', 'customer_attention', 'customer_tax_id', 'customer_phone',
         'sales_contact', 'reference', 'incoterms', 'port_of_loading', 'payment_terms', 'payment_schedule',
         'inspection', 'shipment_schedule', 'deposit_percent', 'tax_rate', 'tax_inclusive', 'tax_label', 'total_label',
+        'discount_percent', 'discount_amount',
     ];
 
     protected static function booted(): void
@@ -60,6 +61,8 @@ class Invoice extends Model implements Payable
         'last_reminded_at' => 'datetime',
         'tax_rate' => 'integer',
         'deposit_percent' => 'integer',
+        'discount_percent' => 'float',
+        'discount_amount' => 'integer',
     ];
 
     public function isProforma(): bool
@@ -101,13 +104,32 @@ class Invoice extends Model implements Payable
             && $this->balance() > 0;
     }
 
-    /** Recompute header totals from line items. */
+    /**
+     * Recompute header totals from line items. Lines keep their full prices;
+     * a discount comes off each line's price before VAT, so the VAT and the
+     * total (what the books, the VAT report and the balance use) are on the
+     * discounted amount. discount_amount = the amount taken off, before VAT.
+     */
     public function recalcTotals(): void
     {
         $items = $this->items()->get();
-        $this->subtotal = (int) $items->sum('line_subtotal');
-        $this->vat_total = (int) $items->sum('vat_amount');
-        $this->total = (int) $items->sum('line_total');
+        $before = (int) $items->sum('line_subtotal');
+        if ($this->discountBasisPoints() === 0) {
+            $this->subtotal = $before;
+            $this->vat_total = (int) $items->sum('vat_amount');
+            $this->total = (int) $items->sum('line_total');
+            $this->discount_amount = 0;
+        } else {
+            [$sub, $vat, $total] = [0, 0, 0];
+            foreach ($items as $it) {
+                [$s, $v, $t] = $this->splitTax($this->discounted((int) $it->quantity * (int) $it->unit_price), (int) $it->vat_rate);
+                $sub += $s;
+                $vat += $v;
+                $total += $t;
+            }
+            [$this->subtotal, $this->vat_total, $this->total] = [$sub, $vat, $total];
+            $this->discount_amount = $before - $sub;
+        }
         $this->save();
     }
 

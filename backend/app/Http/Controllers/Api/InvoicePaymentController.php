@@ -82,6 +82,8 @@ class InvoicePaymentController extends Controller
             'issue_date'     => optional($i->issue_date)->toDateString(),
             'due_date'       => optional($i->due_date)->toDateString(),
             'subtotal'       => $i->subtotal,
+            'discount_percent' => $i->discount_percent,
+            'discount_amount'  => (int) $i->discount_amount,
             'vat_total'      => $i->vat_total,
             'total'          => $i->total,
             'amount_paid'    => $i->amount_paid,

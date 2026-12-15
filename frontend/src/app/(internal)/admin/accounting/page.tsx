@@ -12,6 +12,7 @@ import { ReceiptInbox } from "@/components/admin/ReceiptInbox";
 import { PettyCash } from "@/components/admin/PettyCash";
 import { GeneralReceipts } from "@/components/admin/GeneralReceipts";
 import { InvoiceReceipts, PaymentReceiptsRegister, RecordPaymentDialog } from "@/components/admin/PaymentReceipts";
+import { discountOff } from "@/lib/documents";
 
 const CURRENCIES = ["UGX", "USD", "EUR"];
 const money = (c: string, a: number) => (c === "UGX" ? `UGX ${a.toLocaleString()}` : `${c === "USD" ? "$" : "€"}${(a / 100).toLocaleString(undefined, { minimumFractionDigits: 2 })}`);
@@ -574,7 +575,7 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [msg, setMsg] = useState("");
-  const blank = { customer_name: "", customer_email: "", customer_address: "", currency: "UGX", sector: "", issue_date: new Date().toISOString().slice(0, 10), due_date: "", notes: "" };
+  const blank = { customer_name: "", customer_email: "", customer_address: "", currency: "UGX", sector: "", issue_date: new Date().toISOString().slice(0, 10), due_date: "", notes: "", discount_percent: "" };
   const [form, setForm] = useState(blank);
   const [lines, setLines] = useState<Line[]>([{ description: "", quantity: 1, unit_price: 0, vat_rate: 0 }]);
 
@@ -592,14 +593,18 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
   useEffect(() => { load(); }, [load]);
 
   const setLine = (i: number, patch: Partial<Line>) => setLines((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)));
-  const sub = lines.reduce((n, l) => n + l.quantity * l.unit_price, 0);
-  const vat = lines.reduce((n, l) => n + Math.round((l.quantity * l.unit_price * l.vat_rate) / 100), 0);
+  // A discount comes off each line before VAT (same rounding as the server).
+  const gross = lines.reduce((n, l) => n + l.quantity * l.unit_price, 0);
+  const net = (l: Line) => l.quantity * l.unit_price - discountOff(l.quantity * l.unit_price, form.discount_percent);
+  const sub = lines.reduce((n, l) => n + net(l), 0);
+  const discount = gross - sub;
+  const vat = lines.reduce((n, l) => n + Math.round((net(l) * l.vat_rate) / 100), 0);
 
   const create = async () => {
     if (!form.customer_name.trim() || !lines.some((l) => l.description.trim())) { setMsg("Customer name and at least one line are required."); return; }
     setMsg("");
     try {
-      await apiAdmin("/admin/accounting/invoices", { method: "POST", body: JSON.stringify({ ...form, due_date: form.due_date || null, items: lines.filter((l) => l.description.trim()) }) });
+      await apiAdmin("/admin/accounting/invoices", { method: "POST", body: JSON.stringify({ ...form, due_date: form.due_date || null, discount_percent: form.discount_percent.trim() ? Number(form.discount_percent) : null, items: lines.filter((l) => l.description.trim()) }) });
       setForm(blank); setLines([{ description: "", quantity: 1, unit_price: 0, vat_rate: 0 }]); setCreating(false); load();
     } catch (e) { setMsg(e instanceof Error ? e.message : "Failed."); }
   };
@@ -643,6 +648,7 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
             <select value={form.sector} onChange={(e) => setForm({ ...form, sector: e.target.value })} className={cls} style={st}><option value="">Sector…</option>{["FET", "SEAL", "COFFEE", "LOGISTICS", "WEB", "GENERAL"].map((s) => <option key={s} value={s}>{s}</option>)}</select>
             <label className="text-xs flex items-center gap-1" style={{ color: "var(--o-faint)" }}>Issue<input type="date" value={form.issue_date} onChange={(e) => setForm({ ...form, issue_date: e.target.value })} className="text-sm rounded-lg px-2 py-1.5 border ml-1 w-full" style={st} /></label>
             <label className="text-xs flex items-center gap-1" style={{ color: "var(--o-faint)" }}>Due<input type="date" value={form.due_date} onChange={(e) => setForm({ ...form, due_date: e.target.value })} className="text-sm rounded-lg px-2 py-1.5 border ml-1 w-full" style={st} /></label>
+            <label className="text-xs flex items-center gap-1" style={{ color: "var(--o-faint)" }}>Discount %<input type="number" inputMode="decimal" min={0} max={100} step="0.01" value={form.discount_percent} onChange={(e) => setForm({ ...form, discount_percent: e.target.value })} placeholder="0" title="Discount for this customer, off the prices before VAT" className="text-sm rounded-lg px-2 py-1.5 border ml-1 w-full" style={st} /></label>
           </div>
           {/* Line items */}
           <div className="space-y-2 mb-3">
@@ -659,7 +665,7 @@ function Invoices({ canApprove }: { canApprove: boolean }) {
           </div>
           <input value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Notes (optional)" className={cls} style={st} />
           <div className="flex items-center justify-between mt-3">
-            <span className="text-sm" style={{ color: "var(--o-muted)" }}>Subtotal {money(form.currency, sub)} · VAT {money(form.currency, vat)} · <strong style={{ color: "var(--o-text)" }}>Total {money(form.currency, sub + vat)}</strong></span>
+            <span className="text-sm" style={{ color: "var(--o-muted)" }}>{discount > 0 && <>Discount {form.discount_percent}% −{money(form.currency, discount)} · </>}Subtotal {money(form.currency, sub)} · VAT {money(form.currency, vat)} · <strong style={{ color: "var(--o-text)" }}>Total {money(form.currency, sub + vat)}</strong></span>
             <button onClick={create} className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full" style={{ background: "var(--o-accent)", color: "var(--o-on-accent)" }}><FileText className="w-4 h-4" />Create draft</button>
           </div>
         </div>

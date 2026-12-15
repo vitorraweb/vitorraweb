@@ -241,6 +241,8 @@ export interface PublicInvoice {
   issue_date: string | null;
   due_date: string | null;
   subtotal: number;
+  discount_percent?: number | null;
+  discount_amount?: number;
   vat_total: number;
   total: number;
   amount_paid: number;

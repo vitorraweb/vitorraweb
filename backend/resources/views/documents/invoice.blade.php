@@ -61,7 +61,13 @@
   <table style="margin-top: 18px;"><tr>
     <td style="width: 55%;"></td>
     <td><table class="totals">
+      @if($invoice->discount_amount > 0)
+      <tr><td class="muted">Subtotal</td><td class="right">{{ $money($invoice->subtotal + $invoice->discount_amount) }}</td></tr>
+      <tr><td class="muted">Discount ({{ $invoice->discountLabel() }}%)</td><td class="right">- {{ $money($invoice->discount_amount) }}</td></tr>
+      <tr><td class="muted">Subtotal after discount</td><td class="right">{{ $money($invoice->subtotal) }}</td></tr>
+      @else
       <tr><td class="muted">Subtotal</td><td class="right">{{ $money($invoice->subtotal) }}</td></tr>
+      @endif
       <tr><td class="muted">VAT</td><td class="right">{{ $money($invoice->vat_total) }}</td></tr>
       <tr><td class="grand">Total</td><td class="right grand">{{ $money($invoice->total) }}</td></tr>
       @if($invoice->amount_paid > 0)

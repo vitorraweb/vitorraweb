@@ -204,7 +204,11 @@ export default function InvoicePay({ token, justPaid }: { token: string; justPai
 
         {/* Totals */}
         <div className="mt-5 ml-auto max-w-xs space-y-1.5 text-sm">
-          <Row label={t("subtotal")} value={fmt(invoice.subtotal)} />
+          {invoice.discount_amount ? <>
+            <Row label={t("subtotal")} value={fmt(invoice.subtotal + invoice.discount_amount)} />
+            <Row label={t("discount", { percent: Number(invoice.discount_percent ?? 0) })} value={`− ${fmt(invoice.discount_amount)}`} />
+            <Row label={t("afterDiscount")} value={fmt(invoice.subtotal)} />
+          </> : <Row label={t("subtotal")} value={fmt(invoice.subtotal)} />}
           {invoice.vat_total > 0 && <Row label={t("vat")} value={fmt(invoice.vat_total)} />}
           <Row label={t("total")} value={fmt(invoice.total)} strong />
           {invoice.amount_paid > 0 && <Row label={t("paid")} value={`− ${fmt(invoice.amount_paid)}`} />}

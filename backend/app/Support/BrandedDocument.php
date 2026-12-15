@@ -82,7 +82,12 @@ class BrandedDocument
         });
 
         $taxRate = (int) $doc->tax_rate;
-        [$subtotal, $tax, $total] = $doc->splitTax((int) $rows->sum('raw_total'), $taxRate);
+        // A discount comes off each line before tax (as the saved totals do).
+        $net = (int) $rows->sum(fn ($r) => $doc->discounted((int) $r['raw_total']));
+        [$subtotal, $tax, $total] = $doc->splitTax($net, $taxRate);
+        // Printed in the same terms as the line prices (VAT included when they are).
+        $before = (int) $rows->sum('raw_total');
+        $discount = $before - $net;
         $inclusive = (bool) $doc->tax_inclusive;
         $deposit = $doc->deposit_percent ? (int) round($total * $doc->deposit_percent / 100) : null;
 
@@ -212,6 +217,11 @@ class BrandedDocument
             'info'       => $info,
             'currency'   => $c,
             'items'      => $rows->all(),
+            // Printed above the totals panel when there is a discount.
+            'discount'   => $discount > 0 ? [
+                [$inclusive && $taxRate > 0 ? 'BEFORE DISCOUNT (INCL. VAT)' : 'AMOUNT BEFORE DISCOUNT', self::money($c, $before)],
+                ['DISCOUNT ('.$doc->discountLabel().'%)', '- '.self::money($c, $discount)],
+            ] : null,
             'totals'     => [
                 [$business === 'coffee' ? 'UNTAXED AMOUNT' : ($inclusive && $taxRate > 0 ? 'SUBTOTAL (EXCL. VAT)' : 'SUBTOTAL'), self::money($c, $subtotal)],
                 [$taxLabel, $business === 'coffee' ? self::money($c, $tax) : self::number($c, $tax)],
@@ -313,6 +323,7 @@ class BrandedDocument
                 ['Currency', $c],
                 ['Status', $status],
             ], fn ($r) => filled($r[1]))),
+            'discount'       => null,
             'totals'         => [
                 [mb_strtoupper($noun).' TOTAL', self::money($c, (int) $doc->total)],
                 ['AMOUNT RECEIVED', self::money($c, $receipt->amount)],

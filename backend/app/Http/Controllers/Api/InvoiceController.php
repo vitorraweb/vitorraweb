@@ -184,6 +184,7 @@ class InvoiceController extends Controller
             'due_date'             => ['nullable', 'date'],
             'terms'                => ['nullable', 'string', 'max:2000'],
             'items.*.vat_rate'     => ['nullable', 'integer', 'min:0', 'max:100'],
+            'discount_percent'     => ['nullable', 'numeric', 'min:0', 'max:100', 'decimal:0,2'],
         ]);
     }
 
@@ -194,6 +195,7 @@ class InvoiceController extends Controller
         $out['tax_rate'] = $data['tax_rate'] ?? 0;
         $out['tax_inclusive'] = (bool) ($data['tax_inclusive'] ?? false);
         $out['kind'] = $data['kind'] ?? 'standard';
+        $out['discount_percent'] = isset($data['discount_percent']) && (float) $data['discount_percent'] > 0 ? round((float) $data['discount_percent'], 2) : null;
         // Branded invoices file under their business line automatically.
         $out['sector'] ??= match ($data['business'] ?? null) { 'coffee' => 'COFFEE', 'fet' => 'FET', default => null };
 
@@ -241,6 +243,8 @@ class InvoiceController extends Controller
             'is_overdue'    => $i->isOverdue(),
             'business'      => $i->business,
             'kind'          => $i->kind,
+            'discount_percent' => $i->discount_percent,
+            'discount_amount'  => (int) $i->discount_amount,
         ];
         if ($full) {
             $out += [

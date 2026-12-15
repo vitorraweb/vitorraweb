@@ -1229,6 +1229,8 @@
     "colQty": "Idadi",
     "colAmount": "Kiasi",
     "subtotal": "Jumla ndogo",
+    "discount": "Punguzo ({percent}%)",
+    "afterDiscount": "Jumla baada ya punguzo",
     "vat": "VAT",
     "total": "Jumla",
     "paid": "Imelipwa",

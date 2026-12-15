@@ -58,6 +58,9 @@
     .totals .l { left: 16px; color: #fff; font-size: 12.4px; }
     .totals .v { right: 14px; text-align: right; color: #111; font-size: 12.6px; }
     .totals .g { color: #111; font-size: 14.5px; }
+    .disc { width: 327px; margin: 5px 0 0 401px; border-collapse: collapse; page-break-inside: avoid; }
+    .disc td { font-size: 11.4px; font-weight: bold; color: #111; padding: 2px 14px 2px 16px; border-bottom: 1px solid #e3e3e3; }
+    .disc td.v { text-align: right; white-space: nowrap; }
 
     /* Sections */
     .section { margin-top: 7px; page-break-inside: avoid; }
@@ -191,6 +194,13 @@
     </table>
 
     {{-- ══ Totals ═══════════════════════════════════════════════════════ --}}
+    @if(! empty($d['discount']))
+        <table class="disc">
+            @foreach($d['discount'] as $row)
+                <tr><td>{{ $row[0] }}</td><td class="v">{{ $row[1] }}</td></tr>
+            @endforeach
+        </table>
+    @endif
     <div class="totals">
         <img src="{{ $a }}/totals.png">
         <span class="l" style="top:6px;">{{ $d['totals'][0][0] }}</span><span class="v" style="top:6px;">{{ $d['totals'][0][1] }}</span>
